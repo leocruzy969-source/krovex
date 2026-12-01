@@ -1,7 +1,6 @@
-/* Download trust data (hash, VirusTotal result, scan link). It comes from downloads/trust.json in the releases repo, which
+/* Download trust data (SHA-256 hashes). It comes from downloads/trust.json in the releases repo, which
    tools/release-trust.ps1 writes from the real release files every time publish-site.ps1 runs: nothing here is typed by
-   hand. No scan badge or engine count is shown for a file that was not scanned. If the file cannot be loaded, the
-   placeholders written in the page stay and Copy stays disabled.
+   hand. If the file cannot be loaded, the placeholders written in the page stay and Copy stays disabled.
    The site is hosted where outside requests can be blocked, so trust-data.js (written by publish-site.ps1 and published
    with the page) is applied first; the live trust.json only replaces it when it can be loaded. */
 (function () {
@@ -11,8 +10,8 @@
   function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
 
   function apply(trust) {
-    var byName = {}, anyScanned = false;
-    (trust.files || []).forEach(function (f) { byName[f.name] = f; if (f.virustotal && f.virustotal.scanned) anyScanned = true; });
+    var byName = {};
+    (trust.files || []).forEach(function (f) { byName[f.name] = f; });
 
     each("[data-file]", function (row) {
       var f = byName[row.getAttribute("data-file")];
@@ -27,28 +26,13 @@
           if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(copy.getAttribute("data-sha")).then(done, function () {});
         });
       }
-      var vt = f.virustotal || {}, box = row.querySelector(".trust-vt");
-      if (box && vt.scanned) {
-        box.hidden = false;
-        var link = box.querySelector(".trust-vt-link"), count = box.querySelector(".trust-vt-count");
-        if (link) link.href = vt.link;
-        if (count) count.textContent = vt.flagged + " / " + vt.engines + " engines flag it";
-      }
     });
 
-    // /safe: scan buttons, current hashes
-    each("[data-scan-for]", function (a) {
-      var f = byName[a.getAttribute("data-scan-for")];
-      if (f && f.virustotal && f.virustotal.scanned) { a.href = f.virustotal.link; a.hidden = false; }
-    });
+    // /safe: current hashes
     each("[data-hash-for]", function (c) {
       var f = byName[c.getAttribute("data-hash-for")];
       if (f && f.sha256) c.textContent = f.sha256;
     });
-    if (anyScanned) {
-      each(".if-scanned", function (e) { e.hidden = false; });
-      each(".if-not-scanned", function (e) { e.hidden = true; });
-    }
     each(".trust-version", function (e) { if (trust.version) e.textContent = trust.version; });
   }
 

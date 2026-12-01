@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Is Krovex safe? · Krovex Client</title>
-<meta name="description" content="How to check that a Krovex download is safe: the source code, the SHA-256 hash and the VirusTotal scan, and what Krovex collects.">
+<meta name="description" content="How to check that a Krovex download is safe: the source code, the SHA-256 hash, and what Krovex collects.">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -23,25 +23,18 @@
 
   <main class="safe" id="main">
     <h1>Is Krovex safe?</h1>
-    <p class="answer"><strong>Yes.</strong> Krovex collects nothing about you and the code is public<span class="if-scanned" hidden>, and every download is scanned on VirusTotal</span>. You don't have to trust us: you can check it yourself in about two minutes.</p>
+    <p class="answer"><strong>Yes.</strong> Krovex collects nothing about you and the code is public. You don't have to trust us: you can check it yourself in about two minutes.</p>
 
     <div class="proof">
-      <article class="card">
-        <h3>1. VirusTotal scan</h3>
-        <p>VirusTotal runs a file past about 70 antivirus engines. When a release is scanned, its public report is linked here and next to the download button, so you can see the result yourself.</p>
-        <p class="if-not-scanned">This release has not been scanned yet, so there is no report to link. You can drop the file on <a href="https://www.virustotal.com/" target="_blank" rel="noopener noreferrer">virustotal.com</a> yourself.</p>
-        <a class="btn" data-scan-for="Krovex-Launcher-Setup.exe" href="#" target="_blank" rel="noopener noreferrer" hidden>Open scan: Launcher</a>
-        <a class="btn secondary" data-scan-for="Krovex-Client.jar" href="#" target="_blank" rel="noopener noreferrer" hidden>Open scan: Mod</a>
-      </article>
       <article class="card" id="check">
-        <h3>2. Check the hash</h3>
+        <h3>1. Check the hash</h3>
         <p>Each file has a SHA-256 fingerprint. After downloading, check yours matches ours. If it does, the file is exactly the one we published and nothing changed on the way.</p>
         <code>PowerShell: Get-FileHash .\Krovex-Launcher-Setup.exe</code>
         <p style="margin-top:10px">Launcher installer:</p><code data-hash-for="Krovex-Launcher-Setup.exe">Shown here once this release's hash is published</code>
         <p style="margin-top:10px">Mod:</p><code data-hash-for="Krovex-Client.jar">Shown here once this release's hash is published</code>
       </article>
       <article class="card">
-        <h3>3. Read the source</h3>
+        <h3>2. Read the source</h3>
         <p>The code is public on GitHub so anyone can read it (all rights reserved: readable, not reusable), and the downloads are served from our public releases repository on GitHub, so anyone can see what is published.</p>
         <a class="btn" href="https://github.com/leocruzy969-source/krovex-client" target="_blank" rel="noopener noreferrer">View on GitHub &#8599;</a>
       </article>
@@ -71,13 +64,13 @@
     <div class="steps">
       <article class="card"><div class="step">STEP 1</div><h3>Download</h3><p>Get the installer from the <a href="index.html#downloads">download button</a>.</p></article>
       <article class="card"><div class="step">STEP 2</div><h3>Compare the hash</h3><p>Run the PowerShell line above and compare it with the SHA-256 next to the button.</p></article>
-      <article class="card"><div class="step">STEP 3</div><h3>Check VirusTotal</h3><p>Open the scan link, or drop the file on <a href="https://www.virustotal.com/" target="_blank" rel="noopener noreferrer">virustotal.com</a> yourself.</p></article>
+      <article class="card"><div class="step">STEP 3</div><h3>Read the source</h3><p>Everything Krovex does is in its <a href="https://github.com/leocruzy969-source/krovex-client" target="_blank" rel="noopener noreferrer">public source code</a> on GitHub. You are also free to scan the file with any antivirus you like.</p></article>
     </div>
 
     <h2>For creators and streamers</h2>
     <div class="safe-box">
-      <p>Showing Krovex to your viewers? Windows warns about any new app, so show the proof on screen: viewers trust what they can check. The creator kit has a short script to read out, the scan link and how to show the hash check.</p>
-      <p>&ldquo;Windows warns about any new app. Here's the VirusTotal scan and the source code.&rdquo;</p>
+      <p>Showing Krovex to your viewers? Windows warns about any new app, so show the proof on screen: viewers trust what they can check. The creator kit has a short script to read out and how to show the hash check.</p>
+      <p>&ldquo;Windows warns about any new app. Here's the file's hash and the source code.&rdquo;</p>
       <a class="btn" href="creators/README.md">Creator kit</a>
     </div>
   </main>

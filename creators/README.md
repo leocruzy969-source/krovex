@@ -5,15 +5,13 @@ proof on screen: people trust what they can check themselves.
 
 ## The line to read out
 
-> "Windows warns about any new app. Here's the VirusTotal scan and the source code."
+> "Windows warns about any new app. Here's the file's hash and the source code."
 
 ## Where the proof is (always the latest release)
 
 - **Is Krovex safe?** page: `safe.html` on the Krovex site (the "Is it safe?" link in the menu).
 - **SHA-256 of every download:** https://raw.githubusercontent.com/leocruzy969-source/krovex-releases/main/downloads/SHA256SUMS.txt
-- **Hashes and VirusTotal results as data:** https://raw.githubusercontent.com/leocruzy969-source/krovex-releases/main/downloads/trust.json
-  (the "virustotal" part of each file holds the public report link once that release has been scanned; until then it
-  says `"scanned": false` and there is no report to show).
+- **Hashes as data:** https://raw.githubusercontent.com/leocruzy969-source/krovex-releases/main/downloads/trust.json
 - **Source code:** https://github.com/leocruzy969-source/krovex-client (readable source, all rights reserved)
 
 These files are written by the release script from the real release files, so they always match the newest download.
@@ -27,9 +25,7 @@ These files are written by the release script from the real release files, so th
    ```
 3. Put the hash next to the one on the site (under the download button, or in SHA256SUMS.txt). They match: this is
    exactly the file Krovex published.
-4. Open the VirusTotal report from the site (the "View the scan report" link under the download), or drop the file on
-   https://www.virustotal.com yourself, and show the result.
-5. Open the GitHub link and scroll the code for a second: it is all public.
+4. Open the GitHub link and scroll the code for a second: it is all public.
 
 ## Honest notes
 
