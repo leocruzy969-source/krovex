@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is Krovex safe? · Krovex Client</title>
+<meta name="description" content="How to check that a Krovex download is safe: the source code, the SHA-256 hash and the VirusTotal scan, and what Krovex collects.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="wrap">
+  <header class="site">
+    <a class="logo" href="index.html"><span class="k">K</span> KROVEX</a>
+    <nav class="main" aria-label="Main navigation">
+      <a href="index.html#menu">New menu</a>
+      <a href="safe.html" aria-current="page">Is it safe?</a>
+      <a href="index.html#downloads">Downloads</a>
+      <a href="index.html#review">API review</a>
+    </nav>
+  </header>
+
+  <main class="safe" id="main">
+    <h1>Is Krovex safe?</h1>
+    <p class="answer"><strong>Yes.</strong> Krovex collects nothing about you and the code is public<span class="if-scanned" hidden>, and every download is scanned on VirusTotal</span>. You don't have to trust us: you can check it yourself in about two minutes.</p>
+
+    <div class="proof">
+      <article class="card">
+        <h3>1. VirusTotal scan</h3>
+        <p>VirusTotal runs a file past about 70 antivirus engines. When a release is scanned, its public report is linked here and next to the download button, so you can see the result yourself.</p>
+        <p class="if-not-scanned">This release has not been scanned yet, so there is no report to link. You can drop the file on <a href="https://www.virustotal.com/" target="_blank" rel="noopener noreferrer">virustotal.com</a> yourself.</p>
+        <a class="btn" data-scan-for="Krovex-Launcher-Setup.exe" href="#" target="_blank" rel="noopener noreferrer" hidden>Open scan: Launcher</a>
+        <a class="btn secondary" data-scan-for="Krovex-Client.jar" href="#" target="_blank" rel="noopener noreferrer" hidden>Open scan: Mod</a>
+      </article>
+      <article class="card" id="check">
+        <h3>2. Check the hash</h3>
+        <p>Each file has a SHA-256 fingerprint. After downloading, check yours matches ours. If it does, the file is exactly the one we published and nothing changed on the way.</p>
+        <code>PowerShell: Get-FileHash .\Krovex-Launcher-Setup.exe</code>
+        <p style="margin-top:10px">Launcher installer:</p><code data-hash-for="Krovex-Launcher-Setup.exe">Shown here once this release's hash is published</code>
+        <p style="margin-top:10px">Mod:</p><code data-hash-for="Krovex-Client.jar">Shown here once this release's hash is published</code>
+      </article>
+      <article class="card">
+        <h3>3. Read the source</h3>
+        <p>The code is public on GitHub so anyone can read it (all rights reserved: readable, not reusable), and the downloads are served from our public releases repository on GitHub, so anyone can see what is published.</p>
+        <a class="btn" href="https://github.com/leocruzy969-source/krovex-client" target="_blank" rel="noopener noreferrer">View on GitHub &#8599;</a>
+      </article>
+    </div>
+
+    <h2>What Krovex collects</h2>
+    <div class="safe-box">
+      <p><strong>Nothing.</strong> No analytics, no tracking, no ads, no account on our website. Nothing is ever sent to us.</p>
+      <ul>
+        <li>Your settings, profiles and keybinds stay on your PC.</li>
+        <li>Your play stats stay on your PC. The Profile page's playtime and module stats are a file on your computer and are never uploaded.</li>
+        <li>Microsoft sign-in opens in your own browser. Krovex never sees your password.</li>
+        <li>The only network calls are the ones you would expect: the launcher's update check (GitHub), Minecraft and Fabric downloads, a Java download when you have no Java 21 (Adoptium), and Microsoft sign-in.</li>
+        <li>Two optional features talk to other sites: searching mods in the launcher's Explore tab sends what you type to Modrinth, and automatic song lyrics send the song name and artist to LRCLIB (turn this off in Music &gt; Auto lyrics).</li>
+        <li>Crash reports are saved to a file on your PC and only leave if you choose to send one.</li>
+      </ul>
+    </div>
+
+    <h2>Why Windows warns you</h2>
+    <div class="safe-box">
+      <p>Windows Smart App Control and SmartScreen don't scan for viruses. They block anything that doesn't have a known reputation yet, which is every new app until enough people have run it. That is why the warning says things like "blocked for your protection" or error 4551.</p>
+      <p>A block means "Windows hasn't seen this before", not "this is dangerous". It also means a brand new, small client like Krovex gets flagged just for being new.</p>
+      <p>Krovex builds are not code-signed yet. Code signing is what lets Windows show who published an app and trust it sooner. Until then, the hash and the public source code are how you can check a download.</p>
+    </div>
+
+    <h2>Check a download in 3 steps</h2>
+    <div class="steps">
+      <article class="card"><div class="step">STEP 1</div><h3>Download</h3><p>Get the installer from the <a href="index.html#downloads">download button</a>.</p></article>
+      <article class="card"><div class="step">STEP 2</div><h3>Compare the hash</h3><p>Run the PowerShell line above and compare it with the SHA-256 next to the button.</p></article>
+      <article class="card"><div class="step">STEP 3</div><h3>Check VirusTotal</h3><p>Open the scan link, or drop the file on <a href="https://www.virustotal.com/" target="_blank" rel="noopener noreferrer">virustotal.com</a> yourself.</p></article>
+    </div>
+
+    <h2>For creators and streamers</h2>
+    <div class="safe-box">
+      <p>Showing Krovex to your viewers? Windows warns about any new app, so show the proof on screen: viewers trust what they can check. The creator kit has a short script to read out, the scan link and how to show the hash check.</p>
+      <p>&ldquo;Windows warns about any new app. Here's the VirusTotal scan and the source code.&rdquo;</p>
+      <a class="btn" href="creators/README.md">Creator kit</a>
+    </div>
+  </main>
+
+  <footer class="site">
+    <nav class="footer-links" aria-label="Legal">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="cookies.html">Cookie Policy</a>
+    </nav>
+    <div class="footer-contact">Contact: <a href="mailto:apexmoto.com1@gmail.com">apexmoto.com1@gmail.com</a> &middot; <a href="https://discord.gg/HZk2wXyQRu" target="_blank" rel="noopener noreferrer">Discord</a> <span class="contact-hint">(checked far more often than email, so you will usually get a reply there much sooner)</span></div>
+    <div>Krovex Client is an independent project and is unaffiliated with Mojang or Microsoft.</div>
+  </footer>
+</div>
+
+<script src="cookie-consent.js"></script>
+<script src="trust-data.js"></script>
+<script src="trust.js"></script>
+</body>
+</html>

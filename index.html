@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krovex Client · Windows Launcher</title>
+<meta name="description" content="Krovex Client is an independent Windows launcher for Minecraft: Java Edition.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="wrap">
+  <header class="site">
+    <a class="logo" href="index.html"><span class="k">K</span> KROVEX</a>
+    <nav class="main" aria-label="Main navigation">
+      <a href="#menu">New menu</a>
+      <a href="safe.html">Is it safe?</a>
+      <a href="#downloads">Downloads</a>
+      <a href="#review">API review</a>
+      <a href="#source">Source code</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="eyebrow">Windows desktop launcher</div>
+      <h1>Krovex Client</h1>
+      <p>Manage Minecraft: Java Edition instances, game versions, mod loaders, and add-ons from one launcher.</p>
+      <a class="btn" href="#downloads">Get Krovex</a>
+    </section>
+
+    <hr class="div">
+
+    <section aria-labelledby="installs-heading">
+      <h2 id="installs-heading">Manage your installations</h2>
+      <div class="grid3">
+        <article class="card">
+          <h3>Instances</h3>
+          <p>Keep separate installations for different game versions and loaders.</p>
+        </article>
+        <article class="card">
+          <h3>Content</h3>
+          <p>Browse and manage mods, resource packs, and shaders for an instance.</p>
+        </article>
+        <article class="card">
+          <h3>Launchpad</h3>
+          <p>Choose a primary instance for quick access and stop a session from the launcher.</p>
+        </article>
+      </div>
+    </section>
+
+    <hr class="div">
+
+    <section class="menu" id="menu" aria-labelledby="menu-heading">
+      <h2 id="menu-heading">The new in-game menu</h2>
+      <p>Krovex has a rebuilt glass menu: a new home page, animated skies, per-module settings and matching game screens. These are screenshots taken in the game.</p>
+      <div class="grid3 shots">
+        <figure><img src="shot-menu.jpg" alt="In-game screenshot of the Krovex menu home page" loading="lazy"><figcaption>In-game menu</figcaption></figure>
+        <figure><img src="shot-sky.jpg" alt="In-game screenshot of the sky preset picker showing 26 skies" loading="lazy"><figcaption>Sky presets</figcaption></figure>
+        <figure><img src="shot-title.jpg" alt="In-game screenshot of the Krovex title screen" loading="lazy"><figcaption>Title screen</figcaption></figure>
+      </div>
+    </section>
+
+    <hr class="div">
+
+    <section id="downloads" aria-labelledby="downloads-heading">
+      <h2 id="downloads-heading">Download Krovex</h2>
+      <div class="grid2">
+        <article class="card dl-card">
+          <div class="label">Fabric mod</div>
+          <h3>Krovex Client <span id="mod-version">0.1.85</span></h3>
+          <p>Requires Minecraft Java Edition 1.21.11, Fabric Loader 0.19.0 or newer, Fabric API, and Java 21 or newer. Put the JAR in your instance's <code>mods</code> folder.</p>
+          <a class="btn" href="https://github.com/leocruzy969-source/krovex-releases/releases/latest/download/Krovex-Client.jar" target="_blank" rel="noopener noreferrer">Download mod</a>
+          <p class="updated">Last updated <time class="updated-time" datetime="2026-11-30">Nov 30, 2026</time></p>
+          <div class="trust-row" data-file="Krovex-Client.jar">
+            <div class="trust-vt" hidden><span class="trust-chip">&#10003; Scanned on VirusTotal</span><a class="trust-vt-link" href="safe.html" target="_blank" rel="noopener noreferrer">View the scan report &#8599;</a><span class="trust-vt-count"></span></div>
+            <div class="trust-hash"><span class="trust-label">SHA-256</span><code class="trust-sha">Shown here once this release's hash is published</code><button type="button" class="btn secondary trust-copy" disabled>Copy</button></div>
+            <div class="trust-links"><a href="https://github.com/leocruzy969-source/krovex-client" target="_blank" rel="noopener noreferrer">Source code on GitHub &#8599;</a><a href="safe.html#check">How to check the hash</a><a href="safe.html">Is Krovex safe?</a></div>
+          </div>
+        </article>
+        <article class="card dl-card">
+          <div class="label">Windows installer</div>
+          <h3>Krovex Launcher <span id="launcher-version">0.1.85</span></h3>
+          <p>One-click installer — the mod and launcher are already bundled inside. Download, run the setup wizard, and launch Krovex Launcher from your Start Menu or desktop when it's done. No manual unzipping required.</p>
+          <p><strong>Java is handled for you.</strong> Minecraft 1.21.11 needs Java 21. If you don't have it, the launcher downloads the free Temurin runtime by itself the first time you press Play (a short wait, about 50&nbsp;MB). Already have Java 21? It is used instead. If the download is blocked, install <strong>Temurin 21</strong> from <a href="https://adoptium.net/temurin/releases/?version=21&amp;os=windows&amp;arch=x64&amp;package=jre" target="_blank" rel="noopener noreferrer">adoptium.net</a> and restart the launcher.</p>
+          <p>Launching Minecraft requires Microsoft sign-in. Krovex's app has been reviewed and approved by Mojang/Microsoft for Minecraft API access, so sign-in works for real.</p>
+          <a class="btn" href="https://github.com/leocruzy969-source/krovex-releases/releases/latest/download/Krovex-Launcher-Setup.exe" target="_blank" rel="noopener noreferrer">Download launcher</a>
+          <p class="updated">Last updated <time class="updated-time" datetime="2026-11-30">Nov 30, 2026</time></p>
+          <div class="trust-row" data-file="Krovex-Launcher-Setup.exe">
+            <div class="trust-vt" hidden><span class="trust-chip">&#10003; Scanned on VirusTotal</span><a class="trust-vt-link" href="safe.html" target="_blank" rel="noopener noreferrer">View the scan report &#8599;</a><span class="trust-vt-count"></span></div>
+            <div class="trust-hash"><span class="trust-label">SHA-256</span><code class="trust-sha">Shown here once this release's hash is published</code><button type="button" class="btn secondary trust-copy" disabled>Copy</button></div>
+            <div class="trust-links"><a href="https://github.com/leocruzy969-source/krovex-client" target="_blank" rel="noopener noreferrer">Source code on GitHub &#8599;</a><a href="safe.html#check">How to check the hash</a><a href="safe.html">Is Krovex safe?</a></div>
+          </div>
+        </article>
+      </div>
+
+      <aside class="notice" aria-labelledby="notice-heading">
+        <h3 id="notice-heading">If Windows blocks the installer or the launcher</h3>
+        <p><strong>Don't worry: it is not a virus.</strong> Every download has a public SHA-256 hash and the source code is on GitHub<span class="if-scanned" hidden>, and every release is scanned on VirusTotal</span>. <a href="safe.html">See the proof</a>.</p>
+        <p>Smart App Control may flag the setup or the launcher when you run it. Krovex is still a small client that not many people have downloaded yet, so Windows doesn't recognise it. A block does not mean it is malware. Windows reacts this way to anything new that isn't widely downloaded.</p>
+        <p>You may see a message like <strong>&ldquo;Unable to execute file &hellip; Krovex Launcher.exe. CreateProcess failed; code 4551. An Application Control policy has blocked this file.&rdquo;</strong> Error code 4551 is Windows Smart App Control blocking a program it doesn't know yet. It is not a problem with your install and nothing is wrong with your PC. Windows may also say &ldquo;Smart App Control blocked a part of this app&rdquo; or &ldquo;This app has been blocked for your protection&rdquo;. All of these mean the same thing.</p>
+        <p>If it happens, wait 5&ndash;10 minutes and run it again. That will most likely work.</p>
+        <p>Still blocked? Email <a href="mailto:apexmoto.com1@gmail.com">apexmoto.com1@gmail.com</a> or join our <a href="https://discord.gg/HZk2wXyQRu" target="_blank" rel="noopener noreferrer">Discord server</a> and open a ticket. The Discord is checked far more often than email, so you are much more likely to get a quick answer there.</p>
+      </aside>    </section>
+
+    <hr class="div">
+
+    <section class="api" id="review" aria-labelledby="review-heading">
+      <h2 id="review-heading">Microsoft sign-in and API access</h2>
+      <p>Krovex opens Microsoft sign-in in the system browser and uses OAuth authorization code with PKCE. The website has no sign-in or account storage. Create instances and add accounts in your own copy of the launcher.</p>
+      <p>We requested Minecraft Java Edition Game Service API access to verify a player's access to Java Edition and retrieve their Minecraft profile — Mojang's enforcement team reviewed the request and approved Krovex's application ID for their API allow list. Sign-in is live.</p>
+      <p>The launcher is in active development. The downloads above include the Fabric mod and the Windows launcher.</p>
+    </section>
+
+    <hr class="div">
+
+    <section class="feedback" id="feedback" aria-labelledby="feedback-heading">
+      <h2 id="feedback-heading">Experiencing any bugs? Want to suggest something?</h2>
+      <p>Join the Krovex Discord server. Report bugs, ask for features, or just ask a question. The Discord is checked far more often than email, so that is the fastest way to get an answer.</p>
+      <a class="btn" href="https://discord.gg/HZk2wXyQRu" target="_blank" rel="noopener noreferrer">Join the Discord</a>
+      <p class="feedback-link">Invite link: <a href="https://discord.gg/HZk2wXyQRu" target="_blank" rel="noopener noreferrer">https://discord.gg/HZk2wXyQRu</a></p>
+    </section>
+
+    <hr class="div">
+    <section class="trust" id="trust" aria-labelledby="trust-heading">
+      <h2 id="trust-heading">Approved by Mojang &amp; Microsoft</h2>
+      <p>Worried this is a scam, or that signing in could put your Minecraft account at risk? It isn't, and here's why you can check that yourself instead of taking our word for it: a custom launcher can't use real Microsoft sign-in at all unless Mojang's enforcement team reviews and approves its application ID first. If Krovex weren't approved, the sign-in button simply wouldn't work.</p>
+      <p>Krovex's application was reviewed and added to Mojang's API allow list on November 23, 2026. Here's the actual approval email from Mojang/Microsoft's enforcement team:</p>
+      <figure class="trust-proof">
+        <img src="approval-email.png" alt="Email from Minecraft Enforcement (MCENotify@microsoft.com), dated Nov 23 2026, confirming: &quot;Your application(s) in this batch met the required criteria and have been approved for our allow list. We did not identify any block outcomes in this reviewed batch.&quot;" loading="lazy">
+        <figcaption>Minecraft Enforcement Notification — appID approved for the Minecraft API allow list, Nov 23, 2026.</figcaption>
+      </figure>
+      <p class="trust-note">Krovex Client is an independent project, not an official Mojang or Microsoft product — this approval means our app is permitted to use Minecraft's sign-in and profile APIs, not that Krovex is made or endorsed by them.</p>
+    </section>
+
+    <hr class="div">
+
+    <section class="api" id="source" aria-labelledby="source-heading">
+      <h2 id="source-heading">See the code yourself</h2>
+      <p>The full source code of the Krovex mod and launcher is public on GitHub, so anyone can read it and check exactly what Krovex does: no malware, no hidden data collection. It is updated with every release, so it matches what you download here.</p>
+      <p>The code is public to read, not to reuse: all rights reserved. Copying it into another client or mod is not allowed.</p>
+      <a class="btn secondary" href="https://github.com/leocruzy969-source/krovex-client" target="_blank" rel="noopener noreferrer">View the source code</a>
+    </section>
+  </main>
+
+  <footer class="site">
+    <nav class="footer-links" aria-label="Legal">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="cookies.html">Cookie Policy</a>
+      <a href="https://github.com/leocruzy969-source/krovex-client" target="_blank" rel="noopener noreferrer">Source code</a>
+    </nav>
+    <div class="footer-contact">Contact: <a href="mailto:apexmoto.com1@gmail.com">apexmoto.com1@gmail.com</a> &middot; <a href="https://discord.gg/HZk2wXyQRu" target="_blank" rel="noopener noreferrer">Discord</a> <span class="contact-hint">(checked far more often than email, so you will usually get a reply there much sooner)</span></div>
+    <div>Krovex Client is an independent project and is unaffiliated with Mojang or Microsoft.</div>
+  </footer>
+</div>
+
+<script src="cookie-consent.js"></script>
+<script src="trust-data.js"></script>
+<script src="trust.js"></script>
+<script>
+/* The version numbers and dates come from version.json in the releases repo, which publish-site.ps1 rewrites on every release,
+   so this page never needs editing for a new version. If it cannot be loaded, the numbers written above stay. */
+(function () {
+  function show(v) {
+      var label = new Date(v.date + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+      [["mod-version", v.mod], ["launcher-version", v.launcher]].forEach(function (p) {
+        var el = document.getElementById(p[0]); if (el && p[1]) el.textContent = p[1];
+      });
+      document.querySelectorAll("time.updated-time").forEach(function (t) { t.setAttribute("datetime", v.date); t.textContent = label; });
+  }
+  if (window.KROVEX_TRUST) show({ mod: window.KROVEX_TRUST.mod, launcher: window.KROVEX_TRUST.launcher, date: window.KROVEX_TRUST.date });
+  fetch("https://raw.githubusercontent.com/leocruzy969-source/krovex-releases/main/version.json", { cache: "no-store" })
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+    .then(show)
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>
