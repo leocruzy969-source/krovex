@@ -1,13 +1,13 @@
-/* Written by tools/write-site-data.ps1 from the published trust.json (0.1.189). Do not edit by hand. */
+/* Written by tools/write-site-data.ps1 from the published trust.json (0.1.193). Do not edit by hand. */
 window.KROVEX_TRUST = {
-    "version":  "0.1.189",
-    "date":  "2026-12-13",
+    "version":  "0.1.193",
+    "date":  "2026-12-14",
     "github":  "https://github.com/leocruzy969-source/krovex-client",
     "files":  [
                   {
                       "name":  "Krovex-Client.jar",
-                      "size":  2728485,
-                      "sha256":  "2b4dcd0f573807f88a42e6a5dfeae834bb5bdb22bb64ceef87ed1df2eb88b224",
+                      "size":  2748398,
+                      "sha256":  "f87426be71d7dbcce3e4d670b75644fea1a325ed4e227dda7b2576dd2b4f9a18",
                       "signed":  false
                   },
                   {
@@ -18,12 +18,12 @@ window.KROVEX_TRUST = {
                   },
                   {
                       "name":  "Krovex-Launcher.jar",
-                      "size":  10318684,
-                      "sha256":  "3c817674cdc6b007fd153bd389fa45f3ba916ac0d59042ec9e8bb4902e3cf178",
+                      "size":  10338202,
+                      "sha256":  "977826ad99cf4eb248aa13ef2eacb609fd073f22b2d73987c822a33f3d3e6a20",
                       "signed":  false
                   }
               ],
-    "mod":  "0.1.189",
-    "launcher":  "0.1.189",
+    "mod":  "0.1.193",
+    "launcher":  "0.1.193",
     "label":  "Beta 1.0"
 };
