@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy · Krovex Client</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 32'%3E%3Crect width='34' height='32' rx='8' fill='%2305060a'/%3E%3Cpath fill='white' d='M9 6h5v9l9-9h6.5L19 16.5 30 26h-7l-9-8v8H9Z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 32'%3E%3Crect width='34' height='32' rx='8' fill='%2312141f'/%3E%3Cpath fill='white' d='M7.36 6.55L12.45 6.55L11.36 14.55L21.18 6.55L27.00 6.55L17.18 15.27L24.82 25.45L18.64 25.45L13.04 18.04L12.02 25.45L7.00 25.45Z'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:"Inter";src:url(fonts/inter-regular.ttf) format("truetype");font-weight:300 449;font-style:normal;font-display:swap}
 @font-face{font-family:"Inter";src:url(fonts/inter-medium.ttf) format("truetype");font-weight:450 549;font-style:normal;font-display:swap}
@@ -768,7 +768,7 @@ main{overflow-x:clip}
               <stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#b9c3d8"/><stop offset=".6" stop-color="#ffffff"/><stop offset="1" stop-color="#8e9ab3"/>
             </linearGradient>
           </defs>
-          <path fill="url(#chrome)" d="M9 6h5v9l9-9h6.5L19 16.5 30 26h-7l-9-8v8H9Z"/>
+          <path fill="url(#chrome)" d="M5.92 5.13L11.77 5.13L10.52 14.33L21.81 5.13L28.50 5.13L17.21 15.16L25.99 26.87L18.88 26.87L12.44 18.34L11.27 26.87L5.50 26.87Z"/>
           
         </svg>
         <span><b>krovex</b> client</span>
@@ -782,7 +782,7 @@ main{overflow-x:clip}
 
   <main id="top"><div class="wrap doc">
     <h1>Privacy Policy</h1>
-    <p class="effective">Last updated: December 10, 2026</p>
+    <p class="effective">Last updated: December 19, 2026</p>
 
     <div class="legal-note">
       This policy covers <strong>this website</strong> only. The Krovex Fabric mod and the
@@ -842,16 +842,23 @@ main{overflow-x:clip}
 
     <h2>Downloaded software (mod &amp; launcher)</h2>
     <p>
-      The Krovex Launcher signs in to Minecraft using Microsoft's own OAuth
+      The Krovex Launcher, and the mod when you add an account in game, sign in to Minecraft using Microsoft's own OAuth
       "authorization code with PKCE" flow, opened in your system browser. That sign-in
       happens directly between you and Microsoft — the website has no sign-in page and
-      stores no account data. Game profiles, instances, and any Microsoft account tokens
-      are stored locally on your own computer by the launcher, not uploaded to us.
+      stores no account data. Krovex never sees your password.
+    </p>
+    <p>
+      The launcher and the mod share one account list, kept only on your own computer in the
+      <code>.krovex</code> folder of your user profile: your Minecraft name, player ID and skin address, and
+      the Microsoft sign-in of each account, encrypted, with its key stored next to it. Nothing of it is
+      uploaded to us. "Remove" in the account list deletes an account and its stored sign-in from both. If you
+      start the game with another launcher, Krovex never reads that launcher's account files. Signing in and
+      switching accounts contacts Microsoft, Xbox Live and Minecraft's own servers.
     </p>
     <p>
       We are requesting Minecraft Java Edition Game Service API access solely to verify a
       signed-in player's access to Java Edition and retrieve their public Minecraft profile
-      inside the launcher. Mojang approved Krovex's application ID for the Minecraft API allow list on November 23, 2026.
+      inside the launcher and the mod. Mojang approved Krovex's application ID for the Minecraft API allow list on November 23, 2026.
     </p>
 
 
@@ -940,6 +947,21 @@ main{overflow-x:clip}
       only file fingerprints (hashes), the Minecraft version and the mod loader to api.modrinth.com.
       The automatic check can be turned off in Settings &gt; Privacy.
     </p>
+    <h3>Skins (launcher)</h3>
+    <p>
+      The Skins tab reads and changes your own skin and cape through Minecraft's official profile
+      service, with the Microsoft login you already gave the launcher. Skins you save stay on your
+      PC. "Get their skin" asks Mojang for the public skin of the name you type.
+    </p>
+    <h3>Tier Tagger</h3>
+    <p>
+      Off until you turn it on. While it is on, the Minecraft IDs of players near you, players in the
+      Tab list and yourself are sent to the tier list websites you picked (MCTiers, NovaTiers, PvPHQ,
+      SubTiers, PvPTiers), to ask for their public tiers. Your server, your login and your messages are
+      never sent. Like any website, those sites can see your IP address. Answers are kept on your own PC
+      for up to 7 days.
+    </p>
+
     <h2>Your rights</h2>
     <p>
       Since this site collects no personal data through forms or accounts, there is generally
@@ -964,7 +986,7 @@ main{overflow-x:clip}
   <footer>
     <div class="wrap foot">
       <a class="logo" href="index.html#top" aria-label="Krovex Client home">
-        <svg viewBox="0 0 34 32" aria-hidden="true"><path fill="url(#chrome)" d="M9 6h5v9l9-9h6.5L19 16.5 30 26h-7l-9-8v8H9Z"/></svg>
+        <svg viewBox="0 0 34 32" aria-hidden="true"><path fill="url(#chrome)" d="M5.92 5.13L11.77 5.13L10.52 14.33L21.81 5.13L28.50 5.13L17.21 15.16L25.99 26.87L18.88 26.87L12.44 18.34L11.27 26.87L5.50 26.87Z"/></svg>
         <span><b>krovex</b> client</span>
       </a>
       <nav aria-label="Footer"><a href="index.html#features">Features</a><a href="index.html#theme">Menu</a><a href="index.html#shots">Screenshots</a><a href="index.html#beta">New</a><a href="index.html#downloads">Download</a><a href="index.html#install">Install</a><a href="safe.html">Is it safe?</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="cookies.html">Cookies</a><a href="https://discord.gg/HZk2wXyQRu" target="_blank" rel="noopener noreferrer">Discord</a></nav>
