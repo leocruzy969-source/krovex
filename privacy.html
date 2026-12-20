@@ -782,7 +782,7 @@ main{overflow-x:clip}
 
   <main id="top"><div class="wrap doc">
     <h1>Privacy Policy</h1>
-    <p class="effective">Last updated: December 19, 2026</p>
+    <p class="effective">Last updated: December 20, 2026</p>
 
     <div class="legal-note">
       This policy covers <strong>this website</strong> only. The Krovex Fabric mod and the
@@ -877,7 +877,7 @@ main{overflow-x:clip}
       launcher): once per game start it reads the same <code>version.json</code>, and if a newer mod is
       out it downloads it from the same place, checks our signature, and puts it in your mods folder
       after you close the game. Nothing personal is sent. You can switch this off with the
-      Auto-update module.
+      Auto-update switch in the Krovex menu (Settings &gt; General).
     </p>
     <h3>Automatic Java download</h3>
     <p>
@@ -905,15 +905,11 @@ main{overflow-x:clip}
     <p>
       Krovex Capes is off until you turn it on (Cosmetics). When it is on and
       "Share my cape and see other Krovex players' capes" is on, the mod talks to our cape server
-      (krovex-capes.krovex-capes.workers.dev, run on Cloudflare). To prove which Minecraft account
-      is yours it uses Mojang's own server-join check, the same one Minecraft servers use: your
-      Microsoft or Minecraft login never reaches us; we only receive your Minecraft username and ID
-      from Mojang. We store your Minecraft ID and name, the cape, wings and hat you picked, and a sign-in code (kept only as
+      (krovex-capes.krovex-capes.workers.dev, run on Cloudflare). To prove which Minecraft account is yours, your game sends a player certificate and a public profile (your name, ID and skin address) that Mojang signed, and our server checks those signatures. Your Microsoft or Minecraft login never reaches us. We store your Minecraft ID and name, the cape, wings and hat you picked, and a sign-in code (kept only as
       a hash) that expires after 30 days. To show other players' capes, the mod sends the Minecraft
       IDs of players near you; we use them only to look up their capes and do not store them. We do
       not log IP addresses (Cloudflare handles network traffic under its own privacy policy).
-      Turning the module or that switch off removes your cape from the server. Offline accounts
-      never use the cape server.
+      Turning the module or that switch off removes your cape from the server. Offline accounts sign in differently (see &ldquo;Offline accounts&rdquo; below).
     </p>
     <h3>Krovex Friends</h3>
     <p>
@@ -961,6 +957,12 @@ main{overflow-x:clip}
       never sent. Like any website, those sites can see your IP address. Answers are kept on your own PC
       for up to 7 days.
     </p>
+
+    <h3>Proxies</h3>
+    <p>If you add a proxy on the Multiplayer screen, your connection to Minecraft servers goes through
+    that proxy, so whoever runs it can see your IP address and which server you join. Use only proxies you trust.
+    Proxy addresses, names and passwords stay on your own PC; the passwords are scrambled there but not encrypted.
+    They are never sent to us.</p>
 
     <h2>Your rights</h2>
     <p>
