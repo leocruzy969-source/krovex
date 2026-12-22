@@ -745,6 +745,24 @@ main{overflow-x:clip}
 .gshot{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel)}
 .gshot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .gshot figcaption{padding:11px 16px;font-size:13.5px;color:var(--ink-2)}
+.gshot a{display:block;cursor:zoom-in}
+/* the screenshot viewer: opens on the page, no new tab */
+.lb{border:0;padding:0;background:none;color:var(--ink);width:100vw;height:100dvh;max-width:none;max-height:none;overflow:hidden}
+.lb[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;gap:14px;padding:64px 84px 22px;animation:lbin .28s var(--ease)}
+.lb::backdrop{background:hsl(228 45% 3% / .88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.lb img{display:block;max-width:100%;max-height:100%;min-height:0;width:auto;height:auto;border-radius:14px;border:1px solid var(--line-2);box-shadow:0 40px 100px hsl(225 70% 2% / .7);user-select:none;-webkit-user-select:none}
+.lb p{font-size:14.5px;color:var(--ink-2);text-align:center}
+.lb p span{margin-left:10px;color:var(--ink-3);font-family:var(--mono);font-size:12.5px}
+.lb button{position:absolute;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--line-2);background:var(--panel-2);transition:background .2s}
+.lb button:hover{background:hsl(225 28% 20% / .95)}
+.lb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lb .lb-x{top:14px;right:18px}
+.lb .lb-p{left:18px;top:calc(50% - 23px)}
+.lb .lb-n{right:18px;top:calc(50% - 23px)}
+@keyframes lbin{from{transform:scale(.96)}}
+html:has(.lb[open]){overflow:hidden}
+@media (max-width:720px){.lb[open]{padding:70px 12px 84px}.lb .lb-p,.lb .lb-n{top:auto;bottom:18px}.lb .lb-p{left:calc(50% - 56px)}.lb .lb-n{right:calc(50% - 56px)}}
+@media (prefers-reduced-motion:reduce){.lb[open]{animation:none}}
 .foot nav{flex-wrap:wrap}
 .legal{margin-top:16px;font-size:12.5px;color:var(--ink-3)}
 .cookie-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:200;max-width:760px;margin:0 auto;padding:16px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;
@@ -1008,16 +1026,16 @@ main{overflow-x:clip}
         <h2 class="reveal">See it <em>in game.</em></h2>
         <p class="sub reveal">Real screenshots from the game and the launcher.</p>
         <div class="gallery">
-          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-title.jpg" target="_blank" rel="noopener"><img src="shot-title.jpg" alt="The Krovex title screen you see when the game starts" loading="lazy" decoding="async"></a><figcaption>Title screen, the first thing you see</figcaption><div class="glare" aria-hidden="true"></div></figure>
-          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-menu.jpg" target="_blank" rel="noopener"><img src="shot-menu.jpg" alt="The Krovex menu home page in game" loading="lazy" decoding="async"></a><figcaption>Krovex menu</figcaption><div class="glare" aria-hidden="true"></div></figure>
-          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-modules.jpg" target="_blank" rel="noopener"><img src="shot-modules.jpg" alt="The Modules page with module cards and switches" loading="lazy" decoding="async"></a><figcaption>Modules</figcaption><div class="glare" aria-hidden="true"></div></figure>
-          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-grading.jpg" target="_blank" rel="noopener"><img src="shot-grading.jpg" alt="Color Grading with a live before and after preview" loading="lazy" decoding="async"></a><figcaption>Color Grading live preview</figcaption><div class="glare" aria-hidden="true"></div></figure>
-          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-hud.jpg" target="_blank" rel="noopener"><img src="shot-hud.jpg" alt="The HUD editor preview with the HUD widgets" loading="lazy" decoding="async"></a><figcaption>HUD editor</figcaption><div class="glare" aria-hidden="true"></div></figure>
-          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-stats.jpg" target="_blank" rel="noopener"><img src="shot-stats.jpg" alt="The Profile page with your play stats" loading="lazy" decoding="async"></a><figcaption>Your stats</figcaption><div class="glare" aria-hidden="true"></div></figure>
-          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-pause.jpg" target="_blank" rel="noopener"><img src="shot-pause.jpg" alt="The new Krovex pause menu with your skin, music and performance cards" loading="lazy" decoding="async"></a><figcaption>Pause menu</figcaption><div class="glare" aria-hidden="true"></div></figure>
-          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-spotlight.jpg" target="_blank" rel="noopener"><img src="shot-spotlight.jpg" alt="The Spotlight pause menu, where the camera turns round to look at you" loading="lazy" decoding="async"></a><figcaption>Spotlight pause menu</figcaption><div class="glare" aria-hidden="true"></div></figure>
-          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-cosmetics.jpg" target="_blank" rel="noopener"><img src="shot-cosmetics.jpg" alt="The Cosmetics page with Krovex capes and a live preview" loading="lazy" decoding="async"></a><figcaption>Cosmetics</figcaption><div class="glare" aria-hidden="true"></div></figure>
-          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-launcher.jpg" target="_blank" rel="noopener"><img src="shot-launcher.jpg" alt="The Krovex Launcher home page" loading="lazy" decoding="async"></a><figcaption>Krovex Launcher</figcaption><div class="glare" aria-hidden="true"></div></figure>
+          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-title.jpg"><img src="shot-title.jpg" alt="The Krovex title screen you see when the game starts" loading="lazy" decoding="async"></a><figcaption>Title screen, the first thing you see</figcaption><div class="glare" aria-hidden="true"></div></figure>
+          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-menu.jpg"><img src="shot-menu.jpg" alt="The Krovex menu home page in game" loading="lazy" decoding="async"></a><figcaption>Krovex menu</figcaption><div class="glare" aria-hidden="true"></div></figure>
+          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-modules.jpg"><img src="shot-modules.jpg" alt="The Modules page with module cards and switches" loading="lazy" decoding="async"></a><figcaption>Modules</figcaption><div class="glare" aria-hidden="true"></div></figure>
+          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-grading.jpg"><img src="shot-grading.jpg" alt="Color Grading with a live before and after preview" loading="lazy" decoding="async"></a><figcaption>Color Grading live preview</figcaption><div class="glare" aria-hidden="true"></div></figure>
+          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-hud.jpg"><img src="shot-hud.jpg" alt="The HUD editor preview with the HUD widgets" loading="lazy" decoding="async"></a><figcaption>HUD editor</figcaption><div class="glare" aria-hidden="true"></div></figure>
+          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-stats.jpg"><img src="shot-stats.jpg" alt="The Profile page with your play stats" loading="lazy" decoding="async"></a><figcaption>Your stats</figcaption><div class="glare" aria-hidden="true"></div></figure>
+          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-pause.jpg"><img src="shot-pause.jpg" alt="The new Krovex pause menu with your skin, music and performance cards" loading="lazy" decoding="async"></a><figcaption>Pause menu</figcaption><div class="glare" aria-hidden="true"></div></figure>
+          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-spotlight.jpg"><img src="shot-spotlight.jpg" alt="The Spotlight pause menu, where the camera turns round to look at you" loading="lazy" decoding="async"></a><figcaption>Spotlight pause menu</figcaption><div class="glare" aria-hidden="true"></div></figure>
+          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-cosmetics.jpg"><img src="shot-cosmetics.jpg" alt="The Cosmetics page with Krovex capes and a live preview" loading="lazy" decoding="async"></a><figcaption>Cosmetics</figcaption><div class="glare" aria-hidden="true"></div></figure>
+          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-launcher.jpg"><img src="shot-launcher.jpg" alt="The Krovex Launcher home page" loading="lazy" decoding="async"></a><figcaption>Krovex Launcher</figcaption><div class="glare" aria-hidden="true"></div></figure>
         </div>
       </div>
     </section>
@@ -1829,6 +1847,34 @@ main{overflow-x:clip}
   if(fine)addEventListener('pointermove',function(e){mx=e.clientX/W-.5;my=e.clientY/innerHeight-.5;},{passive:true});
   document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run){last=0;if(warp)warp=null;requestAnimationFrame(loop);}});
   requestAnimationFrame(loop);
+})();
+</script>
+<dialog class="lb" id="lb" aria-label="Screenshot">
+  <img alt="">
+  <p aria-live="polite"></p>
+  <button type="button" class="lb-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button type="button" class="lb-p" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+  <button type="button" class="lb-n" aria-label="Next screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+</dialog>
+<script>
+/* screenshots open on the page: arrows, swipe, Esc or a click beside the picture */
+(function(){
+  var lb=document.getElementById('lb'), links=[].slice.call(document.querySelectorAll('.gallery .gshot a')), at=0, x0=null;
+  if(!lb||!lb.showModal||!links.length)return;                       // very old browser: the picture opens in this tab
+  var img=lb.querySelector('img'), cap=lb.querySelector('p');
+  function show(i){ at=(i+links.length)%links.length; var a=links[at], small=a.querySelector('img');
+    img.src=a.href; img.alt=small.alt; cap.textContent=a.parentNode.querySelector('figcaption').textContent;
+    var n=document.createElement('span'); cap.appendChild(document.createTextNode(' ')); n.textContent=(at+1)+' / '+links.length; cap.appendChild(n); }
+  links.forEach(function(a,i){ a.addEventListener('click',function(e){
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;             // Ctrl + click still opens a tab
+    e.preventDefault(); show(i); lb.showModal(); }); });
+  lb.addEventListener('close',function(){ links[at].focus({preventScroll:true}); });
+  lb.addEventListener('click',function(e){ var b=e.target.closest('button');
+    if(!b){ if(e.target!==img)lb.close(); return; }
+    if(b.className==='lb-x')lb.close(); else show(at+(b.className==='lb-n'?1:-1)); });
+  lb.addEventListener('keydown',function(e){ if(e.key==='ArrowRight')show(at+1); else if(e.key==='ArrowLeft')show(at-1); else return; e.preventDefault(); });
+  lb.addEventListener('touchstart',function(e){ x0=e.touches.length===1?e.touches[0].clientX:null; },{passive:true});
+  lb.addEventListener('touchend',function(e){ if(x0===null)return; var d=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(d)>50)show(at+(d<0?1:-1)); },{passive:true});
 })();
 </script>
 <script src="cookie-consent.js"></script>
