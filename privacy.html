@@ -782,14 +782,13 @@ main{overflow-x:clip}
 
   <main id="top"><div class="wrap doc">
     <h1>Privacy Policy</h1>
-    <p class="effective">Last updated: December 20, 2026</p>
+    <p class="effective">Last updated: December 22, 2026</p>
 
-    <div class="legal-note">
-      This policy covers <strong>this website</strong> only. The Krovex Fabric mod and the
-      Krovex Launcher are separate pieces of
-      software that run on your own computer — what they do with data locally is covered
-      in the "Downloaded software" section below, not by your browser visiting this page.
-    </div>
+    <p>
+      The first part of this policy is about <strong>this website</strong>. The Krovex mod and the
+      Krovex Launcher are programs that run on your own computer. What they store and send is
+      explained under "Downloaded software" below.
+    </p>
 
     <h2>Who we are</h2>
     <p>
@@ -812,7 +811,7 @@ main{overflow-x:clip}
       Policy</a>). That value stays on your device and is never sent to us.
     </p>
     <p>
-      Like virtually any website, our hosting provider automatically records standard
+      This site is hosted on GitHub Pages. Like virtually any website host, GitHub automatically records standard
       technical web server logs for security and reliability purposes (e.g. IP address,
       browser type, timestamp, requested page). We don't use these logs to build profiles
       of visitors, and we don't sell or share them.
@@ -823,7 +822,8 @@ main{overflow-x:clip}
       Download buttons on this site link out to GitHub Releases, which is operated by GitHub,
       Inc., not by us. When you click a download link you leave this site and GitHub's own
       <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" target="_blank" rel="noopener noreferrer">privacy statement</a>
-      applies to that download. We do not embed any other third-party SDK, widget, font
+      applies to that download. The home page and the "Is it safe?" page also read the newest version
+      number and file hashes from GitHub (raw.githubusercontent.com). We do not embed any other third-party SDK, widget, font
       loader, or tracking pixel on this site as of the date above. If that changes in the
       future, this policy will be updated to name the service and what it does.
     </p>
@@ -850,15 +850,16 @@ main{overflow-x:clip}
     <p>
       The launcher and the mod share one account list, kept only on your own computer in the
       <code>.krovex</code> folder of your user profile: your Minecraft name, player ID and skin address, and
-      the Microsoft sign-in of each account, encrypted, with its key stored next to it. Nothing of it is
-      uploaded to us. "Remove" in the account list deletes an account and its stored sign-in from both. If you
+      the Microsoft sign-in of each account, encrypted, with its key stored next to it. This list and the Microsoft
+      sign-ins are never uploaded to us. Only if you use cosmetics or Friends does our server get your Minecraft name,
+      ID and skin address (see "Krovex Capes" below). "Remove" in the account list deletes an account and its stored sign-in from both. If you
       start the game with another launcher, Krovex never reads that launcher's account files. Signing in and
       switching accounts contacts Microsoft, Xbox Live and Minecraft's own servers.
     </p>
     <p>
-      We are requesting Minecraft Java Edition Game Service API access solely to verify a
-      signed-in player's access to Java Edition and retrieve their public Minecraft profile
-      inside the launcher and the mod. Mojang approved Krovex's application ID for the Minecraft API allow list on November 23, 2026.
+      Krovex uses the Minecraft Java Edition Game Service API to check that a signed-in player owns
+      Java Edition, to get their Minecraft profile and, on the launcher's Skins tab, to show and change their own
+      skin and cape. Mojang approved Krovex's application ID for the Minecraft API allow list on November 23, 2026.
     </p>
 
 
@@ -903,33 +904,47 @@ main{overflow-x:clip}
     </p>
     <h3>Krovex Capes</h3>
     <p>
-      Krovex Capes is off until you turn it on (Cosmetics). When it is on and
-      "Share my cape and see other Krovex players' capes" is on, the mod talks to our cape server
-      (krovex-capes.krovex-capes.workers.dev, run on Cloudflare). To prove which Minecraft account is yours, your game sends a player certificate and a public profile (your name, ID and skin address) that Mojang signed, and our server checks those signatures. Your Microsoft or Minecraft login never reaches us. We store your Minecraft ID and name, the cape, wings and hat you picked, and a sign-in code (kept only as
-      a hash) that expires after 30 days. To show other players' capes, the mod sends the Minecraft
-      IDs of players near you; we use them only to look up their capes and do not store them. We do
+      Nothing is sent to our server until you open the Cosmetics or Friends page, wear a Krovex cosmetic, play an emote or
+      use Friends. Opening one of those pages already signs you in to our server, which then stores your Minecraft ID and
+      name (the Cosmetics page only does so while its sharing switch is on). While you wear a cosmetic and the
+      sharing switch on the Cosmetics page is on, the mod asks our cape server (krovex-capes.krovex-capes.workers.dev,
+      run on Cloudflare) about the Minecraft IDs of players near you, to show you their capes, wings, hats, pets,
+      trails and emotes. We use those IDs only for that answer and do not store them.
+    </p>
+    <p>
+      While you share, other Krovex players can see what you wear. To prove which Minecraft account is yours, your game sends a player certificate and a public profile (your name, ID and skin address) that Mojang signed, and our server checks those signatures. Your Microsoft or Minecraft login never reaches us. We store your Minecraft ID and name, the cape, wings and hat you picked, and a sign-in code (kept only as
+      a hash) that expires after 30 days. Your Minecraft ID and name stay stored until you ask us to delete them. We do
       not log IP addresses (Cloudflare handles network traffic under its own privacy policy).
-      Turning the module or that switch off removes your cape from the server. Offline accounts sign in differently (see &ldquo;Offline accounts&rdquo; below).
+      Taking a cosmetic off, or turning that switch off, removes it from the server while you are in a world. If you do it on the title screen, join a world before you close the game. Offline accounts sign in differently (see &ldquo;Offline accounts&rdquo; below).
     </p>
     <h3>Krovex Friends</h3>
     <p>
       Friends is off until you turn it on (Friends page). It uses the same cape server and sign-in.
-      While it is on we store your friends list (the Minecraft IDs you added and who added you) and,
-      about every 30 seconds, that you are online and when you were last seen. If "Show my server to my friends"
-      is on, we also store the address of the server you are playing on, and only mutual friends can
-      see it. Friends who are not mutual only see your name. Turning Friends off stops these updates
-      and marks you offline; removing a friend deletes that link. The launcher can also show this list on its Home page (off until you turn it on in Settings &gt; Privacy); it signs in the same way and stores nothing more.
+      We store your friends list (the Minecraft IDs you added and who added you). While Friends is on, the game
+      also tells us about every 30 seconds that you are online, and we store when you were last seen. If "Show my server to my friends" is on, we also store where you play (the server address,
+      Singleplayer or Realms). Only mutual friends (you both added each other) can see that you are online and where you play. Friends who are not mutual only see your name. Turning Friends off stops
+      these updates and marks you offline; your friends list and the time you were last seen stay stored until you
+      remove your friends or ask us to delete them. Removing a friend takes them off your list; you stay on theirs
+      until they remove you. The launcher can also show this list on its Home page (off until you turn it on in Settings &gt; Privacy); it signs in the same way and stores nothing more.
     </p>
     <h3>Friend messages and invites</h3>
     <p>
-      Messages and server invites you send to a mutual friend go through the cape server so they can
-      reach your friend on another server. They are stored until they are 7 days old, then deleted.
-      Only you and that friend can read them. Removing a friend hides their messages from you.
+      Messages and server invites go through the cape server so they can reach a mutual friend on another server. We store who sent
+      them, who they are for, the text and the time.
+    </p>
+    <p>
+      In the game only you and that friend can see them, other players cannot. They are
+      <strong>not end-to-end encrypted</strong>: they are stored as normal text, so the people who run Krovex
+      could technically read them. Do not send passwords, codes or other secrets. Once they are 7 days old nobody can
+      open them in the game any more, and they are deleted the next time anyone sends a message. Removing a
+      friend hides their messages from you, but does not delete them sooner.
     </p>
     <h3>Pets, trails and emotes</h3>
     <p>
       Like capes, the pet and trail you picked are stored on the cape server so other Krovex players
-      can see them. When you play an emote, its name is stored for a few seconds for the same reason.
+      can see them. When you play an emote, the server keeps that last emote and its time, so players near you
+      can see it. With sharing off no new emotes are sent; the
+      last one stays stored until you ask us to delete it.
     </p>
     <h3>Offline accounts</h3>
     <p>
@@ -937,7 +952,11 @@ main{overflow-x:clip}
       (<code>.krovex/offline-key.txt</code>) and sends it with your player name to the cape server, so nobody
       else can use that name there. We store only a scrambled (hashed) form of the key.
     </p>
-    <h3>Mod update check (launcher)</h3>
+    <h3>Modrinth (launcher)</h3>
+    <p>
+      What you search for in the launcher's Explore tab is sent to Modrinth (api.modrinth.com), and mods, packs
+      and shaders you install come from there.
+    </p>
     <p>
       On an instance's Content tab the launcher can ask Modrinth whether your mods have updates. It sends
       only file fingerprints (hashes), the Minecraft version and the mod loader to api.modrinth.com.
@@ -947,7 +966,14 @@ main{overflow-x:clip}
     <p>
       The Skins tab reads and changes your own skin and cape through Minecraft's official profile
       service, with the Microsoft login you already gave the launcher. Skins you save stay on your
-      PC. "Get their skin" asks Mojang for the public skin of the name you type.
+      PC. When you type a player's name to get their skin, Mojang is asked for the public skin of that name.
+    </p>
+    <h3>Music</h3>
+    <p>
+      The game reads the song you play in the Spotify app through Windows' own media
+      controls. There is nothing to sign in to. To find lyrics, it sends the artist, title and length of the song
+      to LRCLIB (lrclib.net). This is on by default while Music is on; turn it off with Music &gt; "Find lyrics
+      automatically".
     </p>
     <h3>Tier Tagger</h3>
     <p>
@@ -958,6 +984,13 @@ main{overflow-x:clip}
       for up to 7 days.
     </p>
 
+    <h3>Crash files</h3>
+    <p>
+      Crash reports and logs are files on your own PC. Krovex never sends them anywhere by itself. They can
+      hold private details about your PC and your game, so only send them to people you trust and do not post them in
+      public.
+    </p>
+
     <h3>Proxies</h3>
     <p>If you add a proxy on the Multiplayer screen, your connection to Minecraft servers goes through
     that proxy, so whoever runs it can see your IP address and which server you join. Use only proxies you trust.
@@ -966,11 +999,11 @@ main{overflow-x:clip}
 
     <h2>Your rights</h2>
     <p>
-      Since this site collects no personal data through forms or accounts, there is generally
-      nothing to access, correct, or delete on our end. If you believe we hold information
-      about you (for example, from an email you sent us) and want it corrected or deleted,
-      email <a href="mailto:apexmoto.com1@gmail.com">apexmoto.com1@gmail.com</a> and we'll
-      action it.
+      This website collects no personal data through forms or accounts. If you used Krovex cosmetics or
+      Friends, our server holds the data described above. To see it, correct it or have it deleted, email
+      <a href="mailto:apexmoto.com1@gmail.com">apexmoto.com1@gmail.com</a> with your Minecraft name. We may ask you
+      to show that the account is yours. The same address works for anything else we may hold about you,
+      such as an email you sent us.
     </p>
 
     <h2>Changes to this policy</h2>
@@ -991,7 +1024,7 @@ main{overflow-x:clip}
         <svg viewBox="0 0 34 32" aria-hidden="true"><path fill="url(#chrome)" d="M5.92 5.13L11.77 5.13L10.52 14.33L21.81 5.13L28.50 5.13L17.21 15.16L25.99 26.87L18.88 26.87L12.44 18.34L11.27 26.87L5.50 26.87Z"/></svg>
         <span><b>krovex</b> client</span>
       </a>
-      <nav aria-label="Footer"><a href="index.html#features">Features</a><a href="index.html#theme">Menu</a><a href="index.html#shots">Screenshots</a><a href="index.html#beta">New</a><a href="index.html#downloads">Download</a><a href="index.html#install">Install</a><a href="safe.html">Is it safe?</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="cookies.html">Cookies</a><a href="https://discord.gg/HZk2wXyQRu" target="_blank" rel="noopener noreferrer">Discord</a></nav>
+      <nav aria-label="Footer"><a href="index.html#features">Features</a><a href="index.html#theme">Menu</a><a href="index.html#shots">Screenshots</a><a href="index.html#beta">New</a><a href="index.html#downloads">Download</a><a href="index.html#install">Install</a><a href="safe.html">Is it safe?</a><a href="creators/">Creators</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="cookies.html">Cookies</a><a href="https://discord.gg/HZk2wXyQRu" target="_blank" rel="noopener noreferrer">Discord</a></nav>
     </div>
     <div class="wrap legal">Krovex Client is an independent project and is unaffiliated with Mojang or Microsoft.</div>
   </footer>
@@ -1208,14 +1241,14 @@ main{overflow-x:clip}
       ['Combat','custom-crosshair','Custom Crosshair','Pick a crosshair shape, colour and size, or draw your own pixel by pixel.','LOW'],
       ['Combat','crosshair-indicator','Crosshair Indicator','Your crosshair changes shape and colour while you aim at a player you can hit.','LOW'],
       ['Combat','hitboxes','Coloured Hitboxes','Shows the hitboxes of players, mobs and items in your theme colour or another colour.','MED'],
-      ['Combat','hit-colour','Hit Colour','Changes the red flash on a mob or player you hit to your theme colour, or another colour.','LOW'],
+      ['Combat','hit-colour','Damage Tint','Tints players and mobs, skin and armor, when they take damage. Pick the colour.','LOW'],
       ['Combat','hit-particles','Hit Particles','Change the crit and sharpness particles: colour, amount, or hide them.','MED'],
       ['Combat','kill-effects','Kill Effects','Lightning, a firework or a particle burst where a player you fought dies.','MED'],
       ['Interface','custom-hotbar','Custom Hotbar','A glass hotbar in the Krovex look, with your theme colour on the selected slot.','LOW'],
       ['Interface','scoreboard','Scoreboard','Resize and move the sidebar scoreboard, hide its red numbers and change its background.','LOW'],
       ['Interface','boss-titles','Boss Bar and Titles','Resize, move or hide the boss bar, and shrink or hide the big titles servers put on your screen.','LOW'],
       ['Interface','better-tab','Better Tab List','Ping in milliseconds with colours in the Tab player list.','LOW'],
-      ['Interface','chat-plus','Better Chat','Timestamps, repeated messages stacked as x2 / x3, new lines fade in, tinted background, right-click to copy.','LOW'],
+      ['Interface','chat-plus','Better Chat','Search, tabs, word filters, symbols and a key to peek at chat. Also timestamps, stacked repeats and right-click to copy.','LOW'],
       ['Interface','chat-heads','Chat Heads','Player faces in front of their chat messages.','LOW'],
       ['Interface','clear-inventory','Clear Inventory','See-through inventories, chests and containers: no panel, just your items on soft dark slots.','LOW'],
       ['Interface','shulker-preview','Shulker Box Preview','Hover a shulker box in your inventory to see inside it, like opening it: the items in a grid in the box\'s colour.','LOW'],
@@ -1245,8 +1278,7 @@ main{overflow-x:clip}
       ['Utility','discord-rpc','Discord Rich Presence','Shows Krovex Client with the purple K logo on your Discord profile while you play.','LOW'],
       ['Utility','borderless-fullscreen','Borderless Fullscreen','Fullscreen (F11) as a window without a frame: the mouse stays visible with overlays like Medal, and alt-tab is instant.','LOW'],
       ['Utility','background-fps','Background FPS Limit','Caps the frame rate while the game window is not in focus.','LOW'],
-      ['Utility','particle-controls','Particle Controls','Reduce or hide distracting particle effects.','LOW'],
-      ['Utility','keybind-conflicts','Keybind Conflicts','Asks before you bind a Krovex key that another mod or the game already uses.','LOW']
+      ['Utility','particle-controls','Particle Controls','Reduce or hide distracting particle effects.','LOW']
     ];
     var CAT={Interface:'M4 4h16v12H8l-4 4V4ZM8 9h8M8 12h5',Utility:'M14 7a4 4 0 0 1-5 5L4 17l3 3 5-5a4 4 0 0 0 5-5l-3 3-3-3Z',Combat:'M4 20 15 9M14 4l6 6M14 4c2-1 4 0 6 6',Vision:'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',Camera:'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',Visuals:'M12 3 9.5 9.5 3 12l6.5 2.5L12 21l2.5-6.5L21 12l-6.5-2.5Z',World:'M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1',HUD:'M4 5h16v14H4zM4 9h16M9 9v10',Players:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0',Cosmetics:'M3 8l4 4 5-7 5 7 4-4-2 11H5Z'};
     var IC={'fps-counter':'M3 12h4l3-8 4 16 3-8h4','ping':'M4 20v-3M9 20v-7M14 20V9M19 20V5','coordinates':'M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11ZM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z','clock':'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7v5l3 2','server-info':'M4 20v-3M9 20v-7M14 20V9M19 20V5','direction-hud':'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM15.5 8.5l-2 5-5 2 2-5Z','keystrokes':'M3 7h18v10H3zM7 11h.01M11 11h.01M15 11h.01M8 14h8','potion-timers':'M9 3h6M10 3v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2L14 9V3','armor-status':'M8 3 4 6v5h3v10h10V11h3V6l-4-3-2 3h-4Z','item-counter':'M5 8h14l-1 12H6ZM9 8V6a3 3 0 0 1 6 0v2','saturation':'M7 21l4-4M15 3a6 6 0 0 0-5 9l-2 2 3 3 2-2a6 6 0 1 0 2-12Z','dynamic-hud':'M4 5h16v14H4zM8 9h.01M12 9h.01M16 9h.01M8 13h.01M12 13h.01','cps-counter':'M12 3a6 6 0 0 0-6 6v6a6 6 0 0 0 12 0V9a6 6 0 0 0-6-6ZM12 7v4','combo-counter':'M4 9h16M4 15h16M10 3 8 21M16 3l-2 18','reach-display':'M3 8h18v8H3zM7 8v4M11 8v4M15 8v4M19 8v3','totem-pops':'M8 3h8v6l-2 2v4l2 2v4H8v-4l2-2v-4L8 9Z','player-ping':'M3 5h18v14H3zM8 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM5 16a3 3 0 0 1 6 0M14 9h4M14 13h4','equipped-item-indicator':'M7 11V6a2 2 0 0 1 4 0v5M11 10V4a2 2 0 0 1 4 0v6M15 10V7a2 2 0 0 1 4 0v6a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-3l-2.5-4a2 2 0 0 1 3.4-2L7 13','custom-crosshair':'M12 3v6M12 15v6M3 12h6M15 12h6','crosshair-indicator':'M12 3v5M12 16v5M3 12h5M16 12h5M12 12h.01','hitboxes':'M4 4h16v16H4zM9 9h6v6H9z','hit-colour':'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z','hit-particles':'M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3','kill-effects':'M13 2 4 14h7l-1 8 9-12h-7Z','custom-hotbar':'M2 9h20v6H2zM6 9v6M10 9v6M14 9v6M18 9v6','scoreboard':'M4 4h16v16H4zM8 8h8M8 12h8M8 16h5','boss-titles':'M4 8h16v4H4zM8 16h8','better-tab':'M4 6h16M4 12h16M4 18h16','chat-plus':'M4 5h16v11H9l-5 4zM8 9h8M8 12h5','chat-heads':'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01','clear-inventory':'M4 4h16v16H4zM4 10h16M10 4v16','shulker-preview':'M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10','low-fire':'M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-6 1 1 2 2 3 1-1-2 0-4 0-5Z','clear-view':'M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.9 8.4 2 12 2 12s3.6 7 10 7a9.8 9.8 0 0 0 5.4-1.6','small-held-items':'M7 11V6a2 2 0 0 1 4 0v5M11 10V4a2 2 0 0 1 4 0v6M15 10V7a2 2 0 0 1 4 0v6a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-3l-2.5-4a2 2 0 0 1 3.4-2L7 13','shield-size':'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6Z','totem-size':'M8 3h8v6l-2 2v4l2 2v4H8v-4l2-2v-4L8 9Z','glint-colour':'M12 3v4M12 17v4M3 12h4M17 12h4M12 9l1 2 2 1-2 1-1 2-1-2-2-1 2-1Z','item-physics':'M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7','block-outline':'M12 3 3 8v8l9 5 9-5V8ZM3 8l9 5 9-5M12 13v8','block-overlay':'M4 4h7v7H4zM13 13h7v7h-7zM13 4h7v7h-7z','player-outline':'M12 3 3 8v8l9 5 9-5V8ZM3 8l9 5 9-5M12 13v8','own-nametag':'M3 7h18v8H3zM7 11h6','projectile-trails':'M4 20 14 10M14 10l2-6 4 4-6 2ZM4 14l3-3M8 20l3-3','time-changer':'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7v5l3 2','weather-changer':'M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9Z','puddles':'M7 15h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 6a4.5 4.5 0 0 0 1 9ZM8 19l-1 2M12 19l-1 2M16 19l-1 2','weather-audio':'M4 18c2-2 4-2 6 0s4 2 6 0 3-2 4-1M4 12c2-2 4-2 6 0s4 2 6 0 3-2 4-1','zoom':'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM20 20l-4-4M11 8v6M8 11h6','motion-controls':'M3 12a9 9 0 1 0 3-6.7M3 4v5h5','motion-blur':'M3 8h9M3 12h13M3 16h9M17 7a5 5 0 0 1 0 10','toggle-sprint':'M12 4v16M6 14l6 6 6-6','waypoints':'M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11ZM12 7v6M9 10h6','screenshot-tools':'M4 7h4l2-3h4l2 3h4v12H4zM12 16a3 3 0 1 0 0-6a3 3 0 0 0 0 6z','discord-rpc':'M4 5h16v11H9l-5 4z','borderless-fullscreen':'M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6','background-fps':'M3 12h4l3-8 4 16 3-8h4','particle-controls':'M5 5h.01M12 4h.01M19 6h.01M7 12h.01M16 11h.01M5 19h.01M12 18h.01M19 17h.01','keybind-conflicts':'M3 7h18v10H3zM12 9v4M12 15h.01'};

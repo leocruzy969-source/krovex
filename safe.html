@@ -782,7 +782,7 @@ main{overflow-x:clip}
 
   <main id="top"><div class="wrap doc">
     <h1>Is Krovex safe?</h1>
-    <p class="answer"><strong>Yes.</strong> Krovex does not track you and the code is public. You don't have to trust us: you can check it yourself in about two minutes.</p>
+    <p class="answer"><strong>Yes.</strong> Krovex does not track you, and you can read its code. You don't have to trust us: you can check it yourself in about two minutes.</p>
 
     <div class="proof">
       <article class="card" id="check">
@@ -794,26 +794,26 @@ main{overflow-x:clip}
       </article>
       <article class="card">
         <h3>2. Read the source</h3>
-        <p>The code is public on GitHub so anyone can read it (all rights reserved: readable, not reusable), and the downloads are served from our public releases repository on GitHub, so anyone can see what is published.</p>
+        <p>The code of the mod and of most of the launcher is public on GitHub so anyone can read it (all rights reserved: readable, not reusable). Not in there: some older parts of the launcher, and the server behind cosmetics and Friends. The downloads are served from our public releases repository on GitHub, so anyone can see what is published.</p>
         <a class="btn" href="https://github.com/leocruzy969-source/krovex-client" target="_blank" rel="noopener noreferrer">View on GitHub &#8599;</a>
       </article>
     </div>
 
     <h2>What Krovex collects</h2>
     <div class="safe-box">
-      <p><strong>Nothing by default.</strong> No analytics, no tracking, no ads, no account on our website. Nothing is sent to us unless you turn on Capes or Friends (see below).</p>
+      <p><strong>Nothing by default.</strong> No analytics, no tracking, no ads, no account on our website. Nothing about you is sent to us unless you open the Cosmetics or Friends page, wear a cosmetic, play an emote or use Friends (see below).</p>
       <ul>
-        <li>Your settings, profiles and keybinds stay on your PC.</li>
+        <li>Your settings, configs and keybinds stay on your PC, unless you share a config or a modpack yourself.</li>
         <li>Your play stats stay on your PC. The Profile page's playtime and module stats are a file on your computer and are never uploaded.</li>
         <li>Microsoft sign-in, in the launcher or in game, opens in your own browser. Krovex never sees your password, and never reads another launcher's accounts.</li>
-        <li>The only network calls are the ones you would expect: the launcher's and the mod's update checks (GitHub), Minecraft and Fabric downloads, a Java download when you have no Java 21 (Adoptium), and Microsoft sign-in.</li>
-        <li>Two optional features talk to other sites: searching mods in the launcher's Explore tab sends what you type to Modrinth, and automatic song lyrics send the song name and artist to LRCLIB (turn this off in Music &gt; Auto lyrics).</li>
+        <li>The basics need these network calls: the launcher's and the mod's update checks (GitHub), Minecraft and Fabric downloads, a Java download when you have no Java 21 (Adoptium), and Microsoft sign-in.</li>
+        <li>Searching mods in the launcher's Explore tab sends what you type to Modrinth. Song lyrics are looked up on LRCLIB with the artist, title and length of the song (on by default while Music is on; turn it off with Music &gt; "Find lyrics automatically").</li>
         <li>Discord Rich Presence (on by default, needs the Discord app open) shows "Playing Krovex Client" on your Discord profile through the Discord app on your PC. It never shares the server address unless you turn that on, and you can switch it off in the launcher's Settings &gt; Privacy.</li>
-        <li>Krovex Capes (off by default) talks to our cape server so Krovex players see each other's capes. It proves your account with a certificate that Mojang signed for your game, so your login never reaches us; we store your Minecraft name and ID and the cosmetics you picked. See the privacy policy for details.</li>
-        <li>Krovex Friends (off by default) uses the same server to keep your friends list and show mutual friends when you are online (and, if you allow it, which server you are on).</li>
-        <li>Friend messages, pets, trails and emotes use the same server (messages are deleted after 7 days). The launcher can ask Modrinth for mod updates by sending file hashes only.</li>
-        <li>Tier Tagger (off by default) sends the Minecraft IDs of you and the players around you to the tier lists you pick. The launcher's Skins page talks only to Mojang, to show and change your own skin.</li>
-        <li>Crash reports are saved to a file on your PC and only leave if you choose to send one.</li>
+        <li>Cosmetics (off by default): while you wear one, other Krovex players can see it, and the game asks our cape server which cosmetics the players near you wear (by their Minecraft IDs, which we do not store). You can turn sharing off on the Cosmetics page. The game proves your account with a certificate that Mojang signed for your game, so your login never reaches us; we store your Minecraft name and ID and the cosmetics you picked. See the privacy policy for details.</li>
+        <li>Krovex Friends (off by default) uses the same server to keep your friends list and show mutual friends when you are online and where you play. "Show my server to my friends" on the Friends page turns the server part off.</li>
+        <li>Friend messages, pets, trails and emotes use the same server. Other players cannot see your messages, but they are not end-to-end encrypted: they are stored on our server as normal text for about 7 days, so do not send secrets. When you open an instance's Content tab, the launcher asks Modrinth for updates of your mods. It sends only file hashes, the Minecraft version and the mod loader. You can turn this off in the launcher's Settings &gt; Privacy.</li>
+        <li>Tier Tagger (off by default) sends the Minecraft IDs of you and the players around you to the tier lists you pick. The launcher's Skins page talks only to Mojang, to show and change your own skin or get the public skin of a player you name.</li>
+        <li>Crash reports are saved to a file on your PC and only leave if you choose to send one. They can hold private details, so send them only to people you trust.</li>
       </ul>
     </div>
 
@@ -828,14 +828,14 @@ main{overflow-x:clip}
     <div class="steps">
       <article class="card"><div class="step">STEP 1</div><h3>Download</h3><p>Get the installer from the <a href="index.html#downloads">download button</a>.</p></article>
       <article class="card"><div class="step">STEP 2</div><h3>Compare the hash</h3><p>Run the PowerShell line above and compare it with the SHA-256 next to the button.</p></article>
-      <article class="card"><div class="step">STEP 3</div><h3>Read the source</h3><p>Everything Krovex does is in its <a href="https://github.com/leocruzy969-source/krovex-client" target="_blank" rel="noopener noreferrer">public source code</a> on GitHub. You are also free to scan the file with any antivirus you like.</p></article>
+      <article class="card"><div class="step">STEP 3</div><h3>Read the source</h3><p>See what Krovex does in its <a href="https://github.com/leocruzy969-source/krovex-client" target="_blank" rel="noopener noreferrer">public source code</a> on GitHub. You are also free to scan the file with any antivirus you like.</p></article>
     </div>
 
     <h2>For creators and streamers</h2>
     <div class="safe-box">
       <p>Showing Krovex to your viewers? Windows warns about any new app, so show the proof on screen: viewers trust what they can check. The creator kit has a short script to read out and how to show the hash check.</p>
       <p>&ldquo;Windows warns about any new app. Here's the file's hash and the source code.&rdquo;</p>
-      <a class="btn" href="creators/README.md">Creator kit</a>
+      <a class="btn" href="creators/">Creator kit</a>
     </div>
   </div></main>
 
@@ -845,7 +845,7 @@ main{overflow-x:clip}
         <svg viewBox="0 0 34 32" aria-hidden="true"><path fill="url(#chrome)" d="M5.92 5.13L11.77 5.13L10.52 14.33L21.81 5.13L28.50 5.13L17.21 15.16L25.99 26.87L18.88 26.87L12.44 18.34L11.27 26.87L5.50 26.87Z"/></svg>
         <span><b>krovex</b> client</span>
       </a>
-      <nav aria-label="Footer"><a href="index.html#features">Features</a><a href="index.html#theme">Menu</a><a href="index.html#shots">Screenshots</a><a href="index.html#beta">New</a><a href="index.html#downloads">Download</a><a href="index.html#install">Install</a><a href="safe.html">Is it safe?</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="cookies.html">Cookies</a><a href="https://discord.gg/HZk2wXyQRu" target="_blank" rel="noopener noreferrer">Discord</a></nav>
+      <nav aria-label="Footer"><a href="index.html#features">Features</a><a href="index.html#theme">Menu</a><a href="index.html#shots">Screenshots</a><a href="index.html#beta">New</a><a href="index.html#downloads">Download</a><a href="index.html#install">Install</a><a href="safe.html">Is it safe?</a><a href="creators/">Creators</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="cookies.html">Cookies</a><a href="https://discord.gg/HZk2wXyQRu" target="_blank" rel="noopener noreferrer">Discord</a></nav>
     </div>
     <div class="wrap legal">Krovex Client is an independent project and is unaffiliated with Mojang or Microsoft.</div>
   </footer>
@@ -1062,14 +1062,14 @@ main{overflow-x:clip}
       ['Combat','custom-crosshair','Custom Crosshair','Pick a crosshair shape, colour and size, or draw your own pixel by pixel.','LOW'],
       ['Combat','crosshair-indicator','Crosshair Indicator','Your crosshair changes shape and colour while you aim at a player you can hit.','LOW'],
       ['Combat','hitboxes','Coloured Hitboxes','Shows the hitboxes of players, mobs and items in your theme colour or another colour.','MED'],
-      ['Combat','hit-colour','Hit Colour','Changes the red flash on a mob or player you hit to your theme colour, or another colour.','LOW'],
+      ['Combat','hit-colour','Damage Tint','Tints players and mobs, skin and armor, when they take damage. Pick the colour.','LOW'],
       ['Combat','hit-particles','Hit Particles','Change the crit and sharpness particles: colour, amount, or hide them.','MED'],
       ['Combat','kill-effects','Kill Effects','Lightning, a firework or a particle burst where a player you fought dies.','MED'],
       ['Interface','custom-hotbar','Custom Hotbar','A glass hotbar in the Krovex look, with your theme colour on the selected slot.','LOW'],
       ['Interface','scoreboard','Scoreboard','Resize and move the sidebar scoreboard, hide its red numbers and change its background.','LOW'],
       ['Interface','boss-titles','Boss Bar and Titles','Resize, move or hide the boss bar, and shrink or hide the big titles servers put on your screen.','LOW'],
       ['Interface','better-tab','Better Tab List','Ping in milliseconds with colours in the Tab player list.','LOW'],
-      ['Interface','chat-plus','Better Chat','Timestamps, repeated messages stacked as x2 / x3, new lines fade in, tinted background, right-click to copy.','LOW'],
+      ['Interface','chat-plus','Better Chat','Search, tabs, word filters, symbols and a key to peek at chat. Also timestamps, stacked repeats and right-click to copy.','LOW'],
       ['Interface','chat-heads','Chat Heads','Player faces in front of their chat messages.','LOW'],
       ['Interface','clear-inventory','Clear Inventory','See-through inventories, chests and containers: no panel, just your items on soft dark slots.','LOW'],
       ['Interface','shulker-preview','Shulker Box Preview','Hover a shulker box in your inventory to see inside it, like opening it: the items in a grid in the box\'s colour.','LOW'],
@@ -1099,8 +1099,7 @@ main{overflow-x:clip}
       ['Utility','discord-rpc','Discord Rich Presence','Shows Krovex Client with the purple K logo on your Discord profile while you play.','LOW'],
       ['Utility','borderless-fullscreen','Borderless Fullscreen','Fullscreen (F11) as a window without a frame: the mouse stays visible with overlays like Medal, and alt-tab is instant.','LOW'],
       ['Utility','background-fps','Background FPS Limit','Caps the frame rate while the game window is not in focus.','LOW'],
-      ['Utility','particle-controls','Particle Controls','Reduce or hide distracting particle effects.','LOW'],
-      ['Utility','keybind-conflicts','Keybind Conflicts','Asks before you bind a Krovex key that another mod or the game already uses.','LOW']
+      ['Utility','particle-controls','Particle Controls','Reduce or hide distracting particle effects.','LOW']
     ];
     var CAT={Interface:'M4 4h16v12H8l-4 4V4ZM8 9h8M8 12h5',Utility:'M14 7a4 4 0 0 1-5 5L4 17l3 3 5-5a4 4 0 0 0 5-5l-3 3-3-3Z',Combat:'M4 20 15 9M14 4l6 6M14 4c2-1 4 0 6 6',Vision:'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',Camera:'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',Visuals:'M12 3 9.5 9.5 3 12l6.5 2.5L12 21l2.5-6.5L21 12l-6.5-2.5Z',World:'M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1',HUD:'M4 5h16v14H4zM4 9h16M9 9v10',Players:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0',Cosmetics:'M3 8l4 4 5-7 5 7 4-4-2 11H5Z'};
     var IC={'fps-counter':'M3 12h4l3-8 4 16 3-8h4','ping':'M4 20v-3M9 20v-7M14 20V9M19 20V5','coordinates':'M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11ZM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z','clock':'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7v5l3 2','server-info':'M4 20v-3M9 20v-7M14 20V9M19 20V5','direction-hud':'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM15.5 8.5l-2 5-5 2 2-5Z','keystrokes':'M3 7h18v10H3zM7 11h.01M11 11h.01M15 11h.01M8 14h8','potion-timers':'M9 3h6M10 3v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2L14 9V3','armor-status':'M8 3 4 6v5h3v10h10V11h3V6l-4-3-2 3h-4Z','item-counter':'M5 8h14l-1 12H6ZM9 8V6a3 3 0 0 1 6 0v2','saturation':'M7 21l4-4M15 3a6 6 0 0 0-5 9l-2 2 3 3 2-2a6 6 0 1 0 2-12Z','dynamic-hud':'M4 5h16v14H4zM8 9h.01M12 9h.01M16 9h.01M8 13h.01M12 13h.01','cps-counter':'M12 3a6 6 0 0 0-6 6v6a6 6 0 0 0 12 0V9a6 6 0 0 0-6-6ZM12 7v4','combo-counter':'M4 9h16M4 15h16M10 3 8 21M16 3l-2 18','reach-display':'M3 8h18v8H3zM7 8v4M11 8v4M15 8v4M19 8v3','totem-pops':'M8 3h8v6l-2 2v4l2 2v4H8v-4l2-2v-4L8 9Z','player-ping':'M3 5h18v14H3zM8 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM5 16a3 3 0 0 1 6 0M14 9h4M14 13h4','equipped-item-indicator':'M7 11V6a2 2 0 0 1 4 0v5M11 10V4a2 2 0 0 1 4 0v6M15 10V7a2 2 0 0 1 4 0v6a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-3l-2.5-4a2 2 0 0 1 3.4-2L7 13','custom-crosshair':'M12 3v6M12 15v6M3 12h6M15 12h6','crosshair-indicator':'M12 3v5M12 16v5M3 12h5M16 12h5M12 12h.01','hitboxes':'M4 4h16v16H4zM9 9h6v6H9z','hit-colour':'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z','hit-particles':'M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3','kill-effects':'M13 2 4 14h7l-1 8 9-12h-7Z','custom-hotbar':'M2 9h20v6H2zM6 9v6M10 9v6M14 9v6M18 9v6','scoreboard':'M4 4h16v16H4zM8 8h8M8 12h8M8 16h5','boss-titles':'M4 8h16v4H4zM8 16h8','better-tab':'M4 6h16M4 12h16M4 18h16','chat-plus':'M4 5h16v11H9l-5 4zM8 9h8M8 12h5','chat-heads':'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01','clear-inventory':'M4 4h16v16H4zM4 10h16M10 4v16','shulker-preview':'M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10','low-fire':'M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-6 1 1 2 2 3 1-1-2 0-4 0-5Z','clear-view':'M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.9 8.4 2 12 2 12s3.6 7 10 7a9.8 9.8 0 0 0 5.4-1.6','small-held-items':'M7 11V6a2 2 0 0 1 4 0v5M11 10V4a2 2 0 0 1 4 0v6M15 10V7a2 2 0 0 1 4 0v6a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-3l-2.5-4a2 2 0 0 1 3.4-2L7 13','shield-size':'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6Z','totem-size':'M8 3h8v6l-2 2v4l2 2v4H8v-4l2-2v-4L8 9Z','glint-colour':'M12 3v4M12 17v4M3 12h4M17 12h4M12 9l1 2 2 1-2 1-1 2-1-2-2-1 2-1Z','item-physics':'M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7','block-outline':'M12 3 3 8v8l9 5 9-5V8ZM3 8l9 5 9-5M12 13v8','block-overlay':'M4 4h7v7H4zM13 13h7v7h-7zM13 4h7v7h-7z','player-outline':'M12 3 3 8v8l9 5 9-5V8ZM3 8l9 5 9-5M12 13v8','own-nametag':'M3 7h18v8H3zM7 11h6','projectile-trails':'M4 20 14 10M14 10l2-6 4 4-6 2ZM4 14l3-3M8 20l3-3','time-changer':'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7v5l3 2','weather-changer':'M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9Z','puddles':'M7 15h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 6a4.5 4.5 0 0 0 1 9ZM8 19l-1 2M12 19l-1 2M16 19l-1 2','weather-audio':'M4 18c2-2 4-2 6 0s4 2 6 0 3-2 4-1M4 12c2-2 4-2 6 0s4 2 6 0 3-2 4-1','zoom':'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM20 20l-4-4M11 8v6M8 11h6','motion-controls':'M3 12a9 9 0 1 0 3-6.7M3 4v5h5','motion-blur':'M3 8h9M3 12h13M3 16h9M17 7a5 5 0 0 1 0 10','toggle-sprint':'M12 4v16M6 14l6 6 6-6','waypoints':'M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11ZM12 7v6M9 10h6','screenshot-tools':'M4 7h4l2-3h4l2 3h4v12H4zM12 16a3 3 0 1 0 0-6a3 3 0 0 0 0 6z','discord-rpc':'M4 5h16v11H9l-5 4z','borderless-fullscreen':'M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6','background-fps':'M3 12h4l3-8 4 16 3-8h4','particle-controls':'M5 5h.01M12 4h.01M19 6h.01M7 12h.01M16 11h.01M5 19h.01M12 18h.01M19 17h.01','keybind-conflicts':'M3 7h18v10H3zM12 9v4M12 15h.01'};

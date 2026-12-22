@@ -2,6 +2,8 @@
   "use strict";
 
   var STORAGE_KEY = "krovexCookieConsent";
+  // folder of this script, so the policy link also works from sub-folders (creators/)
+  var BASE = ((document.currentScript && document.currentScript.src) || "").replace(/[^\/]*$/, "");
 
   function getStoredConsent() {
     try {
@@ -43,7 +45,7 @@
     text.innerHTML =
       "This site does not use advertising or tracking cookies. We store a " +
       "small local preference in your browser to remember this choice. See our " +
-      '<a href="cookies.html">Cookie Policy</a>.';
+      '<a href="' + BASE + 'cookies.html">Cookie Policy</a>.';
 
     var actions = document.createElement("div");
     actions.className = "cookie-banner-actions";
