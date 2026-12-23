@@ -788,7 +788,7 @@ main{overflow-x:clip}
       <article class="card" id="check">
         <h3>1. Check the hash</h3>
         <p>Each file has a SHA-256 fingerprint. After downloading, check yours matches ours. If it does, the file is exactly the one we published and nothing changed on the way.</p>
-        <code>PowerShell: Get-FileHash .\Krovex-Launcher-Beta-1.2.exe</code>
+        <code>PowerShell: Get-FileHash .\Krovex-Launcher-Beta-1.3.exe</code>
         <p style="margin-top:10px">Launcher installer:</p><code data-hash-for="Krovex-Launcher-Setup.exe">Shown here once this release's hash is published</code>
         <p style="margin-top:10px">Mod:</p><code data-hash-for="Krovex-Client.jar">Shown here once this release's hash is published</code>
       </article>
@@ -801,19 +801,20 @@ main{overflow-x:clip}
 
     <h2>What Krovex collects</h2>
     <div class="safe-box">
-      <p><strong>Nothing by default.</strong> No analytics, no tracking, no ads, no account on our website. Nothing about you is sent to us unless you open the Cosmetics or Friends page, wear a cosmetic, play an emote or use Friends (see below).</p>
+      <p><strong>No tracking.</strong> No analytics, no ads, no account on our website. By default the game only asks our server which Krovex cosmetics the players around you wear and, once per game start, whether an old outfit of yours is still saved there. We do not store these questions. Your Minecraft name and ID are only stored there once you use Friends or, while sharing is on, open the Cosmetics page, play with a cosmetic on or play an emote (see below).</p>
       <ul>
         <li>Your settings, configs and keybinds stay on your PC, unless you share a config or a modpack yourself.</li>
         <li>Your play stats stay on your PC. The Profile page's playtime and module stats are a file on your computer and are never uploaded.</li>
         <li>Microsoft sign-in, in the launcher or in game, opens in your own browser. Krovex never sees your password, and never reads another launcher's accounts.</li>
         <li>The basics need these network calls: the launcher's and the mod's update checks (GitHub), Minecraft and Fabric downloads, a Java download when you have no Java 21 (Adoptium), and Microsoft sign-in.</li>
-        <li>Searching mods in the launcher's Explore tab sends what you type to Modrinth. Song lyrics are looked up on LRCLIB with the artist, title and length of the song (on by default while Music is on; turn it off with Music &gt; "Find lyrics automatically").</li>
+        <li>Searching mods in the launcher's Explore tab sends what you type to Modrinth. Song lyrics are looked up on LRCLIB with the artist, title and length of the song (on by default while Music is on; turn it off with Music &gt; "Find lyrics automatically"). For a browser or "Whatever is playing", nothing is sent unless you turn on "Look up lyrics for videos too".</li>
         <li>Discord Rich Presence (on by default, needs the Discord app open) shows "Playing Krovex Client" on your Discord profile through the Discord app on your PC. It never shares the server address unless you turn that on, and you can switch it off in the launcher's Settings &gt; Privacy.</li>
-        <li>Cosmetics (off by default): while you wear one, other Krovex players can see it, and the game asks our cape server which cosmetics the players near you wear (by their Minecraft IDs, which we do not store). You can turn sharing off on the Cosmetics page. The game proves your account with a certificate that Mojang signed for your game, so your login never reaches us; we store your Minecraft name and ID and the cosmetics you picked. See the privacy policy for details.</li>
-        <li>Krovex Friends (off by default) uses the same server to keep your friends list and show mutual friends when you are online and where you play. "Show my server to my friends" on the Friends page turns the server part off.</li>
-        <li>Friend messages, pets, trails and emotes use the same server. Other players cannot see your messages, but they are not end-to-end encrypted: they are stored on our server as normal text for about 7 days, so do not send secrets. When you open an instance's Content tab, the launcher asks Modrinth for updates of your mods. It sends only file hashes, the Minecraft version and the mod loader. You can turn this off in the launcher's Settings &gt; Privacy.</li>
-        <li>Tier Tagger (off by default) sends the Minecraft IDs of you and the players around you to the tier lists you pick. The launcher's Skins page talks only to Mojang, to show and change your own skin or get the public skin of a player you name.</li>
-        <li>Crash reports are saved to a file on your PC and only leave if you choose to send one. They can hold private details, so send them only to people you trust.</li>
+        <li>Cosmetics: the game asks our cape server which cosmetics the players around you wear (by their Minecraft IDs, which we do not store), even when you wear none. Once per game start it may also ask whether the server still has an outfit of yours, so that something you took off is removed. When you wear a cosmetic, other Krovex players can see it. You can turn all of this off with the sharing switch on the Cosmetics page; only what your own friends wear is still looked up. The game proves your account with a certificate that Mojang signed for your game, so your login never reaches us; we store your Minecraft name and ID and the cosmetics you picked. See the privacy policy for details.</li>
+        <li>Krovex Friends (off by default) uses the same server to keep your friends list and show mutual friends when you are online, when you were last online and where you play. "Show my server to my friends" on the Friends page turns the server part off.</li>
+        <li>Friend messages, party invites, pets, trails and emotes use the same server. Other players cannot see your messages, but they are not end-to-end encrypted: they are stored on our server as normal text for about 7 days, so do not send secrets. When you open an instance's Content tab, the launcher asks Modrinth for updates of your mods. It sends only file hashes, the Minecraft version and the mod loader. You can turn this off in the launcher's Settings &gt; Privacy.</li>
+        <li>Tier Tagger (off by default) sends the Minecraft IDs of you and the players around you to the tier lists you pick. For skins, the launcher and the game talk only to Mojang, to show and change your own skin or get the public skin of a player you name.</li>
+        <li>With the Lobby title screen, the game asks every server in your list for its player count and ping when the title screen opens. Those servers can see your IP address, as on the Multiplayer page.</li>
+        <li>Crash reports are saved to a file on your PC and only leave if you choose to send one. Krovex takes your Minecraft login out of them, but they can still hold private details, so send them only to people you trust.</li>
       </ul>
     </div>
 
@@ -993,7 +994,7 @@ main{overflow-x:clip}
       tp.classList.toggle('no-anim',!st.t.anim);
       tp.classList.toggle('no-ctilt',!st.t.tilt);
       tp.classList.toggle('no-glow',!st.t.glow);
-      qa('[data-badge]').forEach(function(b){b.textContent='BETA 1.2';b.classList.toggle('is-private',priv);});
+      qa('[data-badge]').forEach(function(b){b.textContent='BETA 1.3';b.classList.toggle('is-private',priv);});
       
       qa('.tp-pre').forEach(function(b){var lock=!priv&&b.hasAttribute('data-priv');
         b.classList.toggle('is-locked',lock); b.setAttribute('aria-pressed',String(b.getAttribute('data-pre')===st.pre));

@@ -1045,7 +1045,7 @@ main{overflow-x:clip}
       tp.classList.toggle('no-anim',!st.t.anim);
       tp.classList.toggle('no-ctilt',!st.t.tilt);
       tp.classList.toggle('no-glow',!st.t.glow);
-      qa('[data-badge]').forEach(function(b){b.textContent='BETA 1.2';b.classList.toggle('is-private',priv);});
+      qa('[data-badge]').forEach(function(b){b.textContent='BETA 1.3';b.classList.toggle('is-private',priv);});
       
       qa('.tp-pre').forEach(function(b){var lock=!priv&&b.hasAttribute('data-priv');
         b.classList.toggle('is-locked',lock); b.setAttribute('aria-pressed',String(b.getAttribute('data-pre')===st.pre));
