@@ -744,7 +744,8 @@ main{overflow-x:clip}
 .gallery{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:34px}
 .gshot{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel)}
 .gshot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
-.gshot figcaption{padding:11px 16px;font-size:13.5px;color:var(--ink-2)}
+.gshot figcaption{padding:12px 16px;font-size:14.5px;font-weight:500;color:var(--ink)}
+.gshot.whole img{object-fit:contain;background:hsl(228 32% 6%)}
 .gshot a{display:block;cursor:zoom-in}
 /* the screenshot viewer: opens on the page, no new tab */
 .lb{border:0;padding:0;background:none;color:var(--ink);width:100vw;height:100dvh;max-width:none;max-height:none;overflow:hidden}
@@ -824,7 +825,7 @@ html:has(.lb[open]){overflow:hidden}
       </div>
       <figure class="hero-gui appear" style="--d:.5s">
         <div class="hero-gui-card" id="heroGui">
-          <img src="shot-menu.jpg" width="1120" height="630" fetchpriority="high" decoding="async" alt="The Krovex menu home page in game">
+          <img src="shot-menu.jpg" width="2000" height="1228" fetchpriority="high" decoding="async" alt="The Krovex menu home page in game">
           <div class="hero-gui-shine" aria-hidden="true"></div>
         </div>
         <figcaption>The Krovex menu</figcaption>
@@ -931,7 +932,7 @@ html:has(.lb[open]){overflow:hidden}
             </div>
           </div>
           <div class="tp-v tp-imgv" data-v="hud" hidden>
-            <div class="tp-shot"><img src="shot-hud.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="The Krovex HUD editor"></div>
+            <div class="tp-shot"><img src="shot-hud.jpg" width="2000" height="1101" loading="lazy" decoding="async" alt="The Krovex HUD editor"></div>
             <p class="tp-note">Drag each piece where you want it. It snaps to the edges and the centre.</p>
           </div>
           <div class="tp-v" data-v="theme" hidden>
@@ -1024,18 +1025,19 @@ html:has(.lb[open]){overflow:hidden}
       <div class="wrap">
         <p class="eyebrow reveal">Screenshots</p>
         <h2 class="reveal">See it <em>in game.</em></h2>
-        <p class="sub reveal">Real screenshots from the game and the launcher. They are from earlier betas, so some things look a little different now.</p>
+        <p class="sub reveal">Real screenshots from the game and the launcher. They are from the newest test build: the Lobby and the Skins page come with the next update.</p>
         <div class="gallery">
-          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-title.jpg"><img src="shot-title.jpg" alt="The Krovex title screen you see when the game starts" loading="lazy" decoding="async"></a><figcaption>Title screen, the first thing you see</figcaption><div class="glare" aria-hidden="true"></div></figure>
-          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-menu.jpg"><img src="shot-menu.jpg" alt="The Krovex menu home page in game" loading="lazy" decoding="async"></a><figcaption>Krovex menu</figcaption><div class="glare" aria-hidden="true"></div></figure>
-          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-modules.jpg"><img src="shot-modules.jpg" alt="The Modules page with module cards and switches" loading="lazy" decoding="async"></a><figcaption>Modules</figcaption><div class="glare" aria-hidden="true"></div></figure>
-          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-grading.jpg"><img src="shot-grading.jpg" alt="Color Grading with a live before and after preview" loading="lazy" decoding="async"></a><figcaption>Color Grading live preview</figcaption><div class="glare" aria-hidden="true"></div></figure>
-          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-hud.jpg"><img src="shot-hud.jpg" alt="The HUD editor preview with the HUD widgets" loading="lazy" decoding="async"></a><figcaption>HUD editor</figcaption><div class="glare" aria-hidden="true"></div></figure>
-          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-stats.jpg"><img src="shot-stats.jpg" alt="The Profile page with your play stats" loading="lazy" decoding="async"></a><figcaption>Your stats</figcaption><div class="glare" aria-hidden="true"></div></figure>
-          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-pause.jpg"><img src="shot-pause.jpg" alt="The new Krovex pause menu with your skin, music and performance cards" loading="lazy" decoding="async"></a><figcaption>Pause menu</figcaption><div class="glare" aria-hidden="true"></div></figure>
-          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-spotlight.jpg"><img src="shot-spotlight.jpg" alt="The Spotlight pause menu, where the camera turns round to look at you" loading="lazy" decoding="async"></a><figcaption>Spotlight pause menu</figcaption><div class="glare" aria-hidden="true"></div></figure>
-          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-cosmetics.jpg"><img src="shot-cosmetics.jpg" alt="The Cosmetics page with Krovex capes and a live preview" loading="lazy" decoding="async"></a><figcaption>Cosmetics</figcaption><div class="glare" aria-hidden="true"></div></figure>
-          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-launcher.jpg"><img src="shot-launcher.jpg" alt="The Krovex Launcher home page" loading="lazy" decoding="async"></a><figcaption>Krovex Launcher</figcaption><div class="glare" aria-hidden="true"></div></figure>
+          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-lobby.jpg"><img src="shot-lobby.jpg" alt="The Lobby title screen: your player in a 3D cave garden, with the Play bar at the bottom" loading="lazy" decoding="async"></a><figcaption>Lobby title screen</figcaption><div class="glare" aria-hidden="true"></div></figure>
+          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-launcher.jpg"><img src="shot-launcher.jpg" alt="The Krovex Launcher home page with your instance, friends and what is new" loading="lazy" decoding="async"></a><figcaption>Krovex Launcher</figcaption><div class="glare" aria-hidden="true"></div></figure>
+          <figure class="gshot whole tilt reveal" data-tilt="4"><a href="shot-title-picker.jpg"><img src="shot-title-picker.jpg" alt="The six title screens: Lobby, Scene, Gateway, Dock, Krovex classic and Vanilla" loading="lazy" decoding="async"></a><figcaption>Pick your title screen</figcaption><div class="glare" aria-hidden="true"></div></figure>
+          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-title.jpg"><img src="shot-title.jpg" alt="The Scene title screen with a river between green hills" loading="lazy" decoding="async"></a><figcaption>Scene title screen</figcaption><div class="glare" aria-hidden="true"></div></figure>
+          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-servers.jpg"><img src="shot-servers.jpg" alt="The Multiplayer page with server messages, player counts and ping" loading="lazy" decoding="async"></a><figcaption>Multiplayer</figcaption><div class="glare" aria-hidden="true"></div></figure>
+          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-skins.jpg"><img src="shot-skins.jpg" alt="The Skins page with your player and your saved skins" loading="lazy" decoding="async"></a><figcaption>Skins</figcaption><div class="glare" aria-hidden="true"></div></figure>
+          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-menu.jpg"><img src="shot-menu.jpg" alt="The Home page of the Krovex menu in game" loading="lazy" decoding="async"></a><figcaption>Krovex menu</figcaption><div class="glare" aria-hidden="true"></div></figure>
+          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-modules.jpg"><img src="shot-modules.jpg" alt="The Modules page with module cards, switches and a live preview" loading="lazy" decoding="async"></a><figcaption>Modules</figcaption><div class="glare" aria-hidden="true"></div></figure>
+          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-hud.jpg"><img src="shot-hud.jpg" alt="The HUD editor on top of the running game" loading="lazy" decoding="async"></a><figcaption>HUD editor</figcaption><div class="glare" aria-hidden="true"></div></figure>
+          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-pause.jpg"><img src="shot-pause.jpg" alt="The Krovex pause menu with your player" loading="lazy" decoding="async"></a><figcaption>Pause menu</figcaption><div class="glare" aria-hidden="true"></div></figure>
+          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-storm.jpg"><img src="shot-storm.jpg" alt="The Storm Shader in game: a dark storm sky mirrored in a big puddle" loading="lazy" decoding="async"></a><figcaption>Storm Shader</figcaption><div class="glare" aria-hidden="true"></div></figure>
         </div>
       </div>
     </section>
