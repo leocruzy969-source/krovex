@@ -782,7 +782,7 @@ main{overflow-x:clip}
 
   <main id="top"><div class="wrap doc">
     <h1>Privacy Policy</h1>
-    <p class="effective">Last updated: December 26, 2026</p>
+    <p class="effective">Last updated: December 30, 2026</p>
 
     <p>
       The first part of this policy is about <strong>this website</strong>. The Krovex mod and the
@@ -851,7 +851,7 @@ main{overflow-x:clip}
       The launcher and the mod share one account list, kept only on your own computer in the
       <code>.krovex</code> folder of your user profile: your Minecraft name, player ID and skin address, and
       the Microsoft sign-in of each account, encrypted, with its key stored next to it. This list and the Microsoft
-      sign-ins are never uploaded to us. When you use cosmetics, Player Animations, Weapon Skins, Shield Skins or Friends, our server gets your Minecraft name,
+      sign-ins are never uploaded to us. When you use cosmetics, Player Animations, Weapon Skins, Shield Skins, Item Reskins, Armor Shapes or Friends, our server gets your Minecraft name,
       ID and skin address (see "Krovex Capes" below). "Remove" in the account list deletes an account and its stored sign-in from both. If you
       start the game with another launcher, Krovex never reads that launcher's account files. Signing in and
       switching accounts contacts Microsoft, Xbox Live and Minecraft's own servers.
@@ -879,6 +879,14 @@ main{overflow-x:clip}
       out it downloads it from the same place, checks our signature, and puts it in your mods folder
       after you close the game. Nothing personal is sent. You can switch this off with the
       Auto-update switch in the Krovex menu (Settings &gt; General).
+    </p>
+    <h3>Announcements</h3>
+    <p>
+      The mod reads a small signed text file with news from us (<code>announcements.json</code>) from the same GitHub
+      repository, about 20 seconds after the game starts and then at most every 30 minutes. Nothing about you is sent with
+      it; GitHub can see your IP address, as with any download. Which announcements you have already seen is remembered only
+      on your PC. You can switch this off in the Krovex menu (Settings &gt; General &gt; Announcements); then the file is
+      not read at all.
     </p>
     <h3>Automatic Java download</h3>
     <p>
@@ -910,7 +918,7 @@ main{overflow-x:clip}
     </p>
     <h3>Krovex Capes</h3>
     <p>
-      To show you the capes, wings, hats, pets, trails, emotes, Player Animations and the small K badge of other Krovex players, the game
+      To show you the capes, wings, hats, faces, pets, trails, auras, emotes, Player Animations and the small K badge of other Krovex players, the game
       asks our cape server (krovex-capes.krovex-capes.workers.dev, run on Cloudflare) about the Minecraft IDs of the
       players around you. It does this even when you wear nothing yourself, and without signing you in. We use
       those IDs only for that answer and do not store them. This is on by default. You can turn it off with the sharing switch on
@@ -918,7 +926,7 @@ main{overflow-x:clip}
     </p>
     <p>
       The game signs you in to our server when you use Friends or, while the sharing switch is on, when you open the
-      Cosmetics page, play with a Krovex cosmetic or the Player Animations, Weapon Skins or Shield Skins module on, or play an emote. From then on we store your Minecraft ID and name. To prove which Minecraft account is yours, your game sends a player certificate and a public profile (your name, ID and skin address) that Mojang signed, and our server checks those signatures. Your Microsoft or Minecraft login never reaches us. We also store a sign-in code (kept only as
+      Cosmetics page, play with a Krovex cosmetic or the Player Animations, Weapon Skins, Shield Skins, Item Reskins or Armor Shapes module on, or play an emote. From then on we store your Minecraft ID and name. To prove which Minecraft account is yours, your game sends a player certificate and a public profile (your name, ID and skin address) that Mojang signed, and our server checks those signatures. Your Microsoft or Minecraft login never reaches us. We also store a sign-in code (kept only as
       a hash) that expires after 30 days. Your Minecraft ID and name stay stored until you ask us to delete them. We do
       not log IP addresses (Cloudflare handles network traffic under its own privacy policy).
       Offline accounts sign in differently (see &ldquo;Offline accounts&rdquo; below).
@@ -927,10 +935,10 @@ main{overflow-x:clip}
       While the sharing switch is on, other Krovex players can see what you wear, and we store the cape, wings and hat
       you picked. Taking a cosmetic off removes it from our server. To catch what you took off earlier, for example in the
       launcher, the game also asks once per game start whether our server still has an outfit for your own Minecraft ID.
-      It does this when you play on a server with sharing on, wear nothing and have Player Animations, Weapon Skins and Shield Skins off, and it only signs you in if there is something to remove.
+      It does this when you play on a server with sharing on, wear nothing and have Player Animations, Weapon Skins, Shield Skins, Item Reskins and Armor Shapes off, and it only signs you in if there is something to remove.
     </p>
     <p>
-      Turning the sharing switch off removes your cosmetics, your animation, weapon and shield styles and your last emote from our server. Stay online for a
+      Turning the sharing switch off removes your cosmetics, your animation, weapon, shield and reskin styles and your last emote from our server. Stay online for a
       moment when you do. If you closed the game too early, turn the switch on and off again while you play on
       a server, or email us and we delete it.
     </p>
@@ -976,16 +984,16 @@ main{overflow-x:clip}
     <h3>Lobby together</h3>
     <p>
       When you open your Lobby for friends, or visit a friend's Lobby, the same second server passes on your Minecraft name
-      and ID, where you stand in the Lobby, what you do there (for example an emote, a thrown snowball, or your points in a Lobby game) and which place and
-      sky you show. It keeps none of that after the visit. Until you close your Lobby it stores the Minecraft IDs of the
+      and ID, where you stand in the Lobby, what you do there (for example an emote, a thrown snowball, your points in a Lobby game, or your best and last parkour time), which place,
+      sky, weather and time of day you show, and what you built there (your builds are saved on your PC and only passed on while a friend visits; friends you allow can build with you). It keeps none of that after the visit. Until you close your Lobby it stores the Minecraft IDs of the
       friends you invited or removed (if it was cut off, until you open it again or delete your Krovex data). An invite is stored like the invites above. Nothing is sent before you open your
       Lobby or visit somebody. A saved server spawn is never shown to friends.
     </p>
-    <h3>Pets, trails, emotes and animations</h3>
+    <h3>Pets, trails, auras, emotes and animations</h3>
     <p>
-      Like capes, the pet and trail you picked are stored on the cape server so other Krovex players
-      can see them. When you play an emote, the server keeps that last emote and its time, so players near you
-      can see it. While you dance, the game tells the server so again about every 25 seconds. With sharing off no new emotes are sent, and turning sharing off
+      Like capes, the pet, trail, aura and face you picked, and the colours you gave your cosmetics, are stored on the cape server so other Krovex players
+      can see them. When you play an emote or a weapon trick, the server keeps the last one and its time, so players near you
+      can see it. While you dance, or do an emote that goes on until you stop, the game tells the server so again about every 25 seconds. With sharing off no new emotes are sent, and turning sharing off
       deletes the last one (see "Krovex Capes" above).
     </p>
     <p>
@@ -997,6 +1005,15 @@ main{overflow-x:clip}
       While the Weapon Skins or Shield Skins module and the sharing switch are on, the styles you picked, one colour and the name of
       your sky are stored there too, so other Krovex players see them on what you hold. We never send which items you have.
       Turning both modules off removes them.
+    </p>
+    <p>
+      While the Item Reskins module and the sharing switch are on, the shape and finish you picked for each kind of item (a few numbers) and,
+      for some finishes, one colour are stored there too, so other Krovex players see them on what you hold. We never send which items you have.
+      Turning the module off removes them.
+    </p>
+    <p>
+      The Armor Shapes module works the same way: for each armor piece and the elytra we store the shape, the finish and, for some finishes,
+      one colour (a few numbers), so other Krovex players see them. Turning the module off removes them.
     </p>
     <h3>Offline accounts</h3>
     <p>
@@ -1049,7 +1066,7 @@ main{overflow-x:clip}
     <p>
       Krovex keeps these on your own PC and never sends them to us: your settings and play stats, your
       waypoints, the notes you write about servers, the last 60 servers you played on, the blocks around the spawn of up to 24 servers you joined
-      (for the Lobby; turn it off with "Save server spawns for the Lobby" in Settings), what was in your ender chest, your saved outfits and skins, and
+      (for the Lobby; turn it off with "Save server spawns for the Lobby" in Settings), the fish you caught in the Lobby, what was in your ender chest, your saved outfits and skins, and
       your own picture for the Storm Shader. A small file also remembers which cosmetics you wear, so the launcher and
       every instance show the same. If you share a modpack made with Krovex, your play stats, waypoints, server notes,
       server history, saved spawns, ender chest, saved outfits and Storm Shader picture are left out.
@@ -1244,7 +1261,7 @@ main{overflow-x:clip}
       tp.classList.toggle('no-anim',!st.t.anim);
       tp.classList.toggle('no-ctilt',!st.t.tilt);
       tp.classList.toggle('no-glow',!st.t.glow);
-      qa('[data-badge]').forEach(function(b){b.textContent='BETA 1.4';b.classList.toggle('is-private',priv);});
+      qa('[data-badge]').forEach(function(b){b.textContent='BETA 1.5';b.classList.toggle('is-private',priv);});
       
       qa('.tp-pre').forEach(function(b){var lock=!priv&&b.hasAttribute('data-priv');
         b.classList.toggle('is-locked',lock); b.setAttribute('aria-pressed',String(b.getAttribute('data-pre')===st.pre));

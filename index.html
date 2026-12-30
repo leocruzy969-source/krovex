@@ -247,15 +247,36 @@ footer{margin-top:120px;padding:28px 0 40px;border-top:1px solid var(--line)}
   background:radial-gradient(260px circle at var(--mx) var(--my),hsl(218 100% 88% / .85),hsl(218 100% 75% / .25) 40%,transparent 70%);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 
-/* effects marquee */
-.marquee{margin-top:44px;display:grid;gap:12px;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
-.mq-row{overflow:hidden;padding:6px 0;margin:-6px 0}
-.mq-track{display:flex;width:max-content}
-.mq-set{display:flex;gap:10px;padding-right:10px}
-.js .mq-track{animation:mq 46s linear infinite}
-.js .mq-row.rev .mq-track{animation-duration:52s;animation-direction:reverse}
-@keyframes mq{to{transform:translate3d(-25%,0,0)}}
+/* "And plenty more": two slow rows of everything the screenshots do not show. Without scripts, with reduced motion or after "Show all" it is a plain wrapped list */
+.more{margin-top:72px}
+.more-sprite{position:absolute}
+.more-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.more h3{font-weight:500;font-size:clamp(24px,2.8vw,32px);line-height:1.1;letter-spacing:-.035em}
+.more h3 em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.05em;letter-spacing:-.015em;color:var(--ink-3)}
+.more-all{flex:none;display:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line-2);background:hsl(225 30% 8% / .6);font-size:13.5px;color:var(--ink-2);white-space:nowrap;transition:color .3s var(--ease),border-color .3s var(--ease)}
+.js .more-all{display:block}
+@media (hover:hover){.more-all:hover{color:var(--ink);border-color:hsl(218 80% 85% / .5)}}
+.more-rows{display:flex;flex-wrap:wrap;gap:10px;max-width:1120px;margin:26px auto 0;padding:0 28px}
+.more-row,.more ul{display:contents;list-style:none}
+.more li{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 18px 0 15px;border-radius:999px;border:1px solid var(--line);background:hsl(225 30% 9% / .7);font-size:15px;font-weight:500;letter-spacing:-.01em;color:var(--ink-2);white-space:nowrap}
+.more li svg{flex:none;width:19px;height:19px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:no-preference){
+  .js .more:not(.all) .more-rows{display:grid;overflow:hidden;max-width:none;padding:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  .js .more:not(.all) .more-row{display:flex;width:max-content;animation:more var(--t,240s) linear infinite;animation-play-state:paused}
+  .js .more:not(.all) .more-row.rev{animation-direction:reverse}
+  .js .more:not(.all) ul{display:flex;gap:10px;padding-right:10px}
+  .js .more.run:not(.all) .more-row{animation-play-state:running}
+  .js .more.run:not(.all) .more-rows:hover .more-row{animation-play-state:paused}
+  .js .more.run:not(.all):has(:focus-visible) .more-row{animation-play-state:paused}
+}
+.more.all [data-twin]{display:none}
+@keyframes more{to{transform:translate3d(-50%,0,0)}}
+@media (max-width:720px){
+  .more{margin-top:56px}
+  .more-rows{padding:0 20px;gap:8px}
+  .more li{height:42px;font-size:14px;padding:0 15px 0 12px}
+}
+@media (prefers-reduced-motion:reduce){.js .more-all,.more [data-twin]{display:none}}
 
 /* headings sharpen into focus */
 .js h2.reveal{filter:blur(10px);transition:opacity .8s var(--ease),translate .8s var(--ease),filter 1s var(--ease)}
@@ -279,10 +300,6 @@ footer{margin-top:120px;padding:28px 0 40px;border-top:1px solid var(--line)}
 }
 @media (prefers-reduced-motion:reduce){
   .chrome{background-position:-20% 0,0 0}
-  .mq-track{width:auto}
-  .mq-set{flex-wrap:wrap;padding-right:0}
-  .mq-set[aria-hidden]{display:none}
-  .marquee{-webkit-mask-image:none;mask-image:none}
   .js h2.reveal{filter:none}
 }
 /* ===== beta ===== */
@@ -312,7 +329,6 @@ footer{margin-top:120px;padding:28px 0 40px;border-top:1px solid var(--line)}
 }
 .halo > .btn{transform:none !important}
 .row{cursor:pointer;user-select:none;-webkit-user-select:none}
-@media (hover:hover){.marquee .chip:hover{transform:none;background:hsl(218 60% 20% / .55);box-shadow:0 0 18px hsl(218 100% 70% / .18),inset 0 1px 0 hsl(0 0% 100% / .06)}}
 p,.lede,.sub{text-wrap:pretty}
 .file,.caption,.beta-note{text-wrap:balance}
 @media (max-width:900px){
@@ -744,7 +760,9 @@ main{overflow-x:clip}
 .gallery{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:34px}
 .gshot{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel)}
 .gshot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
-.gshot figcaption{padding:12px 16px;font-size:14.5px;font-weight:500;color:var(--ink)}
+.gshot figcaption{padding:15px 18px 18px}
+.gshot figcaption b{display:block;font-size:17px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.gshot figcaption span{display:block;margin-top:4px;font-size:14.5px;line-height:1.5;color:var(--ink-2);text-wrap:pretty}
 .gshot.whole img{object-fit:contain;background:hsl(228 32% 6%)}
 .gshot a{display:block;cursor:zoom-in}
 /* the screenshot viewer: opens on the page, no new tab */
@@ -753,7 +771,9 @@ main{overflow-x:clip}
 .lb::backdrop{background:hsl(228 45% 3% / .88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .lb img{display:block;max-width:100%;max-height:100%;min-height:0;width:auto;height:auto;border-radius:14px;border:1px solid var(--line-2);box-shadow:0 40px 100px hsl(225 70% 2% / .7);user-select:none;-webkit-user-select:none}
 .lb p{font-size:14.5px;color:var(--ink-2);text-align:center}
-.lb p span{margin-left:10px;color:var(--ink-3);font-family:var(--mono);font-size:12.5px}
+.lb p b{display:block;font-size:17px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.lb p span{display:block;margin-top:3px;max-width:60ch;text-wrap:balance}
+.lb p small{display:block;margin-top:6px;color:var(--ink-3);font-family:var(--mono);font-size:12.5px}
 .lb button{position:absolute;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--line-2);background:var(--panel-2);transition:background .2s}
 .lb button:hover{background:hsl(225 28% 20% / .95)}
 .lb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -808,7 +828,7 @@ html:has(.lb[open]){overflow:hidden}
   <main id="top">
     <div class="wrap hero">
       <div class="hero-copy">
-      <a class="announce appear" style="--d:.12s" href="#beta"><b>Beta 1.4</b><span>Visit a friend&rsquo;s Lobby and host your world<i class="long"> for friends</i></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+      <a class="announce appear" style="--d:.12s" href="#beta"><b>Beta 1.5</b><span>Krovidium is out: more FPS<i class="long"> with the same picture</i></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
       <span class="badge appear" style="--d:.2s">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6c.55 0 .88.55 1.08 2.1.62 4.7 1.52 5.6 6.22 6.22 1.55.2 2.1.53 2.1 1.08s-.55.88-2.1 1.08c-4.7.62-5.6 1.52-6.22 6.22-.2 1.55-.53 2.1-1.08 2.1s-.88-.55-1.08-2.1c-.62-4.7-1.52-5.6-6.22-6.22C3.15 12.88 2.6 12.55 2.6 12s.55-.88 2.1-1.08c4.7-.62 5.6-1.52 6.22-6.22.2-1.55.53-2.1 1.08-2.1Z"/></svg>
         Fabric <i></i> 1.21.11 <i></i> Windows launcher
@@ -819,7 +839,7 @@ html:has(.lb[open]){overflow:hidden}
       </h1>
       <p class="lede appear" style="--d:.62s">Almost all the quality everyday mods in one client. Zoom, freelook, a HUD you can move, your own skies and cosmetics &mdash; no hunting for jars, just switch on what you like.</p>
       <div class="actions">
-        <span class="halo appear" style="--d:.74s"><a class="btn btn-solid" href="https://github.com/leocruzy969-source/krovex-releases/releases/latest/download/Krovex-Launcher-Beta-1.4.exe">Download launcher</a></span>
+        <span class="halo appear" style="--d:.74s"><a class="btn btn-solid" href="https://github.com/leocruzy969-source/krovex-releases/releases/latest/download/Krovex-Launcher-Beta-1.5.exe">Download launcher</a></span>
         <a class="btn btn-ghost appear" style="--d:.84s" href="#downloads">Just the mod</a>
       </div>
       <p class="meta appear" style="--d:.94s"><span>Free</span><i>/</i><span>Approved for Microsoft sign-in</span><i>/</i><span>Source on GitHub</span></p>
@@ -843,14 +863,14 @@ html:has(.lb[open]){overflow:hidden}
           <article class="plan pro tilt reveal" data-tilt="4">
             <p class="pn"><em>Launcher</em></p>
             <p class="price"><b>Free</b><span>Windows installer</span></p>
-            <h3 class="dl-name">Krovex Launcher <span id="launcher-version">Beta 1.4</span></h3>
+            <h3 class="dl-name">Krovex Launcher <span id="launcher-version">Beta 1.5</span></h3>
             <ul>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Mod and launcher bundled, nothing to unzip</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Java 21 downloaded for you if it is missing</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Sign in with Microsoft, approved by Mojang</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Updates itself</li>
             </ul>
-            <a class="btn btn-solid" href="https://github.com/leocruzy969-source/krovex-releases/releases/latest/download/Krovex-Launcher-Beta-1.4.exe">Download launcher</a>
+            <a class="btn btn-solid" href="https://github.com/leocruzy969-source/krovex-releases/releases/latest/download/Krovex-Launcher-Beta-1.5.exe">Download launcher</a>
             <p class="updated">Last updated <time class="updated-time" datetime="2026-12-20">Dec 20, 2026</time></p>
             <div class="trust-row" data-file="Krovex-Launcher-Setup.exe">
               <div class="trust-hash"><span class="trust-label">SHA-256</span><code class="trust-sha">Shown here once this release's hash is published</code><button type="button" class="trust-copy" disabled>Copy</button></div>
@@ -861,14 +881,14 @@ html:has(.lb[open]){overflow:hidden}
           <article class="plan tilt reveal" data-tilt="4">
             <p class="pn">Fabric mod</p>
             <p class="price"><b>Free</b><span>for your own launcher</span></p>
-            <h3 class="dl-name">Krovex <span id="mod-version">Beta 1.4</span></h3>
+            <h3 class="dl-name">Krovex <span id="mod-version">Beta 1.5</span></h3>
             <ul>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Minecraft Java Edition 1.21.11</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Fabric Loader 0.19.0 or newer and Fabric API</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Java 21 or newer</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Goes in your instance's mods folder</li>
             </ul>
-            <a class="btn btn-ghost" href="https://github.com/leocruzy969-source/krovex-releases/releases/latest/download/Krovex-Beta-1.4.jar">Download mod</a>
+            <a class="btn btn-ghost" href="https://github.com/leocruzy969-source/krovex-releases/releases/latest/download/Krovex-Beta-1.5.jar">Download mod</a>
             <p class="updated">Last updated <time class="updated-time" datetime="2026-12-20">Dec 20, 2026</time></p>
             <div class="trust-row" data-file="Krovex-Client.jar">
               <div class="trust-hash"><span class="trust-label">SHA-256</span><code class="trust-sha">Shown here once this release's hash is published</code><button type="button" class="trust-copy" disabled>Copy</button></div>
@@ -957,7 +977,7 @@ html:has(.lb[open]){overflow:hidden}
           <div class="tp-head">
             <div class="tp-brand">
               <svg viewBox="0 0 34 32" aria-hidden="true"><path fill="url(#chrome)" d="M5.92 5.13L11.77 5.13L10.52 14.33L21.81 5.13L28.50 5.13L17.21 15.16L25.99 26.87L18.88 26.87L12.44 18.34L11.27 26.87L5.50 26.87Z"/></svg>
-              <b>krovex</b><span>client</span><span class="tp-badge" data-badge>BETA 1.4</span>
+              <b>krovex</b><span>client</span><span class="tp-badge" data-badge>BETA 1.5</span>
             </div>
             <div class="tp-tabs" role="group" aria-label="Menu screens"><button type="button" data-v="modules" aria-pressed="true">Modules</button><button type="button" data-v="wardrobe" aria-pressed="false">Cosmetics</button><button type="button" data-v="theme" aria-pressed="false">Theme</button><button type="button" data-v="hud" aria-pressed="false">HUD editor</button></div>
           </div>
@@ -1049,7 +1069,7 @@ html:has(.lb[open]){overflow:hidden}
                 <span class="live" aria-hidden="true"><i></i>LIVE PREVIEW</span>
                 <div class="mm">
                   <div class="mm-top">
-                    <div class="mm-br"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2.6c.55 0 .88.55 1.08 2.1.62 4.7 1.52 5.6 6.22 6.22 1.55.2 2.1.53 2.1 1.08s-.55.88-2.1 1.08c-4.7.62-5.6 1.52-6.22 6.22-.2 1.55-.53 2.1-1.08 2.1s-.88-.55-1.08-2.1c-.62-4.7-1.52-5.6-6.22-6.22C3.15 12.88 2.6 12.55 2.6 12s.55-.88 2.1-1.08c4.7-.62 5.6-1.52 6.22-6.22.2-1.55.53-2.1 1.08-2.1Z"/></svg><b>krovex</b><span>client</span><span class="tp-badge" data-badge>BETA 1.4</span></div>
+                    <div class="mm-br"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2.6c.55 0 .88.55 1.08 2.1.62 4.7 1.52 5.6 6.22 6.22 1.55.2 2.1.53 2.1 1.08s-.55.88-2.1 1.08c-4.7.62-5.6 1.52-6.22 6.22-.2 1.55-.53 2.1-1.08 2.1s-.88-.55-1.08-2.1c-.62-4.7-1.52-5.6-6.22-6.22C3.15 12.88 2.6 12.55 2.6 12s.55-.88 2.1-1.08c4.7-.62 5.6-1.52 6.22-6.22.2-1.55.53-2.1 1.08-2.1Z"/></svg><b>krovex</b><span>client</span><span class="tp-badge" data-badge>BETA 1.5</span></div>
                     <div class="mm-tabs" aria-hidden="true"><span class="on">Modules</span><span>Theme</span></div>
                   </div>
                   <div class="mm-cards">
@@ -1092,64 +1112,304 @@ html:has(.lb[open]){overflow:hidden}
         <h2 class="reveal">See it <em>in game.</em></h2>
         <p class="sub reveal">Real screenshots from the game and the launcher.</p>
         <div class="gallery">
-          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-lobby.jpg?v=20261222"><img src="shot-lobby.jpg?v=20261222" alt="The Lobby title screen: your player in a 3D cave garden, with the Play bar at the bottom" loading="lazy" decoding="async"></a><figcaption>Lobby title screen</figcaption><div class="glare" aria-hidden="true"></div></figure>
-          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-launcher.jpg?v=20261222"><img src="shot-launcher.jpg?v=20261222" alt="The Krovex Launcher home page with your instance, friends and what is new" loading="lazy" decoding="async"></a><figcaption>Krovex Launcher</figcaption><div class="glare" aria-hidden="true"></div></figure>
-          <figure class="gshot whole tilt reveal" data-tilt="4"><a href="shot-title-picker.jpg?v=20261222"><img src="shot-title-picker.jpg?v=20261222" alt="The six title screens: Lobby, Scene, Gateway, Dock, Krovex classic and Vanilla" loading="lazy" decoding="async"></a><figcaption>Pick your title screen</figcaption><div class="glare" aria-hidden="true"></div></figure>
-          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-title.jpg?v=20261222"><img src="shot-title.jpg?v=20261222" alt="The Scene title screen with a river between green hills" loading="lazy" decoding="async"></a><figcaption>Scene title screen</figcaption><div class="glare" aria-hidden="true"></div></figure>
-          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-servers.jpg?v=20261222"><img src="shot-servers.jpg?v=20261222" alt="The Multiplayer page with server messages, player counts and ping" loading="lazy" decoding="async"></a><figcaption>Multiplayer</figcaption><div class="glare" aria-hidden="true"></div></figure>
-          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-skins.jpg?v=20261222"><img src="shot-skins.jpg?v=20261222" alt="The Skins page with your player and your saved skins" loading="lazy" decoding="async"></a><figcaption>Skins</figcaption><div class="glare" aria-hidden="true"></div></figure>
-          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-menu.jpg?v=20261222"><img src="shot-menu.jpg?v=20261222" alt="The Home page of the Krovex menu in game" loading="lazy" decoding="async"></a><figcaption>Krovex menu</figcaption><div class="glare" aria-hidden="true"></div></figure>
-          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-modules.jpg?v=20261222"><img src="shot-modules.jpg?v=20261222" alt="The Modules page with module cards, switches and a live preview" loading="lazy" decoding="async"></a><figcaption>Modules</figcaption><div class="glare" aria-hidden="true"></div></figure>
-          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-hud.jpg?v=20261222"><img src="shot-hud.jpg?v=20261222" alt="The HUD editor on top of the running game" loading="lazy" decoding="async"></a><figcaption>HUD editor</figcaption><div class="glare" aria-hidden="true"></div></figure>
-          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-pause.jpg?v=20261222"><img src="shot-pause.jpg?v=20261222" alt="The Krovex pause menu with your player" loading="lazy" decoding="async"></a><figcaption>Pause menu</figcaption><div class="glare" aria-hidden="true"></div></figure>
-          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-storm.jpg?v=20261222"><img src="shot-storm.jpg?v=20261222" alt="The Storm Shader in game: a dark storm sky mirrored in a big puddle" loading="lazy" decoding="async"></a><figcaption>Storm Shader</figcaption><div class="glare" aria-hidden="true"></div></figure>
+          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-lobby.jpg?v=20261222"><img src="shot-lobby.jpg?v=20261222" alt="The Lobby title screen: your player in a 3D cave garden, with the Play bar at the bottom" loading="lazy" decoding="async"></a><figcaption><b>Lobby title screen</b><span>A 3D place you can walk around in, together with friends who are online.</span></figcaption><div class="glare" aria-hidden="true"></div></figure>
+          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-launcher.jpg?v=20261222"><img src="shot-launcher.jpg?v=20261222" alt="The Krovex Launcher home page with your instance, friends and what is new" loading="lazy" decoding="async"></a><figcaption><b>Krovex Launcher</b><span>Start your instances, see who is online and read what changed.</span></figcaption><div class="glare" aria-hidden="true"></div></figure>
+          <figure class="gshot whole tilt reveal" data-tilt="4"><a href="shot-title-picker.jpg?v=20261222"><img src="shot-title-picker.jpg?v=20261222" alt="The six title screens: Lobby, Scene, Gateway, Dock, Krovex classic and Vanilla" loading="lazy" decoding="async"></a><figcaption><b>Pick your title screen</b><span>Six start screens, from the 3D Lobby to plain Minecraft.</span></figcaption><div class="glare" aria-hidden="true"></div></figure>
+          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-title.jpg?v=20261222"><img src="shot-title.jpg?v=20261222" alt="The Scene title screen with a river between green hills" loading="lazy" decoding="async"></a><figcaption><b>Scene title screen</b><span>A Minecraft landscape you set up yourself: the land, the light and the weather.</span></figcaption><div class="glare" aria-hidden="true"></div></figure>
+          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-servers.jpg?v=20261222"><img src="shot-servers.jpg?v=20261222" alt="The Multiplayer page with server messages, player counts and ping" loading="lazy" decoding="async"></a><figcaption><b>Multiplayer</b><span>Every server with its message, player count and ping. Star your favourites.</span></figcaption><div class="glare" aria-hidden="true"></div></figure>
+          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-skins.jpg?v=20261222"><img src="shot-skins.jpg?v=20261222" alt="The Skins page with your player and your saved skins" loading="lazy" decoding="async"></a><figcaption><b>Skins</b><span>Try on skins, capes, wings, hats and pets, and keep the ones you like.</span></figcaption><div class="glare" aria-hidden="true"></div></figure>
+          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-menu.jpg?v=20261222"><img src="shot-menu.jpg?v=20261222" alt="The Home page of the Krovex menu in game" loading="lazy" decoding="async"></a><figcaption><b>Krovex menu</b><span>Your modules, your sky, your music and your config on one page.</span></figcaption><div class="glare" aria-hidden="true"></div></figure>
+          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-modules.jpg?v=20261222"><img src="shot-modules.jpg?v=20261222" alt="The Modules page with module cards, switches and a live preview" loading="lazy" decoding="async"></a><figcaption><b>Modules</b><span>Every feature has its own card and switch. Many show a live preview.</span></figcaption><div class="glare" aria-hidden="true"></div></figure>
+          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-hud.jpg?v=20261222"><img src="shot-hud.jpg?v=20261222" alt="The HUD editor on top of the running game" loading="lazy" decoding="async"></a><figcaption><b>HUD editor</b><span>Drag each part of your HUD where you want it and resize it, right on top of the game.</span></figcaption><div class="glare" aria-hidden="true"></div></figure>
+          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-pause.jpg?v=20261222"><img src="shot-pause.jpg?v=20261222" alt="The Krovex pause menu with your player" loading="lazy" decoding="async"></a><figcaption><b>Pause menu</b><span>Your player, your FPS and every button you need over your blurred game.</span></figcaption><div class="glare" aria-hidden="true"></div></figure>
+          <figure class="gshot tilt reveal" data-tilt="4"><a href="shot-storm.jpg?v=20261222"><img src="shot-storm.jpg?v=20261222" alt="The Storm Shader in game: a dark storm sky mirrored in a big puddle" loading="lazy" decoding="async"></a><figcaption><b>Storm Shader</b><span>A dark storm with fog and puddles that mirror the sky.</span></figcaption><div class="glare" aria-hidden="true"></div></figure>
+        </div>
+      </div>
+      <div class="more" id="more" role="group" aria-labelledby="more-h">
+        <svg class="more-sprite" aria-hidden="true" width="0" height="0">
+          <symbol id="i-arm" viewBox="0 0 24 24"><path d="M5 20v-5l5-6 4 1.5 5-6 1.5 1.5-5 8-4-1-2 3v4z"/></symbol>
+          <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M20 4 6 18M20 4h-5.5M20 4v5.5M9 15l-5 1.5L7.5 20 9 15z"/></symbol>
+          <symbol id="i-aura" viewBox="0 0 24 24"><circle cx="12" cy="8" r="2.5"/><path d="M12 11v6"/><ellipse cx="12" cy="17" rx="8.5" ry="3.5"/></symbol>
+          <symbol id="i-badge" viewBox="0 0 24 24"><circle cx="12" cy="9.5" r="6"/><path d="m8.5 14.5-1.5 6 5-2.5 5 2.5-1.5-6"/></symbol>
+          <symbol id="i-beam" viewBox="0 0 24 24"><path d="M10 3v13M14 3v13"/><ellipse cx="12" cy="18" rx="7" ry="2.7"/></symbol>
+          <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5h4"/></symbol>
+          <symbol id="i-blur" viewBox="0 0 24 24"><circle cx="14.5" cy="12" r="6"/><path d="M9 6.5H4M7.5 10H2.5M7.5 14H2.5M9 17.5H4"/></symbol>
+          <symbol id="i-body" viewBox="0 0 24 24"><circle cx="12" cy="4.8" r="2.3"/><path d="M12 7.5V14M6 10.5h12M12 14l-3.5 6.5M12 14l3.5 6.5"/></symbol>
+          <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 5 14h6l-1 7.5L18.5 10H12z"/></symbol>
+          <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 8 4.3v9.4L12 21l-8-4.3V7.3zM4 7.3l8 4.4 8-4.4M12 11.7V21"/></symbol>
+          <symbol id="i-boxes" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+          <symbol id="i-bubble" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M7.5 11A4.7 4.7 0 0 1 11 7.5"/></symbol>
+          <symbol id="i-burst" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.9 2.9M15.5 15.5l2.9 2.9M5.6 18.4l2.9-2.9M15.5 8.5l2.9-2.9"/></symbol>
+          <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4.5 7.5h3L9 5h6l1.5 2.5h3A1.5 1.5 0 0 1 21 9v8.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5V9a1.5 1.5 0 0 1 1.5-1.5z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+          <symbol id="i-cape" viewBox="0 0 24 24"><path d="M8 3.5h8l3 16c-2.3 1.3-4.7 1.3-7 0-2.3 1.3-4.7 1.3-7 0zM8 3.5c1 2 7 2 8 0"/></symbol>
+          <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 17h-7l-5 4v-4H5a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 5 5zM8 9.5h8M8 12.7h5"/></symbol>
+          <symbol id="i-chest" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 11h17M10.5 9.5h3v4h-3z"/></symbol>
+          <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.3 2"/></symbol>
+          <symbol id="i-cross" viewBox="0 0 24 24"><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></symbol>
+          <symbol id="i-crosstarget" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></symbol>
+          <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12v9M12 12l8-4.5M12 12 4 7.5"/></symbol>
+          <symbol id="i-dance" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="2"/><path d="m5.5 8.5 5 1.5h4l4-3M11 10l-.5 5L7 20.5M14.5 10v5l3.5 5.5M10.5 15h4"/></symbol>
+          <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7.5 11 12 15.5 16.5 11M4.5 20h15"/></symbol>
+          <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c3.5 4.3 6 7.2 6 11a6 6 0 0 1-12 0c0-3.8 2.5-6.7 6-11z"/></symbol>
+          <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l1-4.5L16 4.5 19.5 8l-11 11zM13.5 7 17 10.5"/></symbol>
+          <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+          <symbol id="i-eye" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/></symbol>
+          <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M4 4l16 16M9.5 6A9 9 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-3 3.7M6 8.2A16 16 0 0 0 2.5 12S6 18.5 12 18.5a9 9 0 0 0 3.5-.7"/></symbol>
+          <symbol id="i-face" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 10v1.5M15 10v1.5M9 15.5h6"/></symbol>
+          <symbol id="i-film" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M8 5v14M16 5v14M3.5 12h17"/></symbol>
+          <symbol id="i-fish" viewBox="0 0 24 24"><path d="M3 12c3.5-6 10-6.5 14 0-4 6.5-10.5 6-14 0zM17 12l4-4v8zM7.5 11h.01"/></symbol>
+          <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.5 21V4M5.5 4.5h12l-2.5 4 2.5 4h-12"/></symbol>
+          <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c.5 4 5.5 5.7 5.5 11a5.5 5.5 0 0 1-11 0c0-2 .8-3.3 2-4.5.3 1.5 1 2.3 2 2.5C10 8.5 10.5 5.5 12 3z"/></symbol>
+          <symbol id="i-fog" viewBox="0 0 24 24"><path d="M4 8h11M18 8h2M4 12h3M10 12h10M4 16h9M16 16h4M8 20h8M8 4h8"/></symbol>
+          <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 6.5A1.5 1.5 0 0 1 5 5h4.5l2 2.5H19A1.5 1.5 0 0 1 20.5 9v8.5A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z"/></symbol>
+          <symbol id="i-game" viewBox="0 0 24 24"><path d="M7.5 7.5h9a5 5 0 0 1 4.5 7l-1 2.5c-.8 1.7-2.7 1.5-3.5 0L15.5 15h-7l-1 2c-.8 1.5-2.7 1.7-3.5 0l-1-2.5a5 5 0 0 1 4.5-7zM8 10v3M6.5 11.5h3M16 11.5h.01"/></symbol>
+          <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.5 18a9 9 0 1 1 15 0M12 14l4-5"/><circle cx="12" cy="14" r="1.5"/></symbol>
+          <symbol id="i-glass" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="m8 12 4-4M8 16.5l8.5-8.5"/></symbol>
+          <symbol id="i-glasses" viewBox="0 0 24 24"><circle cx="7" cy="14" r="3.5"/><circle cx="17" cy="14" r="3.5"/><path d="M10.5 13.5c1-.8 2-.8 3 0M3.5 13 6 6.5M20.5 13 18 6.5"/></symbol>
+          <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></symbol>
+          <symbol id="i-grass" viewBox="0 0 24 24"><path d="M3.5 20h17M6 20c0-4-.5-6-2-8M9 20c0-6 .5-9 2-13M13 20c.5-5 1.5-8 4-11M17 20c0-3 1-5 3-6.5"/></symbol>
+          <symbol id="i-hammer" viewBox="0 0 24 24"><path d="m13 10-8.5 8.5 1.5 1.5L14.5 11.5M10 7l4-3.5 6.5 6.5-3.5 3.5z"/></symbol>
+          <symbol id="i-hat" viewBox="0 0 24 24"><path d="M7 16V5h10v11M2.5 17.5c3-1.5 16-1.5 19 0-3 2-16 2-19 0zM7 12h10"/></symbol>
+          <symbol id="i-haze" viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M12 2v.01M5 9h.01M19 9h.01M3 16h18M6 20h12"/></symbol>
+          <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20S4 15.2 4 9.5A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.5C20 15.2 12 20 12 20z"/></symbol>
+          <symbol id="i-helmet" viewBox="0 0 24 24"><path d="M5 19V11a7 7 0 0 1 14 0v8h-4v-5H9v5zM12 4v10"/></symbol>
+          <symbol id="i-hotbar" viewBox="0 0 24 24"><rect x="2.5" y="8.5" width="19" height="7" rx="1.5"/><path d="M8.8 8.5v7M15.2 8.5v7"/></symbol>
+          <symbol id="i-keys" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M8 14h8"/></symbol>
+          <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M8 8h8l1.5 11h-11zM10 8V5.5h4V8M12 3v2.5M12 12v3.5"/></symbol>
+          <symbol id="i-life" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6.5 5 13L17 12h4"/></symbol>
+          <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+          <symbol id="i-mace" viewBox="0 0 24 24"><rect x="12" y="3" width="9" height="9" rx="2" transform="rotate(45 16.5 7.5)"/><path d="m12.5 11.5-8.5 8.5"/></symbol>
+          <symbol id="i-map" viewBox="0 0 24 24"><path d="m3.5 6 5.5-2 6 2 5.5-2v14L15 20l-6-2-5.5 2zM9 4v14M15 6v14"/></symbol>
+          <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17.5V5.5l10-2v12"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/></symbol>
+          <symbol id="i-note" viewBox="0 0 24 24"><path d="M6 3.5h8.5L19 8v12.5H6zM14.5 3.5V8H19M9 12h7M9 16h5"/></symbol>
+          <symbol id="i-number" viewBox="0 0 24 24"><path d="M9.5 4 7.5 20M16.5 4l-2 16M4.5 9h16M3.5 15h16"/></symbol>
+          <symbol id="i-pack" viewBox="0 0 24 24"><path d="m12 3 8 4.3v9.4L12 21l-8-4.3V7.3zM8 5.2l8 4.4v3.5M4 7.3l8 4.4 8-4.4"/></symbol>
+          <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.5 0 2-1 1.5-2.2-.6-1.5.3-2.8 2-2.8h2a3 3 0 0 0 3-3C20.5 7 16.5 3.5 12 3.5zM7.5 12h.01M9.5 8h.01M14.5 8h.01"/></symbol>
+          <symbol id="i-paw" viewBox="0 0 24 24"><path d="M12 12.5c-3 0-5.5 2.7-5.5 5 0 3 3 2.3 5.5 2.3s5.5.7 5.5-2.3c0-2.3-2.5-5-5.5-5z"/><circle cx="5" cy="11" r="1.7"/><circle cx="9.3" cy="6.5" r="1.9"/><circle cx="14.7" cy="6.5" r="1.9"/><circle cx="19" cy="11" r="1.7"/></symbol>
+          <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+          <symbol id="i-rain" viewBox="0 0 24 24"><path d="M7 14.5a4 4 0 0 1 .4-8 5.2 5.2 0 0 1 9.9 1.6A3.3 3.3 0 0 1 17 14.5M8.5 17l-1 3.5M12.5 15l-1 3.5M16.5 17l-1 3.5"/></symbol>
+          <symbol id="i-ring" viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="9" ry="4.5"/><ellipse cx="12" cy="14" rx="4.5" ry="2"/><path d="M12 9.5V3M9.5 5.5 12 3l2.5 2.5"/></symbol>
+          <symbol id="i-screen" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M12 16.5V20M8.5 20h7"/></symbol>
+          <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+          <symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="17.5" cy="5.5" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/><path d="m8.3 10.7 7-4M8.3 13.3l7 4"/></symbol>
+          <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 5.5V11c0 4.6 2.9 8 7 10 4.1-2 7-5.4 7-10V5.5z"/></symbol>
+          <symbol id="i-shieldhalf" viewBox="0 0 24 24"><path d="M12 3 5 5.5V11c0 4.6 2.9 8 7 10 4.1-2 7-5.4 7-10V5.5zM12 3v18"/></symbol>
+          <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+          <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol>
+          <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></symbol>
+          <symbol id="i-sparks" viewBox="0 0 24 24"><path d="m10 6 1.8 5.2L17 13l-5.2 1.8L10 20l-1.8-5.2L3 13l5.2-1.8zM18 3v5M15.5 5.5h5"/></symbol>
+          <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+          <symbol id="i-sword" viewBox="0 0 24 24"><path d="M20 4 9 15M20 4h-4L6 14l4 4L20 8zM5 13l6 6M8 16l-4 4"/></symbol>
+          <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 4.5h8l9 9-7 7-9-9zM8 9h.01"/></symbol>
+          <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7"/><path d="M12 9.5v4l2.5 1.5M9.5 3h5M18 6.5l1.5 1.5"/></symbol>
+          <symbol id="i-totem" viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="3.5"/><path d="M8 12h8l-1 9H9zM8 13l-4-2M16 13l4-2"/></symbol>
+          <symbol id="i-trail" viewBox="0 0 24 24"><circle cx="18" cy="6" r="2.5"/><path d="M14.5 9.5 11 13M8.5 15.5 7 17M4.5 19.5h.01"/></symbol>
+          <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4.5c0 3 1.3 4.5 3.7 4.7M16 6h3.5c0 3-1.3 4.5-3.7 4.7M12 14v4M8.5 20.5h7"/></symbol>
+          <symbol id="i-turn" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v4.5h-4.5"/></symbol>
+          <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.7-4 3.5-6 7.5-6s6.8 2 7.5 6"/></symbol>
+          <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 19.5c.6-3.5 3-5.3 6.5-5.3s5.9 1.8 6.5 5.3M15.5 5.3a3.5 3.5 0 0 1 0 6.4M18 14.7c2 .8 3.2 2.4 3.5 4.8"/></symbol>
+          <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2.5 9c2.4-3 4.7-3 7 0s4.7 3 7 0 3.5-2.5 5-1.5M2.5 16c2.4-3 4.7-3 7 0s4.7 3 7 0 3.5-2.5 5-1.5"/></symbol>
+          <symbol id="i-web" viewBox="0 0 24 24"><path d="M3.5 3.5 20.5 20.5M3.5 3.5 20.5 9M3.5 3.5 9 20.5M12.5 6.5c-.8 2.7-3 5-6 6M19 8.5c-1.5 5-5.5 9-10.5 10.5"/></symbol>
+          <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7"/></symbol>
+          <symbol id="i-wings" viewBox="0 0 24 24"><path d="M12 20V9C10 5 6.5 4 2.5 4.5c0 6 2.5 10 9.5 11.5M12 9c2-4 5.5-5 9.5-4.5 0 6-2.5 10-9.5 11.5"/></symbol>
+          <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 8v5M8 10.5h5"/></symbol>
+        </svg>
+        <div class="wrap more-top reveal">
+          <h3 id="more-h">And plenty <em>more.</em></h3>
+          <button type="button" class="more-all" aria-expanded="false" aria-controls="more-rows" data-n="140">Show all 140</button>
+        </div>
+        <div class="more-rows reveal" id="more-rows">
+          <div class="more-row"><ul role="list">
+            <li><svg aria-hidden="true"><use href="#i-burst"/></svg>Kill Effects</li>
+            <li><svg aria-hidden="true"><use href="#i-gauge"/></svg>Krovidium</li>
+            <li><svg aria-hidden="true"><use href="#i-zoom"/></svg>Zoom</li>
+            <li><svg aria-hidden="true"><use href="#i-sword"/></svg>Item Reskins</li>
+            <li><svg aria-hidden="true"><use href="#i-cross"/></svg>Custom Crosshair</li>
+            <li><svg aria-hidden="true"><use href="#i-ring"/></svg>Jump Circles</li>
+            <li><svg aria-hidden="true"><use href="#i-dance"/></svg>Emotes</li>
+            <li><svg aria-hidden="true"><use href="#i-keys"/></svg>Creamy Keys</li>
+            <li><svg aria-hidden="true"><use href="#i-turn"/></svg>Freelook</li>
+            <li><svg aria-hidden="true"><use href="#i-helmet"/></svg>Armor Shapes</li>
+            <li><svg aria-hidden="true"><use href="#i-blur"/></svg>Motion Blur</li>
+            <li><svg aria-hidden="true"><use href="#i-aura"/></svg>Auras</li>
+            <li><svg aria-hidden="true"><use href="#i-globe"/></svg>Host World</li>
+            <li><svg aria-hidden="true"><use href="#i-sword"/></svg>Held Items</li>
+            <li><svg aria-hidden="true"><use href="#i-number"/></svg>Combo Counter</li>
+            <li><svg aria-hidden="true"><use href="#i-hammer"/></svg>Lobby builder</li>
+            <li><svg aria-hidden="true"><use href="#i-box"/></svg>Shulker Box Preview</li>
+            <li><svg aria-hidden="true"><use href="#i-sword"/></svg>Sword Slash</li>
+            <li><svg aria-hidden="true"><use href="#i-music"/></svg>Sky Lyrics</li>
+            <li><svg aria-hidden="true"><use href="#i-glasses"/></svg>Glasses and masks</li>
+            <li><svg aria-hidden="true"><use href="#i-bolt"/></svg>Toggle Sprint</li>
+            <li><svg aria-hidden="true"><use href="#i-helmet"/></svg>Armor Skins</li>
+            <li><svg aria-hidden="true"><use href="#i-totem"/></svg>Totem Effects</li>
+            <li><svg aria-hidden="true"><use href="#i-fish"/></svg>Lobby fishing</li>
+            <li><svg aria-hidden="true"><use href="#i-users"/></svg>Parties</li>
+            <li><svg aria-hidden="true"><use href="#i-wind"/></svg>Speed Lines</li>
+            <li><svg aria-hidden="true"><use href="#i-box"/></svg>Item Physics</li>
+            <li><svg aria-hidden="true"><use href="#i-spark"/></svg>Block Pop</li>
+            <li><svg aria-hidden="true"><use href="#i-cube"/></svg>Block Outline</li>
+            <li><svg aria-hidden="true"><use href="#i-drop"/></svg>Clear Water and Lava</li>
+            <li><svg aria-hidden="true"><use href="#i-heart"/></svg>Damage Tint</li>
+            <li><svg aria-hidden="true"><use href="#i-clock"/></svg>Slow Swing</li>
+            <li><svg aria-hidden="true"><use href="#i-list"/></svg>Scoreboard</li>
+            <li><svg aria-hidden="true"><use href="#i-flag"/></svg>Lobby parkour</li>
+            <li><svg aria-hidden="true"><use href="#i-arrow"/></svg>Projectile Trails</li>
+            <li><svg aria-hidden="true"><use href="#i-dance"/></svg>Group emotes</li>
+            <li><svg aria-hidden="true"><use href="#i-clock"/></svg>Time Changer</li>
+            <li><svg aria-hidden="true"><use href="#i-sword"/></svg>Sheathed</li>
+            <li><svg aria-hidden="true"><use href="#i-flame"/></svg>Low Fire</li>
+            <li><svg aria-hidden="true"><use href="#i-palette"/></svg>Themes</li>
+            <li><svg aria-hidden="true"><use href="#i-mace"/></svg>Mace Colours</li>
+            <li><svg aria-hidden="true"><use href="#i-sparks"/></svg>Enchant Glint Colour</li>
+            <li><svg aria-hidden="true"><use href="#i-trophy"/></svg>Tier Tagger</li>
+            <li><svg aria-hidden="true"><use href="#i-sliders"/></svg>Configs</li>
+            <li><svg aria-hidden="true"><use href="#i-body"/></svg>Player Animations</li>
+            <li><svg aria-hidden="true"><use href="#i-hotbar"/></svg>Custom Hotbar</li>
+            <li><svg aria-hidden="true"><use href="#i-spark"/></svg>Hit Particles</li>
+            <li><svg aria-hidden="true"><use href="#i-totem"/></svg>Skin Totem</li>
+            <li><svg aria-hidden="true"><use href="#i-cube"/></svg>Coloured Hitboxes</li>
+            <li><svg aria-hidden="true"><use href="#i-chest"/></svg>Ender Chest Preview</li>
+            <li><svg aria-hidden="true"><use href="#i-cube"/></svg>Block Overlay</li>
+            <li><svg aria-hidden="true"><use href="#i-burst"/></svg>Clean Explosions</li>
+            <li><svg aria-hidden="true"><use href="#i-number"/></svg>Item Counter</li>
+            <li><svg aria-hidden="true"><use href="#i-shieldhalf"/></svg>Transparent Shield</li>
+            <li><svg aria-hidden="true"><use href="#i-sliders"/></svg>Motion Controls</li>
+            <li><svg aria-hidden="true"><use href="#i-heart"/></svg>Saturation</li>
+            <li><svg aria-hidden="true"><use href="#i-crosstarget"/></svg>Crosshair Indicator</li>
+            <li><svg aria-hidden="true"><use href="#i-screen"/></svg>Stretched Resolution</li>
+            <li><svg aria-hidden="true"><use href="#i-crosstarget"/></svg>Attack Indicator</li>
+            <li><svg aria-hidden="true"><use href="#i-game"/></svg>Discord status</li>
+            <li><svg aria-hidden="true"><use href="#i-shield"/></svg>Shield Size</li>
+            <li><svg aria-hidden="true"><use href="#i-tag"/></svg>Dropped Item Names</li>
+            <li><svg aria-hidden="true"><use href="#i-heart"/></svg>Heart and Hunger Colours</li>
+            <li><svg aria-hidden="true"><use href="#i-eye"/></svg>Clear View</li>
+            <li><svg aria-hidden="true"><use href="#i-edit"/></svg>Screenshot editor</li>
+            <li><svg aria-hidden="true"><use href="#i-gauge"/></svg>Durability Tooltip</li>
+            <li><svg aria-hidden="true"><use href="#i-boxes"/></svg>Clear Inventory</li>
+            <li><svg aria-hidden="true"><use href="#i-users"/></svg>Party HUD</li>
+            <li><svg aria-hidden="true"><use href="#i-badge"/></svg>Krovex Badge</li>
+            <li><svg aria-hidden="true"><use href="#i-user"/></svg>Account switcher</li>
+          </ul></div>
+          <div class="more-row rev"><ul role="list">
+            <li><svg aria-hidden="true"><use href="#i-pin"/></svg>Waypoints</li>
+            <li><svg aria-hidden="true"><use href="#i-glass"/></svg>Glass World</li>
+            <li><svg aria-hidden="true"><use href="#i-cape"/></svg>Capes</li>
+            <li><svg aria-hidden="true"><use href="#i-fog"/></svg>Mist</li>
+            <li><svg aria-hidden="true"><use href="#i-palette"/></svg>Color Grading</li>
+            <li><svg aria-hidden="true"><use href="#i-haze"/></svg>Haze</li>
+            <li><svg aria-hidden="true"><use href="#i-sword"/></svg>Weapon Skins</li>
+            <li><svg aria-hidden="true"><use href="#i-user"/></svg>Glass Look</li>
+            <li><svg aria-hidden="true"><use href="#i-paw"/></svg>Pets</li>
+            <li><svg aria-hidden="true"><use href="#i-cube"/></svg>Neon World</li>
+            <li><svg aria-hidden="true"><use href="#i-chat"/></svg>Better Chat</li>
+            <li><svg aria-hidden="true"><use href="#i-sun"/></svg>Fullbright</li>
+            <li><svg aria-hidden="true"><use href="#i-lamp"/></svg>Dynamic Lights</li>
+            <li><svg aria-hidden="true"><use href="#i-sparks"/></svg>Floating Lights</li>
+            <li><svg aria-hidden="true"><use href="#i-wings"/></svg>Wings</li>
+            <li><svg aria-hidden="true"><use href="#i-wave"/></svg>Shockwave</li>
+            <li><svg aria-hidden="true"><use href="#i-cube"/></svg>3D Skin</li>
+            <li><svg aria-hidden="true"><use href="#i-map"/></svg>Extra Render Distance</li>
+            <li><svg aria-hidden="true"><use href="#i-pack"/></svg>Pack Maker</li>
+            <li><svg aria-hidden="true"><use href="#i-sun"/></svg>Soft Glow</li>
+            <li><svg aria-hidden="true"><use href="#i-grass"/></svg>Better Grass</li>
+            <li><svg aria-hidden="true"><use href="#i-screen"/></svg>Screen Looks</li>
+            <li><svg aria-hidden="true"><use href="#i-user"/></svg>Player Outline</li>
+            <li><svg aria-hidden="true"><use href="#i-bubble"/></svg>Colour Bubble</li>
+            <li><svg aria-hidden="true"><use href="#i-beam"/></svg>Loot Beams</li>
+            <li><svg aria-hidden="true"><use href="#i-globe"/></svg>Import world</li>
+            <li><svg aria-hidden="true"><use href="#i-share"/></svg>Share codes</li>
+            <li><svg aria-hidden="true"><use href="#i-blur"/></svg>Focus Blur</li>
+            <li><svg aria-hidden="true"><use href="#i-hat"/></svg>Hats</li>
+            <li><svg aria-hidden="true"><use href="#i-folder"/></svg>Server folders</li>
+            <li><svg aria-hidden="true"><use href="#i-rain"/></svg>Weather Changer</li>
+            <li><svg aria-hidden="true"><use href="#i-number"/></svg>Enchant Numbers</li>
+            <li><svg aria-hidden="true"><use href="#i-shield"/></svg>Shield Skins</li>
+            <li><svg aria-hidden="true"><use href="#i-box"/></svg>Block Break Looks</li>
+            <li><svg aria-hidden="true"><use href="#i-game"/></svg>Lobby games</li>
+            <li><svg aria-hidden="true"><use href="#i-bell"/></svg>Notifications</li>
+            <li><svg aria-hidden="true"><use href="#i-boxes"/></svg>Inventory HUD</li>
+            <li><svg aria-hidden="true"><use href="#i-face"/></svg>Chat Heads</li>
+            <li><svg aria-hidden="true"><use href="#i-arm"/></svg>Hand Animations</li>
+            <li><svg aria-hidden="true"><use href="#i-camera"/></svg>Screenshot Tools</li>
+            <li><svg aria-hidden="true"><use href="#i-list"/></svg>Better Tab List</li>
+            <li><svg aria-hidden="true"><use href="#i-trail"/></svg>Trails</li>
+            <li><svg aria-hidden="true"><use href="#i-glass"/></svg>Clear Glass</li>
+            <li><svg aria-hidden="true"><use href="#i-totem"/></svg>Totem Pop Counter</li>
+            <li><svg aria-hidden="true"><use href="#i-fog"/></svg>Dimension Fog</li>
+            <li><svg aria-hidden="true"><use href="#i-chat"/></svg>Friend messages</li>
+            <li><svg aria-hidden="true"><use href="#i-timer"/></svg>TNT Timer</li>
+            <li><svg aria-hidden="true"><use href="#i-search"/></svg>Quick search</li>
+            <li><svg aria-hidden="true"><use href="#i-expand"/></svg>Borderless Fullscreen</li>
+            <li><svg aria-hidden="true"><use href="#i-dance"/></svg>Party dances</li>
+            <li><svg aria-hidden="true"><use href="#i-eyeoff"/></svg>Streamer Mode</li>
+            <li><svg aria-hidden="true"><use href="#i-cape"/></svg>Saved outfits</li>
+            <li><svg aria-hidden="true"><use href="#i-web"/></svg>Cobweb Outline</li>
+            <li><svg aria-hidden="true"><use href="#i-film"/></svg>Loading screens</li>
+            <li><svg aria-hidden="true"><use href="#i-map"/></svg>Map Viewer</li>
+            <li><svg aria-hidden="true"><use href="#i-note"/></svg>Server notes</li>
+            <li><svg aria-hidden="true"><use href="#i-sound"/></svg>Weather Audio</li>
+            <li><svg aria-hidden="true"><use href="#i-chest"/></svg>Inventory Tools</li>
+            <li><svg aria-hidden="true"><use href="#i-film"/></svg>Screen Animations</li>
+            <li><svg aria-hidden="true"><use href="#i-tag"/></svg>Own Nametag</li>
+            <li><svg aria-hidden="true"><use href="#i-down"/></svg>Modrinth modpacks</li>
+            <li><svg aria-hidden="true"><use href="#i-life"/></svg>Boss Bar and Titles</li>
+            <li><svg aria-hidden="true"><use href="#i-totem"/></svg>Totem Size</li>
+            <li><svg aria-hidden="true"><use href="#i-sparks"/></svg>Particle Controls</li>
+            <li><svg aria-hidden="true"><use href="#i-arm"/></svg>Small Held Items</li>
+            <li><svg aria-hidden="true"><use href="#i-eye"/></svg>Dynamic HUD</li>
+            <li><svg aria-hidden="true"><use href="#i-sparks"/></svg>Break Particles</li>
+            <li><svg aria-hidden="true"><use href="#i-sword"/></svg>Equipped Item Indicator</li>
+            <li><svg aria-hidden="true"><use href="#i-gauge"/></svg>Background FPS Limit</li>
+            <li><svg aria-hidden="true"><use href="#i-down"/></svg>Mod updates</li>
+          </ul></div>
         </div>
       </div>
     </section>
 
     <section id="beta">
       <div class="wrap">
-        <p class="eyebrow reveal">Beta 1.4</p>
+        <p class="eyebrow reveal">Beta 1.5</p>
         <h2 class="reveal">What&rsquo;s <em>new.</em></h2>
         <p class="sub reveal">These are the main new things. All of them are in the download today.</p>
         <div class="grid">
           <article class="card wide tilt reveal" data-tilt="4">
             <span class="tag-beta">New</span>
-            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18"/><path d="M5 17 4 8l5 4 3-6 3 6 5-4-1 9"/><circle cx="12" cy="20" r=".6"/></svg></div>
-            <h3>Play in your Lobby together</h3>
-            <p>Friends visit your 3D title screen and walk around with you live. Start a snowball fight, a game of tag or a race.</p>
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a9 9 0 1 1 16 0"/><path d="m12 14 4-5"/><circle cx="12" cy="14" r="1.2"/></svg></div>
+            <h3>Krovidium</h3>
+            <p>Our own renderer. In our tests it gave more FPS and used less memory, and your world looks the same. You can switch it off any time.</p>
             <div class="glare" aria-hidden="true"></div>
             <div class="edge" aria-hidden="true"></div>
           </article>
           <article class="card wide tilt reveal" data-tilt="4">
             <span class="tag-beta">New</span>
-            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4"/><path d="M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg></div>
-            <h3>Host World</h3>
-            <p>Your Krovex friends join your singleplayer world from anywhere. You press Start, they press Join, and nobody sees your IP address.</p>
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9Z"/><path d="m4 7.5 8 4.5 8-4.5"/><path d="M12 12v9"/></svg></div>
+            <h3>Build your own Lobby</h3>
+            <p>Place blocks and furniture in your 3D title screen, make your own land, go fishing or race a parkour. Friends can visit and build with you.</p>
+            <div class="glare" aria-hidden="true"></div>
+            <div class="edge" aria-hidden="true"></div>
+          </article>
+          <article class="card tilt reveal" data-tilt="4">
+            <span class="tag-beta">New</span>
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4 9 15"/><path d="M20 4h-5L7 12l5 5 8-8Z"/><path d="m5 14 5 5"/><path d="m7 17-3 3"/></svg></div>
+            <h3>Item Reskins</h3>
+            <p>Over 200 new 3D shapes for swords, maces, tools, bows and totems. Off until you turn them on.</p>
             <div class="glare" aria-hidden="true"></div>
             <div class="edge" aria-hidden="true"></div>
           </article>
           <article class="card tilt reveal" data-tilt="4">
             <span class="tag-beta">New</span>
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 3 6l2 5 2-1v11h10V10l2 1 2-5-5-3a4 4 0 0 1-8 0Z"/></svg></div>
-            <h3>Weapon and shield skins</h3>
-            <p>Your sky, embers, frost or a galaxy on your weapons and shield. Off until you turn them on.</p>
+            <h3>New cosmetics</h3>
+            <p>21 capes, 12 auras, 10 hats, 8 pets, new wings and faces, all in your own colours.</p>
             <div class="glare" aria-hidden="true"></div>
             <div class="edge" aria-hidden="true"></div>
           </article>
           <article class="card tilt reveal" data-tilt="4">
             <span class="tag-beta">New</span>
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
-            <h3>Party dances</h3>
-            <p>Start one of 4 dances. Krovex players near you press a key and dance in step.</p>
-            <div class="glare" aria-hidden="true"></div>
-            <div class="edge" aria-hidden="true"></div>
-          </article>
-          <article class="card tilt reveal" data-tilt="4">
-            <span class="tag-beta">New</span>
-            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="14.5" cy="4.5" r="1.8"/><path d="m7 10 4-2.5 3.5 2 1.5 3 3.5 1"/><path d="m12.5 9-2 5 3.5 2.5-1 5"/><path d="m10 15-2 3H4"/></svg></div>
-            <h3>Privacy settings</h3>
-            <p>Appear offline, block players, and delete your Krovex data with one button.</p>
+            <h3>Mods in your game</h3>
+            <p>Turn mods off, on or delete them from the menu. Many can switch without a restart if you turn that on.</p>
             <div class="glare" aria-hidden="true"></div>
             <div class="edge" aria-hidden="true"></div>
           </article>
@@ -1157,7 +1417,7 @@ html:has(.lb[open]){overflow:hidden}
             <span class="tag-beta">New</span>
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></div>
             <h3>And more</h3>
-            <p>12 new skies, new loading screens, Dynamic Lights, Loot Beams, 3D Skin, Better Grass, a see-through shield, totem effects, a Fire Cape and a Cat Cape, and Modrinth modpacks in the launcher.</p>
+            <p>A new Window menu, a redone launcher, Fullbright, Creamy Keys, Armor Shapes, Neon World, Glass World, Mist, server folders, world import, group emotes, saturation previews and a reconnect button.</p>
             <div class="glare" aria-hidden="true"></div>
             <div class="edge" aria-hidden="true"></div>
           </article>
@@ -1403,7 +1663,7 @@ html:has(.lb[open]){overflow:hidden}
       tp.classList.toggle('no-anim',!st.t.anim);
       tp.classList.toggle('no-ctilt',!st.t.tilt);
       tp.classList.toggle('no-glow',!st.t.glow);
-      qa('[data-badge]').forEach(function(b){b.textContent='BETA 1.4';b.classList.toggle('is-private',priv);});
+      qa('[data-badge]').forEach(function(b){b.textContent='BETA 1.5';b.classList.toggle('is-private',priv);});
       
       qa('.tp-pre').forEach(function(b){var lock=!priv&&b.hasAttribute('data-priv');
         b.classList.toggle('is-locked',lock); b.setAttribute('aria-pressed',String(b.getAttribute('data-pre')===st.pre));
@@ -1865,8 +2125,9 @@ html:has(.lb[open]){overflow:hidden}
   if(!lb||!lb.showModal||!links.length)return;                       // very old browser: the picture opens in this tab
   var img=lb.querySelector('img'), cap=lb.querySelector('p');
   function show(i){ at=(i+links.length)%links.length; var a=links[at], small=a.querySelector('img');
-    img.src=a.href; img.alt=small.alt; cap.textContent=a.parentNode.querySelector('figcaption').textContent;
-    var n=document.createElement('span'); cap.appendChild(document.createTextNode(' ')); n.textContent=(at+1)+' / '+links.length; cap.appendChild(n); }
+    img.src=a.href; img.alt=small.alt; cap.textContent='';
+    [].forEach.call(a.parentNode.querySelector('figcaption').children,function(c){ cap.appendChild(c.cloneNode(true)); cap.appendChild(document.createTextNode(' ')); });
+    var n=document.createElement('small'); n.textContent=(at+1)+' / '+links.length; cap.appendChild(n); }
   links.forEach(function(a,i){ a.addEventListener('click',function(e){
     if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;             // Ctrl + click still opens a tab
     e.preventDefault(); show(i); lb.showModal(); }); });
@@ -1877,6 +2138,22 @@ html:has(.lb[open]){overflow:hidden}
   lb.addEventListener('keydown',function(e){ if(e.key==='ArrowRight')show(at+1); else if(e.key==='ArrowLeft')show(at-1); else return; e.preventDefault(); });
   lb.addEventListener('touchstart',function(e){ x0=e.touches.length===1?e.touches[0].clientX:null; },{passive:true});
   lb.addEventListener('touchend',function(e){ if(x0===null)return; var d=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(d)>50)show(at+(d<0?1:-1)); },{passive:true});
+})();
+</script>
+<script>
+/* "And plenty more": the second copy for the endless rows is made when the part comes near, and it only moves while it is on screen */
+(function(){
+  var more=document.getElementById('more'); if(!more)return;
+  var rows=[].slice.call(more.querySelectorAll('.more-row')), btn=more.querySelector('.more-all'), ready=false;
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
+  function prepare(){ if(ready||(calm&&calm.matches))return; ready=true;
+    rows.forEach(function(row){ var one=row.querySelector('ul'), two=one.cloneNode(true);
+      two.setAttribute('aria-hidden','true'); two.setAttribute('data-twin','');
+      row.style.setProperty('--t',Math.round(one.scrollWidth/34)+'s'); row.appendChild(two); }); }
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){ var on=es[es.length-1].isIntersecting;
+    if(on&&!more.classList.contains('all'))prepare(); more.classList.toggle('run',on); },{rootMargin:'80px 0px'}).observe(more);
+  btn.addEventListener('click',function(){ var all=more.classList.toggle('all'); if(!all)prepare();
+    btn.setAttribute('aria-expanded',all?'true':'false'); btn.textContent=all?'Show less':'Show all '+btn.getAttribute('data-n'); });
 })();
 </script>
 <script src="cookie-consent.js"></script>
