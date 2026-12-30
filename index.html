@@ -773,6 +773,7 @@ html:has(.lb[open]){overflow:hidden}
 .cookie-banner-actions{display:flex;gap:10px}
 .cookie-banner .btn.secondary{border:1px solid var(--line-2);background:none;color:var(--ink)}
 .cookie-banner .btn:not(.secondary){background:#eef1f8;color:#05060a}
+#downloads{padding-top:clamp(36px,5vw,64px)}
 </style>
 </head>
 <body style="background:#05060a;color:#eef1f8">
@@ -798,7 +799,7 @@ html:has(.lb[open]){overflow:hidden}
         <span><b>krovex</b> client</span>
       </a>
       <nav class="links appear" style="--d:.15s" aria-label="Primary">
-        <a href="#features">Features</a><a href="#theme">Menu</a><a href="#shots">Screenshots</a><a href="#beta">New</a><a href="#downloads">Download</a><a href="#install">Install</a>
+        <a href="#downloads">Download</a><a href="#install">Install</a><a href="#features">Features</a><a href="#theme">Menu</a><a href="#shots">Screenshots</a><a href="#beta">New</a>
       </nav>
       <a class="btn btn-solid btn-sm appear" style="--d:.25s" href="#downloads">Download</a>
     </div>
@@ -818,8 +819,8 @@ html:has(.lb[open]){overflow:hidden}
       </h1>
       <p class="lede appear" style="--d:.62s">Almost all the quality everyday mods in one client. Zoom, freelook, a HUD you can move, your own skies and cosmetics &mdash; no hunting for jars, just switch on what you like.</p>
       <div class="actions">
-        <span class="halo appear" style="--d:.74s"><a class="btn btn-solid" href="#downloads">Get Krovex</a></span>
-        <a class="btn btn-ghost appear" style="--d:.84s" href="#theme">Try the menu</a>
+        <span class="halo appear" style="--d:.74s"><a class="btn btn-solid" href="https://github.com/leocruzy969-source/krovex-releases/releases/latest/download/Krovex-Launcher-Beta-1.4.exe">Download launcher</a></span>
+        <a class="btn btn-ghost appear" style="--d:.84s" href="#downloads">Just the mod</a>
       </div>
       <p class="meta appear" style="--d:.94s"><span>Free</span><i>/</i><span>Approved for Microsoft sign-in</span><i>/</i><span>Source on GitHub</span></p>
       </div>
@@ -832,6 +833,70 @@ html:has(.lb[open]){overflow:hidden}
       </figure>
 
     </div>
+
+    <section id="downloads">
+      <div class="wrap">
+        <p class="eyebrow reveal">Download</p>
+        <h2 class="reveal">Pick your <em>download.</em></h2>
+        <p class="sub reveal">Krovex is in beta, so you may run into rough edges. If something breaks, tell us on <a class="u" href="https://discord.gg/HZk2wXyQRu" target="_blank" rel="noopener noreferrer">Discord</a>.</p>
+        <div class="plans">
+          <article class="plan pro tilt reveal" data-tilt="4">
+            <p class="pn"><em>Launcher</em></p>
+            <p class="price"><b>Free</b><span>Windows installer</span></p>
+            <h3 class="dl-name">Krovex Launcher <span id="launcher-version">Beta 1.4</span></h3>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Mod and launcher bundled, nothing to unzip</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Java 21 downloaded for you if it is missing</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Sign in with Microsoft, approved by Mojang</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Updates itself</li>
+            </ul>
+            <a class="btn btn-solid" href="https://github.com/leocruzy969-source/krovex-releases/releases/latest/download/Krovex-Launcher-Beta-1.4.exe">Download launcher</a>
+            <p class="updated">Last updated <time class="updated-time" datetime="2026-12-20">Dec 20, 2026</time></p>
+            <div class="trust-row" data-file="Krovex-Launcher-Setup.exe">
+              <div class="trust-hash"><span class="trust-label">SHA-256</span><code class="trust-sha">Shown here once this release's hash is published</code><button type="button" class="trust-copy" disabled>Copy</button></div>
+              <div class="trust-links"><a href="safe.html#check">How to check the hash</a><a href="safe.html">Is Krovex safe?</a></div>
+            </div>
+            <div class="glare" aria-hidden="true"></div>
+          </article>
+          <article class="plan tilt reveal" data-tilt="4">
+            <p class="pn">Fabric mod</p>
+            <p class="price"><b>Free</b><span>for your own launcher</span></p>
+            <h3 class="dl-name">Krovex <span id="mod-version">Beta 1.4</span></h3>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Minecraft Java Edition 1.21.11</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Fabric Loader 0.19.0 or newer and Fabric API</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Java 21 or newer</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Goes in your instance's mods folder</li>
+            </ul>
+            <a class="btn btn-ghost" href="https://github.com/leocruzy969-source/krovex-releases/releases/latest/download/Krovex-Beta-1.4.jar">Download mod</a>
+            <p class="updated">Last updated <time class="updated-time" datetime="2026-12-20">Dec 20, 2026</time></p>
+            <div class="trust-row" data-file="Krovex-Client.jar">
+              <div class="trust-hash"><span class="trust-label">SHA-256</span><code class="trust-sha">Shown here once this release's hash is published</code><button type="button" class="trust-copy" disabled>Copy</button></div>
+              <div class="trust-links"><a href="safe.html#check">How to check the hash</a><a href="safe.html">Is Krovex safe?</a></div>
+            </div>
+            <div class="glare" aria-hidden="true"></div>
+          </article>
+        </div>
+        <div class="note reveal">
+          <h3>If Windows blocks the installer or the launcher</h3>
+          <p><b>It is not a virus.</b> Every download has a public SHA-256 hash and the source code is on GitHub. <a class="u" href="safe.html">See the proof</a>.</p>
+          <p>Smart App Control may block a program that not many people have downloaded yet (error code 4551, &ldquo;An Application Control policy has blocked this file&rdquo;). Wait 5&ndash;10 minutes and run it again. Still blocked? Email <a class="u" href="mailto:apexmoto.com1@gmail.com">apexmoto.com1@gmail.com</a> or open a ticket on <a class="u" href="https://discord.gg/HZk2wXyQRu" target="_blank" rel="noopener noreferrer">Discord</a>, which is checked far more often.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="wrap">
+        <p class="eyebrow reveal">Install</p>
+        <h2 class="reveal">Running in <em>a minute.</em></h2>
+        <ol class="steps">
+          <li class="step reveal"><b>Download</b><p>Get the Krovex Launcher installer above.</p></li>
+          <li class="step reveal"><b>Install</b><p>Run the setup and open Krovex Launcher.</p></li>
+          <li class="step reveal"><b>Sign in</b><p>Sign in with Microsoft and make a <code class="c">1.21.11</code> Fabric instance.</p></li>
+          <li class="step reveal"><b>Play</b><p>Press Play, then Right Shift in game to tune it.</p></li>
+        </ol>
+      </div>
+    </section>
 
     <section id="features">
       <div class="wrap">
@@ -1098,70 +1163,6 @@ html:has(.lb[open]){overflow:hidden}
           </article>
         </div>
         <p class="beta-note reveal">Krovex is in beta. Updates come often and install by themselves.</p>
-      </div>
-    </section>
-
-    <section id="downloads">
-      <div class="wrap">
-        <p class="eyebrow reveal">Download</p>
-        <h2 class="reveal">Pick your <em>download.</em></h2>
-        <p class="sub reveal">Krovex is in beta, so you may run into rough edges. If something breaks, tell us on <a class="u" href="https://discord.gg/HZk2wXyQRu" target="_blank" rel="noopener noreferrer">Discord</a>.</p>
-        <div class="plans">
-          <article class="plan pro tilt reveal" data-tilt="4">
-            <p class="pn"><em>Launcher</em></p>
-            <p class="price"><b>Free</b><span>Windows installer</span></p>
-            <h3 class="dl-name">Krovex Launcher <span id="launcher-version">Beta 1.4</span></h3>
-            <ul>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Mod and launcher bundled, nothing to unzip</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Java 21 downloaded for you if it is missing</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Sign in with Microsoft, approved by Mojang</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Updates itself</li>
-            </ul>
-            <a class="btn btn-solid" href="https://github.com/leocruzy969-source/krovex-releases/releases/latest/download/Krovex-Launcher-Beta-1.4.exe">Download launcher</a>
-            <p class="updated">Last updated <time class="updated-time" datetime="2026-12-20">Dec 20, 2026</time></p>
-            <div class="trust-row" data-file="Krovex-Launcher-Setup.exe">
-              <div class="trust-hash"><span class="trust-label">SHA-256</span><code class="trust-sha">Shown here once this release's hash is published</code><button type="button" class="trust-copy" disabled>Copy</button></div>
-              <div class="trust-links"><a href="safe.html#check">How to check the hash</a><a href="safe.html">Is Krovex safe?</a></div>
-            </div>
-            <div class="glare" aria-hidden="true"></div>
-          </article>
-          <article class="plan tilt reveal" data-tilt="4">
-            <p class="pn">Fabric mod</p>
-            <p class="price"><b>Free</b><span>for your own launcher</span></p>
-            <h3 class="dl-name">Krovex <span id="mod-version">Beta 1.4</span></h3>
-            <ul>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Minecraft Java Edition 1.21.11</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Fabric Loader 0.19.0 or newer and Fabric API</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Java 21 or newer</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Goes in your instance's mods folder</li>
-            </ul>
-            <a class="btn btn-ghost" href="https://github.com/leocruzy969-source/krovex-releases/releases/latest/download/Krovex-Beta-1.4.jar">Download mod</a>
-            <p class="updated">Last updated <time class="updated-time" datetime="2026-12-20">Dec 20, 2026</time></p>
-            <div class="trust-row" data-file="Krovex-Client.jar">
-              <div class="trust-hash"><span class="trust-label">SHA-256</span><code class="trust-sha">Shown here once this release's hash is published</code><button type="button" class="trust-copy" disabled>Copy</button></div>
-              <div class="trust-links"><a href="safe.html#check">How to check the hash</a><a href="safe.html">Is Krovex safe?</a></div>
-            </div>
-            <div class="glare" aria-hidden="true"></div>
-          </article>
-        </div>
-        <div class="note reveal">
-          <h3>If Windows blocks the installer or the launcher</h3>
-          <p><b>It is not a virus.</b> Every download has a public SHA-256 hash and the source code is on GitHub. <a class="u" href="safe.html">See the proof</a>.</p>
-          <p>Smart App Control may block a program that not many people have downloaded yet (error code 4551, &ldquo;An Application Control policy has blocked this file&rdquo;). Wait 5&ndash;10 minutes and run it again. Still blocked? Email <a class="u" href="mailto:apexmoto.com1@gmail.com">apexmoto.com1@gmail.com</a> or open a ticket on <a class="u" href="https://discord.gg/HZk2wXyQRu" target="_blank" rel="noopener noreferrer">Discord</a>, which is checked far more often.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="install">
-      <div class="wrap">
-        <p class="eyebrow reveal">Install</p>
-        <h2 class="reveal">Running in <em>a minute.</em></h2>
-        <ol class="steps">
-          <li class="step reveal"><b>Download</b><p>Get the Krovex Launcher installer above.</p></li>
-          <li class="step reveal"><b>Install</b><p>Run the setup and open Krovex Launcher.</p></li>
-          <li class="step reveal"><b>Sign in</b><p>Sign in with Microsoft and make a <code class="c">1.21.11</code> Fabric instance.</p></li>
-          <li class="step reveal"><b>Play</b><p>Press Play, then Right Shift in game to tune it.</p></li>
-        </ol>
       </div>
     </section>
 
