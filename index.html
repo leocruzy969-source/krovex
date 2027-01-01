@@ -2326,7 +2326,7 @@ html:has(.lb[open]){overflow:hidden}
 /* a click on a module opens its live preview; the code for it is only loaded then */
 (function(){
   var more=document.getElementById('more'); if(!more||!('noModule' in HTMLScriptElement.prototype))return;
-  var V='eb8ba89f', css=null, names=[].map.call(more.querySelectorAll('ul:not([data-twin]) button'),function(b){return b.textContent.trim();});
+  var V='b5ded165', css=null, names=[].map.call(more.querySelectorAll('ul:not([data-twin]) button'),function(b){return b.textContent.trim();});
   function load(){ if(!css){ css=new Promise(function(ok){ var l=document.createElement('link'); l.rel='stylesheet'; l.href='live/app-'+V+'.css'; l.onload=l.onerror=ok; document.head.appendChild(l); }); }
     return Promise.all([import('./live/app-'+V+'.js'),css]); }
   /* the first time Minecraft's own pictures are loaded from Mojang: a small bar shows how far it is */
