@@ -1,0 +1,230 @@
+layout(std140) uniform KrovexSky {
+vec4 Clock;
+vec4 Primary;
+vec4 Secondary;
+vec4 Horizon;
+};
+uniform sampler2D NoiseSampler;
+in vec3 skyPos;
+in vec4 skyTint;
+out vec4 fragColor;
+const float TAU = 6.2831853;
+float sat(float x) { return clamp(x, 0.0, 1.0); }
+float hash1(float p) {
+p = fract(p * 0.1031);
+p *= p + 33.33;
+p *= p + p;
+return fract(p);
+}
+float hash2(vec2 p) {
+vec3 q = fract(vec3(p.xyx) * 0.1031);
+q += dot(q, q.yzx + 33.33);
+return fract((q.x + q.y) * q.z);
+}
+float hash3(vec3 p) {
+p = fract(p * 0.1031);
+p += dot(p, p.zyx + 31.32);
+return fract((p.x + p.y) * p.z);
+}
+vec3 hash33(vec3 p) {
+p = fract(p * vec3(0.1031, 0.1030, 0.0973));
+p += dot(p, p.yxz + 33.33);
+return fract((p.xxy + p.yxx) * p.zyx);
+}
+float noise3(vec3 p) {
+vec3 i = floor(p);
+vec3 f = p - i;
+f = f * f * (3.0 - 2.0 * f);
+vec2 uv = i.xy + vec2(37.0, 239.0) * mod(i.z, 256.0) + f.xy;
+vec2 v = textureLod(NoiseSampler, (uv + 0.5) / 256.0, 0.0).rg;
+return mix(v.x, v.y, f.z);
+}
+float noise2(vec2 p) {
+vec2 i = floor(p);
+vec2 f = p - i;
+f = f * f * (3.0 - 2.0 * f);
+return textureLod(NoiseSampler, (i + f + 0.5) / 256.0, 0.0).r;
+}
+const mat3 TURN = mat3(0.00, 0.80, 0.60, -0.80, 0.36, -0.48, -0.60, -0.48, 0.64);
+float fbm(vec3 p, int octaves) {
+float sum = 0.0;
+float amp = 0.5;
+float total = 0.0;
+for (int i = 0; i < octaves; i++) {
+sum += amp * noise3(p);
+total += amp;
+p = TURN * p * 2.03 + 7.1;
+amp *= 0.5;
+}
+return sum / total;
+}
+vec2 stars(vec3 d, float scale, float amount, float twinkle) {
+vec3 p = d * scale;
+vec3 cell = floor(p);
+vec3 rnd = hash33(cell);
+if (rnd.x > amount) return vec2(0.0);
+vec3 centre = cell + 0.5 + (hash33(cell + 19.7) - 0.5) * 0.5;
+float off = length(cross(d, normalize(centre))) * scale;
+float size = 0.07 + 0.13 * rnd.y * rnd.y;
+float shine = 1.0 - smoothstep(size * 0.25, size, off);
+shine *= 1.0 - twinkle * (0.5 + 0.5 * sin(Clock.x * (0.8 + 2.4 * rnd.z) + rnd.y * 40.0));
+return vec2(shine * (0.35 + 0.65 * rnd.y), rnd.z);
+}
+vec3 gradient(float h, vec3 low, vec3 middle, vec3 top) {
+h = sat(h);
+return mix(mix(low, middle, smoothstep(0.0, 0.45, h)), top, smoothstep(0.3, 1.0, h));
+}
+void finish(vec3 col, vec3 d) {
+col = mix(col, Horizon.rgb, smoothstep(0.035, -0.07, d.y));
+float n = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
+fragColor = vec4(clamp(col, 0.0, 1.0) * skyTint.rgb + (n - 0.5) / 255.0, 1.0);
+}
+float other;
+vec2 pair;
+#ifdef SKY_QUICK
+uniform sampler2D SheetSampler;
+uniform sampler2D NextSampler;
+vec4 slow(vec3 d) {
+vec2 uv = d.xz / (1.0 + d.y) * (0.5 / 1.0900) + 0.5;
+float between = Clock.w;
+if (between > 1.5) {
+between -= 2.0;
+uv.y = 1.0 - uv.y;
+}
+vec4 s = textureLod(SheetSampler, uv, 0.0);
+vec4 n = textureLod(NextSampler, uv, 0.0);
+pair = vec2(s.a, n.a);
+s = mix(s, n, between);
+return vec4(s.rgb * s.rgb, s.a);
+}
+#endif
+const vec2 LOW = vec2(0.82, 0.57);
+const mat2 SPIN = mat2(0.80, 0.60, -0.60, 0.80);
+float fold(float n) {
+n = n * 2.0 - 1.0;
+return sqrt(n * n + 0.035) - 0.03;
+}
+vec3 sheet(vec2 w, float t, float seed, float need) {
+float m = noise3(vec3(w * 0.9, seed + 3.0 + t * 0.02));
+float a = fold(noise3(vec3(SPIN * w * 2.0, seed + 11.0 + t * 0.03)));
+float b = fold(noise3(vec3(w * 4.3 + 3.0, seed + 23.0 + t * 0.045)));
+float c = noise3(vec3(SPIN * w * 9.1, seed + 31.0 + t * 0.06));
+float small = b * 0.55 + c * 0.45;
+float n = m * 0.58 + a * 0.20 + small * 0.28;
+vec2 q = w + LOW * 0.22;
+float n2 = noise3(vec3(q * 0.9, seed + 3.0 + t * 0.02)) * 0.58 + fold(noise3(vec3(SPIN * q * 2.0, seed + 11.0 + t * 0.03))) * 0.20;
+float thick = n - need;
+return vec3(thick, exp(-max(thick, 0.0) * 4.5) * 0.70 + (m * 0.58 + a * 0.20 - n2) * 2.0 + 0.10, small - 0.48);
+}
+vec4 fleck(vec3 d, float scale, vec3 move, float amount) {
+move = mod(move, 1024.0);
+vec3 cell = floor(d * scale + move);
+vec3 id = mod(cell, 1024.0);
+vec3 rnd = hash33(id);
+if (rnd.x > amount) return vec4(9.0, 9.0, 0.0, 0.0);
+vec3 centre = cell + 0.3 + hash33(id + 19.7) * 0.4 - move;
+float far = max(length(centre), 0.01);
+float seen = 1.0 - smoothstep(0.08, 0.33, abs(far - scale));
+vec3 n = centre / far;
+vec3 o = (d - n) * scale;
+vec3 side = cross(n, abs(n.y) < 0.8 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0));
+side /= max(length(side), 0.01);
+return vec4(dot(o, side), dot(o, cross(side, n)), seen, rnd.y);
+}
+float snow(vec3 d, float scale, float fall, float drift, float amount, float size, float soft) {
+float t = Clock.x;
+vec3 move = vec3(t * drift + 0.5 * sin(t * 0.35 + scale), t * fall, 0.4 * sin(t * 0.27 + scale * 2.0) - t * drift * 0.4);
+vec4 f = fleck(d, scale, move, amount);
+if (f.z <= 0.0) return 0.0;
+float r = length(f.xy) / (size * (0.6 + 0.8 * f.w));
+return (1.0 - smoothstep(1.0 - soft, 1.0, r)) * f.z * (0.6 + 0.4 * f.w);
+}
+vec4 calm(vec3 d) {
+float t = Clock.x;
+vec3 sun = normalize(vec3(LOW.x, 0.27, LOW.y));
+float to = max(dot(d, sun), 0.0);
+vec3 pale = Primary.rgb;
+vec3 warm = vec3(1.0, 0.955, 0.885);
+vec3 blue = mix(Secondary.rgb, vec3(0.43, 0.525, 0.675), 0.86);
+vec3 col = gradient(d.y, Horizon.rgb, vec3(0.665, 0.745, 0.865), vec3(0.52, 0.61, 0.755));
+float up = max(d.y, 0.0);
+vec3 back = mix(col, warm, pow(to, 5.0) * 0.55);
+if (d.y > -0.07) {
+vec2 dir = d.xz / (up + 0.28) * 1.35;
+dir += (vec2(noise3(vec3(dir * 0.8, t * 0.015)), noise3(vec3(dir * 0.8 + 40.0, 9.0 + t * 0.015))) - 0.5) * 0.36;
+float disc = smoothstep(0.99905, 0.99955, dot(d, sun)) * 0.55 + exp(-(1.0 - dot(d, sun)) * 260.0) * 0.40 + exp(-(1.0 - dot(d, sun)) * 26.0) * 0.30;
+vec3 sum = vec3(0.0);
+float open = 1.0;
+for (int i = 0; i < 2; i++) {
+float k = float(i);
+vec2 p = dir * (0.78 + 0.34 * k) + vec2(t * 0.022, t * 0.012) * (1.0 - 0.35 * k);
+vec3 s = sheet(p, t, 7.0 + k * 13.0, 0.44 - 0.07 * k);
+float a = smoothstep(0.0, 0.16 + 0.05 * k, s.x) * (0.94 - 0.10 * k);
+if (a <= 0.0) continue;
+s.z *= smoothstep(-0.02, 0.26, up);
+float l = s.y + 0.14 + 0.08 * k;
+l = 0.5 * (l + sqrt(l * l + 0.04));
+l = l * (1.0 + s.z * 1.2) + s.z * 0.22;
+l = l > 0.6 ? 0.6 + (l - 0.6) / (1.0 + 1.4 * (l - 0.6)) : max(l, 0.0);
+vec3 c = mix(blue, mix(pale, warm, 0.15 + 0.65 * pow(to, 3.0)) * 1.03, l);
+c += warm * pow(to, 9.0) * exp(-s.x * 5.0) * 0.24;
+c = mix(c, back, smoothstep(0.32, 0.02, up) * (0.78 + 0.08 * k));
+sum += open * a * c;
+open *= 1.0 - a;
+}
+sum += open * back;
+sum += (vec3(1.0, 0.985, 0.95) - sum) * sat(disc * (0.45 + 0.55 * open));
+col = mix(col, sum, Clock.y);
+col = mix(col, mix(Horizon.rgb, vec3(0.86, 0.915, 0.97), 0.45 * pow(to, 2.0)), exp(-up * 16.0) * 0.6);
+col = mix(col, Horizon.rgb, smoothstep(0.08, 0.0, d.y) * 0.8);
+}
+return vec4(col, 0.0);
+}
+vec3 quick(vec3 d, vec4 s) {
+vec3 col = s.rgb;
+if (d.y > -0.07) {
+float low = smoothstep(-0.03, 0.08, d.y);
+float f = snow(d, 96.0, 4.4, 1.0, 0.42, 0.17, 0.8) * 0.50;
+f = max(f, snow(d, 56.0, 3.5, 1.1, 0.34, 0.16, 0.7) * 0.72);
+f = max(f, snow(d.zyx, 31.0, 2.6, 0.9, 0.24, 0.14, 0.6) * 0.92);
+f = max(f, snow(d, 11.0, 1.25, 0.5, 0.20, 0.14, 0.60) * 0.55);
+col = mix(col, vec3(0.985, 0.995, 1.0), sat(f) * low * Clock.y);
+}
+return col;
+}
+const float DISC = 1.0900;
+vec4 kept(vec4 s) { return vec4(sqrt(clamp(s.rgb, 0.0, 1.0)), clamp(s.a, 0.0, 1.0)); }
+#ifdef SKY_SHEET
+void main() {
+vec2 p = skyPos.xy * DISC;
+float r = dot(p, p);
+if (r > 1.1850) {
+fragColor = kept(vec4(Horizon.rgb, 0.0));
+return;
+}
+float n = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
+other = -1.0;
+vec4 s = calm(vec3(2.0 * p.x, 1.0 - r, 2.0 * p.y) / (1.0 + r));
+if (Clock.w > 0.5 && other >= 0.0) s.a = other;
+fragColor = kept(s) + (n - 0.5) / 255.0;
+}
+#else
+#ifdef SKY_QUICK
+void main() {
+vec3 d = normalize(skyPos);
+if (d.y < -0.07) {
+finish(Horizon.rgb, d);
+return;
+}
+finish(quick(d, slow(d)), d);
+}
+#else
+void main() {
+vec3 d = normalize(skyPos);
+other = 0.0;
+vec4 s = calm(d);
+pair = vec2(s.a, other);
+finish(quick(d, s), d);
+}
+#endif
+#endif

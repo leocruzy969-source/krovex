@@ -262,6 +262,9 @@ footer{margin-top:120px;padding:28px 0 40px;border-top:1px solid var(--line)}
 .more li button{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 18px 0 15px;border-radius:999px;border:1px solid var(--line);background:hsl(225 30% 9% / .7);font-size:15px;font-weight:500;letter-spacing:-.01em;color:var(--ink-2);white-space:nowrap;transition:color .25s var(--ease),border-color .25s var(--ease),background .25s var(--ease)}
 .more li button.wait{opacity:.6}
 @media (hover:hover){.more li button:hover{color:var(--ink);border-color:hsl(218 80% 85% / .5);background:hsl(225 30% 14% / .8)}}
+.lv-wait{position:fixed;z-index:60;left:50%;bottom:32px;transform:translateX(-50%);width:min(300px,calc(100vw - 40px));padding:14px 18px;border-radius:12px;background:hsl(225 28% 9%);box-shadow:0 0 0 1px hsl(218 30% 80% / .18),0 16px 50px hsl(225 60% 2% / .7);font-size:14px;color:var(--ink)}
+.lv-wait i{display:block;height:4px;margin-top:10px;border-radius:4px;overflow:hidden;background:hsl(225 14% 26%)}
+.lv-wait b{display:block;height:100%;width:0;background:hsl(258 84% 68%);transition:width .2s linear}
 .more-sub{margin-top:8px;font-size:15px;color:var(--ink-3)}
 .more li svg{flex:none;width:19px;height:19px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-reduced-motion:no-preference){
@@ -2323,11 +2326,15 @@ html:has(.lb[open]){overflow:hidden}
 /* a click on a module opens its live preview; the code for it is only loaded then */
 (function(){
   var more=document.getElementById('more'); if(!more||!('noModule' in HTMLScriptElement.prototype))return;
-  var V='64ee097a', css=null, names=[].map.call(more.querySelectorAll('ul:not([data-twin]) button'),function(b){return b.textContent.trim();});
+  var V='eb8ba89f', css=null, names=[].map.call(more.querySelectorAll('ul:not([data-twin]) button'),function(b){return b.textContent.trim();});
   function load(){ if(!css){ css=new Promise(function(ok){ var l=document.createElement('link'); l.rel='stylesheet'; l.href='live/app-'+V+'.css'; l.onload=l.onerror=ok; document.head.appendChild(l); }); }
     return Promise.all([import('./live/app-'+V+'.js'),css]); }
-  function go(name,from){ if(from)from.classList.add('wait');
-    load().then(function(r){ r[0].open(name,names,from); }).catch(function(e){ console.error(e); }).then(function(){ if(from)from.classList.remove('wait'); }); }
+  /* the first time Minecraft's own pictures are loaded from Mojang: a small bar shows how far it is */
+  var bar=null, part=0;
+  window.krovexLoad=function(p){ part=p; if(bar)bar.firstChild.nextSibling.firstChild.style.width=Math.round(p*100)+'%'; };
+  function wait(){ if(bar)return; bar=document.createElement('div'); bar.className='lv-wait'; bar.setAttribute('role','status'); bar.innerHTML='<span>Loading Minecraft’s textures</span><i><b></b></i>'; document.body.appendChild(bar); window.krovexLoad(part); }
+  function go(name,from){ var t=setTimeout(wait,180); if(from)from.classList.add('wait');
+    load().then(function(r){ r[0].open(name,names,from); }).catch(function(e){ console.error(e); }).then(function(){ clearTimeout(t); if(bar){ bar.remove(); bar=null; } if(from)from.classList.remove('wait'); }); }
   more.addEventListener('click',function(e){ var b=e.target.closest('li button'); if(b)go(b.textContent.trim(),b); });
   more.addEventListener('pointerover',function(e){ if(e.target.closest('li button'))load(); },{once:true});
   var m=location.hash.match(/^#module=([a-z0-9-]+)/); if(m)go(m[1]);

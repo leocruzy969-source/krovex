@@ -1,0 +1,351 @@
+layout(std140) uniform KrovexSky {
+vec4 Clock;
+vec4 Primary;
+vec4 Secondary;
+vec4 Horizon;
+};
+uniform sampler2D NoiseSampler;
+in vec3 skyPos;
+in vec4 skyTint;
+out vec4 fragColor;
+const float TAU = 6.2831853;
+float sat(float x) { return clamp(x, 0.0, 1.0); }
+float hash1(float p) {
+p = fract(p * 0.1031);
+p *= p + 33.33;
+p *= p + p;
+return fract(p);
+}
+float hash2(vec2 p) {
+vec3 q = fract(vec3(p.xyx) * 0.1031);
+q += dot(q, q.yzx + 33.33);
+return fract((q.x + q.y) * q.z);
+}
+float hash3(vec3 p) {
+p = fract(p * 0.1031);
+p += dot(p, p.zyx + 31.32);
+return fract((p.x + p.y) * p.z);
+}
+vec3 hash33(vec3 p) {
+p = fract(p * vec3(0.1031, 0.1030, 0.0973));
+p += dot(p, p.yxz + 33.33);
+return fract((p.xxy + p.yxx) * p.zyx);
+}
+float noise3(vec3 p) {
+vec3 i = floor(p);
+vec3 f = p - i;
+f = f * f * (3.0 - 2.0 * f);
+vec2 uv = i.xy + vec2(37.0, 239.0) * mod(i.z, 256.0) + f.xy;
+vec2 v = textureLod(NoiseSampler, (uv + 0.5) / 256.0, 0.0).rg;
+return mix(v.x, v.y, f.z);
+}
+float noise2(vec2 p) {
+vec2 i = floor(p);
+vec2 f = p - i;
+f = f * f * (3.0 - 2.0 * f);
+return textureLod(NoiseSampler, (i + f + 0.5) / 256.0, 0.0).r;
+}
+const mat3 TURN = mat3(0.00, 0.80, 0.60, -0.80, 0.36, -0.48, -0.60, -0.48, 0.64);
+float fbm(vec3 p, int octaves) {
+float sum = 0.0;
+float amp = 0.5;
+float total = 0.0;
+for (int i = 0; i < octaves; i++) {
+sum += amp * noise3(p);
+total += amp;
+p = TURN * p * 2.03 + 7.1;
+amp *= 0.5;
+}
+return sum / total;
+}
+vec2 stars(vec3 d, float scale, float amount, float twinkle) {
+vec3 p = d * scale;
+vec3 cell = floor(p);
+vec3 rnd = hash33(cell);
+if (rnd.x > amount) return vec2(0.0);
+vec3 centre = cell + 0.5 + (hash33(cell + 19.7) - 0.5) * 0.5;
+float off = length(cross(d, normalize(centre))) * scale;
+float size = 0.07 + 0.13 * rnd.y * rnd.y;
+float shine = 1.0 - smoothstep(size * 0.25, size, off);
+shine *= 1.0 - twinkle * (0.5 + 0.5 * sin(Clock.x * (0.8 + 2.4 * rnd.z) + rnd.y * 40.0));
+return vec2(shine * (0.35 + 0.65 * rnd.y), rnd.z);
+}
+vec3 gradient(float h, vec3 low, vec3 middle, vec3 top) {
+h = sat(h);
+return mix(mix(low, middle, smoothstep(0.0, 0.45, h)), top, smoothstep(0.3, 1.0, h));
+}
+void finish(vec3 col, vec3 d) {
+col = mix(col, Horizon.rgb, smoothstep(0.035, -0.07, d.y));
+float n = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
+fragColor = vec4(clamp(col, 0.0, 1.0) * skyTint.rgb + (n - 0.5) / 255.0, 1.0);
+}
+float other;
+vec2 pair;
+#ifdef SKY_QUICK
+uniform sampler2D SheetSampler;
+uniform sampler2D NextSampler;
+vec4 slow(vec3 d) {
+vec2 uv = d.xz / (1.0 + d.y) * (0.5 / 1.0900) + 0.5;
+float between = Clock.w;
+if (between > 1.5) {
+between -= 2.0;
+uv.y = 1.0 - uv.y;
+}
+vec4 s = textureLod(SheetSampler, uv, 0.0);
+vec4 n = textureLod(NextSampler, uv, 0.0);
+pair = vec2(s.a, n.a);
+s = mix(s, n, between);
+return vec4(s.rgb * s.rgb, s.a);
+}
+#endif
+vec3 gFire;
+vec3 gGlow;
+vec3 gHaze;
+const float ROUND = 6.6666667;
+const float CLIMB = 1.3;
+const vec2 TOWN = vec2(0.829, 0.559);
+vec3 cube(vec3 d) {
+vec3 a = abs(d);
+vec3 q;
+if (a.x >= a.y && a.x >= a.z) q = vec3(d.y / a.x, d.z / a.x, d.x > 0.0 ? 0.0 : 1.0);
+else if (a.y >= a.z) q = vec3(d.x / a.y, d.z / a.y, d.y > 0.0 ? 2.0 : 3.0);
+else q = vec3(d.x / a.z, d.y / a.z, d.z > 0.0 ? 4.0 : 5.0);
+q.xy = atan(q.xy) * 1.2732395;
+return q;
+}
+vec3 uncube(vec3 q) {
+vec2 u = tan(q.xy * 0.7853982);
+float s = mod(q.z, 2.0) < 0.5 ? 1.0 : -1.0;
+return normalize(q.z < 1.5 ? vec3(s, u.x, u.y) : q.z < 3.5 ? vec3(u.x, s, u.y) : vec3(u.x, u.y, s));
+}
+vec3 starTint(float k) {
+vec3 c = mix(vec3(0.62, 0.77, 1.0), vec3(1.0, 0.98, 0.95), smoothstep(0.05, 0.50, k));
+return mix(c, vec3(1.0, 0.70, 0.44), smoothstep(0.62, 1.0, k));
+}
+vec3 starDust(vec3 d, vec3 q, float n, float amount, float size, float steep, float twinkle) {
+vec2 cell = floor((q.xy * 0.5 + 0.5) * n);
+vec3 rnd = hash33(vec3(cell + 3.0, q.z * 31.0 + n));
+if (rnd.x > amount) return vec3(0.0);
+vec2 mid = (cell + 0.32 + 0.36 * vec2(fract(rnd.y * 71.7), fract(rnd.z * 93.1))) / n * 2.0 - 1.0;
+float off = length(d - uncube(vec3(mid, q.z)));
+float s = size * (0.80 + 0.55 * rnd.y * rnd.y);
+float shine = exp(-off * off / (s * s)) * (0.10 + 0.90 * pow(rnd.y, steep));
+shine *= 1.0 - twinkle * (0.5 + 0.5 * sin(Clock.x * (1.2 + 2.6 * rnd.z) + rnd.y * 40.0));
+return starTint(rnd.z) * shine;
+}
+float hills(vec2 ring, float size, float seed) {
+vec3 p = vec3(ring * size, seed);
+return noise3(p) * 0.60 + noise3(p * 2.3 + 5.0) * 0.27 + noise3(p * 5.7 + 9.0) * 0.10 + noise3(p * 19.0 + 2.0) * 0.03;
+}
+vec3 dye(int k) {
+vec3 c = Primary.rgb;
+if (k == 1) c = Secondary.rgb;
+if (k == 2) c = vec3(0.34, 1.0, 0.70);
+if (k == 3) c = vec3(0.34, 0.60, 1.0);
+if (k == 4) c = mix(Secondary.rgb, vec3(0.46, 0.42, 1.15), 0.65);
+if (k == 5) c = vec3(0.88, 0.92, 1.0);
+return c * mix(vec3(1.0), c, 0.75);
+}
+vec4 shape(int kind) {
+if (kind == 1) return vec4(24.0, 0.40, 1.7, 0.28);
+if (kind == 2) return vec4(28.0, 0.10, 2.3, 0.50);
+if (kind == 3) return vec4(31.0, 0.07, 2.5, 2.20);
+if (kind == 4) return vec4(9.0, 0.26, 2.0, 0.42);
+return vec4(30.0, 0.06, 2.6, 2.60);
+}
+vec4 burn(int kind) {
+if (kind == 1) return vec4(0.0017, 0.9, 1.35, 4.3);
+if (kind == 2) return vec4(0.0017, 2.2, 1.25, 3.4);
+if (kind == 3) return vec4(0.0021, 2.6, 0.90, 3.0);
+if (kind == 4) return vec4(0.0036, 1.6, 1.40, 3.5);
+return vec4(0.0022, 2.6, 0.90, 3.0);
+}
+float head(float r, float thin) { return exp(-r / (thin * thin * 2.2)) + 0.12 * exp(-r * 23700.0); }
+float birth(float a) { return mix(smoothstep(0.0, 0.6, a), 1.0, Clock.z); }
+float glitter(float a, vec3 rnd, float late) {
+float w = 0.5 + 0.5 * sin(a * (18.0 + 16.0 * rnd.z) + rnd.x * 40.0);
+return mix(1.0, 1.8 * w * w, late);
+}
+void flower(vec2 p, float a, int kind, float size, vec3 one, vec3 two, vec3 trail, float seed) {
+vec4 form = shape(kind);
+vec4 fire = burn(kind);
+float left = exp(-form.z * a);
+float open = 1.0 - left;
+float sag = form.y * size;
+vec2 low = p + vec2(0.0, sag * open * open);
+float rim = size * open * 1.12 + 0.03;
+if (dot(low, low) > rim * rim) return;
+float age = a / fire.w;
+float power = (0.85 + 1.5 * exp(-a * 3.5)) * birth(a);
+float late = smoothstep(0.35, 0.65, age) * Clock.z;
+if (kind == 0) {
+float lean = sin(seed * 5.0) * 0.6;
+vec2 ax = vec2(cos(lean), sin(lean));
+vec2 o = vec2(dot(p, ax), dot(p, vec2(-ax.y, ax.x)));
+float x = (atan(o.y / 0.42, o.x + 0.000001) / TAU + 0.5) * form.x;
+float lane = floor(x);
+float off = x - lane - 0.5;
+vec3 rnd = hash33(vec3((lane > form.x - 0.5 ? 0.0 : lane) + 1.0, 77.0, seed));
+float way = ((lane + 0.5 + 0.4 * (rnd.x - 0.5)) / form.x - 0.5) * TAU;
+vec2 h = size * max(open, 0.01) * (0.97 + 0.06 * rnd.y) * vec2(cos(way), 0.42 * sin(way));
+float k = clamp(dot(o, h) / dot(h, h), 0.70, 1.0);
+vec2 to = o - h * k;
+float tail = exp(-dot(to, to) / (fire.x * fire.x * 0.8)) * pow((k - 0.70) / 0.30, 1.5) * fire.z;
+float ball = head(dot(o - h, o - h), fire.x) * fire.y * glitter(a, rnd, late);
+float keep = (1.0 - smoothstep(0.36, 0.50, abs(off))) * (1.0 - smoothstep(0.62 + 0.20 * rnd.z, 0.80 + 0.20 * rnd.z, age));
+gFire += one * (tail + ball) * keep * power;
+}
+float r2 = dot(p, p);
+for (int j = 0; j < 7; j++) {
+if (kind == 0 && j < 4) continue;
+if (kind == 4 && j != 0 && j != 4) continue;
+float id = float(j);
+float f = cos(id * 0.2236) * (kind == 0 ? 0.55 : 1.0);
+float F = size * f;
+float b = F * F - 2.0 * p.y * sag;
+float q = b * b - 4.0 * sag * sag * r2;
+if (q <= 0.0) continue;
+float s = 2.0 * r2 / (b + sqrt(q));
+float far = sqrt(s);
+vec2 v = (p + vec2(0.0, sag * s)) / max(far * F, 0.00001);
+float speed = max(length(vec2(F * v.x, F * v.y - 2.0 * sag * far)), 0.00001);
+float n = floor(form.x * f + 0.5);
+float x = (atan(v.y, v.x + 0.000001) / TAU + 0.5) * n + fract(seed * 0.71 + id * 0.37);
+float lane = floor(x);
+float off = x - lane - 0.5;
+if (lane > n - 0.5) lane -= n;
+vec3 rnd = hash33(vec3(lane + 1.0, id * 9.0 + 4.0, seed));
+float reach = open * (1.0 + ((kind == 1 ? 0.16 : 0.07) + 0.015 * id * id) * (rnd.y - 0.5));
+float ahead = (far - reach) * speed;
+if (ahead > 0.018) continue;
+float bend = (F - 2.0 * sag * far * v.y) / speed;
+float side = (off - 0.5 * (rnd.x - 0.5)) * TAU / n * far * F * bend;
+float along = min(far / max(reach, 0.0001), 1.0);
+float wide = max(fire.x * (0.45 + 0.55 * along), 0.00125);
+float tail = exp(-side * side / (wide * wide)) * (1.0 - smoothstep(-0.002, 0.002, ahead)) * pow(left / (1.0 - along * open), form.w);
+tail *= mix(1.0, smoothstep(0.02, 0.25, along), smoothstep(0.1, 0.7, a));
+if (tail > 0.0008) {
+float grain = noise3(vec3(lane * 5.3 + id * 17.0, far * F * 150.0, seed + a * 6.0 * Clock.z));
+tail *= mix(1.0, 2.0 * smoothstep(0.28, 0.80, grain), kind == 1 ? 0.90 : 0.55) * fire.z;
+}
+float ball = head(side * side + ahead * ahead, fire.x) * fire.y * glitter(a, rnd, late);
+float keep = (1.0 - smoothstep(0.36, 0.50, abs(off))) * smoothstep(0.12, 0.50, bend) * power * (0.70 + 0.60 * fract(rnd.x * 7.3 + rnd.y));
+keep *= 1.0 - smoothstep(0.62 + 0.20 * rnd.z, 0.80 + 0.20 * rnd.z, age);
+bool heart = j > 4 || kind == 0;
+gFire += keep * ((heart ? two : trail) * tail + (heart ? two : one) * ball);
+}
+}
+void rocket(vec2 p, float c, float u, float high, float seed) {
+float down = atan(-p.y, c);
+float at = high * (1.0 - u) * (1.0 - u);
+float side = p.x - 0.0012 * seed * down - 0.0011 * (sin(down * 70.0 + seed) - sin(seed));
+float ahead = at - down;
+if (abs(side) > 0.025 || ahead > 0.018) return;
+float age = max(u - 1.0 + sqrt(clamp(down / high, 0.0, 1.0)), 0.0) * CLIMB;
+float wide = 0.0015 + 0.0024 * age;
+float grain = noise3(vec3(down * 170.0, side * 330.0 + 20.0, Clock.x * 5.0 * Clock.z + seed));
+float tail = exp(-side * side / (wide * wide) - age * 3.0) * (1.0 - smoothstep(-0.002, 0.002, ahead)) * (0.25 + 1.6 * smoothstep(0.28, 0.80, grain));
+float ball = head(side * side + ahead * ahead, 0.0017) * 2.2;
+float keep = smoothstep(0.0, 0.08, u) * (1.0 - smoothstep(0.86, 1.0, u));
+gFire += keep * (mix(dye(0), vec3(1.0, 0.92, 0.78), exp(-age * 9.0) * 0.6) * tail * 1.2 + vec3(1.0, 0.86, 0.62) * ball);
+}
+void main() {
+vec3 d = normalize(skyPos);
+float power = Clock.y;
+float t = Clock.x;
+vec3 col = gradient(d.y, Horizon.rgb, vec3(0.063, 0.071, 0.180), vec3(0.020, 0.027, 0.078));
+if (d.y > -0.08 && power > 0.0) {
+vec3 sky = col * mix(1.0, 0.80, smoothstep(0.05, 0.40, d.y));
+float up = max(d.y, 0.0);
+float level = max(length(d.xz), 0.05);
+vec2 ring = d.xz / level;
+float el = d.y / level;
+float town = 0.5 + 0.5 * dot(ring, TOWN);
+town *= town;
+vec3 warm = mix(Primary.rgb, vec3(1.0, 0.45, 0.32), 0.45);
+gFire = vec3(0.0);
+gGlow = vec3(0.0);
+gHaze = vec3(0.0);
+vec2 way = vec2(0.910684, 0.413104);
+for (int i = 0; i < 18; i++) {
+way = vec2(way.x * 0.9396926 - way.y * 0.3420201, way.x * 0.3420201 + way.y * 0.9396926);
+bool upper = i % 2 == 0;
+float by = dot(d, upper ? vec3(way.x * 0.8021, 0.5972, way.y * 0.8021) : vec3(way.x * 0.9171, 0.3986, way.y * 0.9171));
+if (by < 0.75) continue;
+float id = float(i);
+float run = t / ROUND + 1.0 + fract(0.4612 + id * 0.3888889);
+float count = floor(run);
+float u = (run - count) * ROUND - 0.9 * fract(id * 0.27 + count * 0.618);
+if (u <= 0.0) continue;
+int turn = int(mod(count, 30.0) + 0.5);
+int kind = (i * 4 + turn * 3) % 5;
+float life = burn(kind).w;
+float a = u - CLIMB;
+if (a >= life || (a >= 0.0 && kind != 1 && by < 0.79)) continue;
+vec3 rnd = hash33(vec3(id + 1.0, mod(count, 97.0) + 2.0, 5.0));
+float high = (upper ? 0.64 : 0.41) + (rnd.y - 0.5) * 0.10;
+vec2 to = normalize(way + vec2(-way.y, way.x) * (rnd.x - 0.5) * 0.22);
+float ch = cos(high);
+float sh = sin(high);
+float c = dot(d, vec3(to.x * ch, sh, to.y * ch));
+vec2 p = vec2(dot(d, vec3(-to.y, 0.0, to.x)), dot(d, vec3(-sh * to.x, ch, -sh * to.y)));
+float seed = 3.0 + 90.0 * rnd.z;
+if (a < 0.0) {
+rocket(p, c, u / CLIMB, high, seed - 48.0);
+continue;
+}
+if (c < (kind == 1 ? 0.82 : 0.86)) continue;
+float age = a / life;
+int tone = (i + turn * 5 + 5) % 6;
+vec3 white = vec3(1.0, 0.95, 0.86);
+vec3 gold = dye(0);
+vec3 one = kind == 1 ? gold : dye(tone);
+vec3 two = kind == 1 || tone == 1 || tone == 3 ? gold : dye(tone == 2 ? 4 : 1);
+if (kind == 3 && rnd.x > 0.5) {
+float over = smoothstep(0.9, 1.5, a);
+vec3 old = one;
+one = mix(one, two, over);
+two = mix(two, old, over);
+}
+vec3 trail = kind == 0 || kind == 3 ? one : kind == 1 || tone < 2 ? gold : mix(one, dye(5), 0.40);
+trail *= mix(vec3(1.0), vec3(1.0, 0.64, 0.42), smoothstep(0.35, 1.0, age));
+vec3 air = mix(one, trail, 0.5);
+if (kind == 2) one = mix(one, white, 0.6 * smoothstep(0.50, 0.75, age));
+float size = (upper ? 0.190 + 0.050 * rnd.z : 0.135 + 0.035 * rnd.z) * (kind == 1 || kind == 4 ? 1.09 : 1.0);
+p += vec2(-0.003 * a, (kind == 1 ? 0.007 : 0.010) * a * a);
+float fresh = 0.75 * exp(-a * 4.0);
+flower(p, a, kind, size, mix(one, white, fresh), mix(two, white, fresh), mix(trail, white, fresh), seed);
+float r2 = dot(p, p);
+float dim = 1.0 - smoothstep(0.55, 1.0, age);
+gFire += white * (exp(-r2 * 4200.0 - a * 7.0) * 2.5 * birth(a) + Clock.z * exp(-r2 * 150.0 - a * 9.0) * 0.8);
+gHaze += air * exp(-r2 / (size * size) * 1.6) * 0.07 * dim * smoothstep(0.0, 0.4, a);
+float reach = sat(1.0 - (2.0 - 2.0 * c) / 0.28);
+gGlow += air * reach * reach * reach * dim * (0.27 * smoothstep(0.0, 0.6, a) * exp(-a * 0.4) + 0.30 * Clock.z * exp(-a * 5.0));
+}
+float smoke = smoothstep(0.34, 0.74, fbm(d * vec3(2.6, 5.2, 2.6) + t * vec3(0.012, 0.0, 0.007) + vec3(3.0, 11.0, 7.0), 4));
+vec3 cq = cube(d);
+vec3 star = starDust(d, cq, 150.0, 0.16, 0.00110, 5.0, 0.0) + starDust(d, cq, 62.0, 0.20, 0.00150, 4.0, 0.35) * 1.2;
+sky += star * smoothstep(0.18, 0.60, d.y) * (1.0 - 0.6 * smoke) * 0.8;
+sky = mix(sky, warm * 0.80, exp(-up * 9.0) * (0.06 + 0.40 * town));
+sky += warm * exp(-up * 3.2) * smoke * (0.03 + 0.06 * town);
+vec3 lit = gGlow * (0.15 + 0.85 * smoke) + gHaze;
+sky = sky * (1.0 - min(2.5 * max(lit.r, max(lit.g, lit.b)), 0.6)) + lit;
+sky += (1.0 - exp(-gFire * 1.6)) * (1.0 - sky);
+if (el < 0.12) {
+for (int i = 0; i < 2; i++) {
+float k = float(i);
+float crest = 0.004 + (0.100 - 0.036 * k) * smoothstep(0.30, 0.86, hills(ring, 2.1 + 1.2 * k, 57.0 + 17.0 * k));
+float below = crest - el;
+if (below < -0.002) continue;
+vec3 land = mix(vec3(0.088, 0.062, 0.132), vec3(0.028, 0.022, 0.060), k) + gGlow * 0.22;
+land += warm * exp(-below * 110.0) * town * (0.12 - 0.05 * k);
+if (i == 1) land += vec3(1.0, 0.68, 0.34) * starDust(d, cq, 170.0, 0.20 * town, 0.0011, 2.0, 0.0).y * smoothstep(0.004, 0.010, below) * 0.9;
+land = mix(land, Horizon.rgb, exp(-max(el, 0.0) * (22.0 + 18.0 * k)));
+sky = mix(sky, land, smoothstep(-0.0012, 0.0012, below));
+}
+}
+sky = mix(sky, Horizon.rgb, 0.80 * exp(-up * 40.0));
+col = mix(col, sky, power);
+}
+finish(col, d);
+}
