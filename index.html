@@ -258,7 +258,11 @@ footer{margin-top:120px;padding:28px 0 40px;border-top:1px solid var(--line)}
 @media (hover:hover){.more-all:hover{color:var(--ink);border-color:hsl(218 80% 85% / .5)}}
 .more-rows{display:flex;flex-wrap:wrap;gap:10px;max-width:1120px;margin:26px auto 0;padding:0 28px}
 .more-row,.more ul{display:contents;list-style:none}
-.more li{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 18px 0 15px;border-radius:999px;border:1px solid var(--line);background:hsl(225 30% 9% / .7);font-size:15px;font-weight:500;letter-spacing:-.01em;color:var(--ink-2);white-space:nowrap}
+.more li{display:block}
+.more li button{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 18px 0 15px;border-radius:999px;border:1px solid var(--line);background:hsl(225 30% 9% / .7);font-size:15px;font-weight:500;letter-spacing:-.01em;color:var(--ink-2);white-space:nowrap;transition:color .25s var(--ease),border-color .25s var(--ease),background .25s var(--ease)}
+.more li button.wait{opacity:.6}
+@media (hover:hover){.more li button:hover{color:var(--ink);border-color:hsl(218 80% 85% / .5);background:hsl(225 30% 14% / .8)}}
+.more-sub{margin-top:8px;font-size:15px;color:var(--ink-3)}
 .more li svg{flex:none;width:19px;height:19px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-reduced-motion:no-preference){
   .js .more:not(.all) .more-rows{display:grid;overflow:hidden;max-width:none;padding:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
@@ -274,7 +278,7 @@ footer{margin-top:120px;padding:28px 0 40px;border-top:1px solid var(--line)}
 @media (max-width:720px){
   .more{margin-top:56px}
   .more-rows{padding:0 20px;gap:8px}
-  .more li{height:42px;font-size:14px;padding:0 15px 0 12px}
+  .more li button{height:42px;font-size:14px;padding:0 15px 0 12px}
 }
 @media (prefers-reduced-motion:reduce){.js .more-all,.more [data-twin]{display:none}}
 
@@ -1340,153 +1344,153 @@ html:has(.lb[open]){overflow:hidden}
           <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 8v5M8 10.5h5"/></symbol>
         </svg>
         <div class="wrap more-top reveal">
-          <h3 id="more-h">And plenty <em>more.</em></h3>
+          <div><h3 id="more-h">And plenty <em>more.</em></h3><p class="more-sub">Click one to see it live and try its options.</p></div>
           <button type="button" class="more-all" aria-expanded="false" aria-controls="more-rows" data-n="140">Show all 140</button>
         </div>
         <div class="more-rows reveal" id="more-rows">
           <div class="more-row"><ul role="list">
-            <li><svg aria-hidden="true"><use href="#i-burst"/></svg>Kill Effects</li>
-            <li><svg aria-hidden="true"><use href="#i-gauge"/></svg>Krovidium</li>
-            <li><svg aria-hidden="true"><use href="#i-zoom"/></svg>Zoom</li>
-            <li><svg aria-hidden="true"><use href="#i-sword"/></svg>Item Reskins</li>
-            <li><svg aria-hidden="true"><use href="#i-cross"/></svg>Custom Crosshair</li>
-            <li><svg aria-hidden="true"><use href="#i-ring"/></svg>Jump Circles</li>
-            <li><svg aria-hidden="true"><use href="#i-dance"/></svg>Emotes</li>
-            <li><svg aria-hidden="true"><use href="#i-keys"/></svg>Creamy Keys</li>
-            <li><svg aria-hidden="true"><use href="#i-turn"/></svg>Freelook</li>
-            <li><svg aria-hidden="true"><use href="#i-helmet"/></svg>Armor Shapes</li>
-            <li><svg aria-hidden="true"><use href="#i-blur"/></svg>Motion Blur</li>
-            <li><svg aria-hidden="true"><use href="#i-aura"/></svg>Auras</li>
-            <li><svg aria-hidden="true"><use href="#i-globe"/></svg>Host World</li>
-            <li><svg aria-hidden="true"><use href="#i-sword"/></svg>Held Items</li>
-            <li><svg aria-hidden="true"><use href="#i-number"/></svg>Combo Counter</li>
-            <li><svg aria-hidden="true"><use href="#i-hammer"/></svg>Lobby builder</li>
-            <li><svg aria-hidden="true"><use href="#i-box"/></svg>Shulker Box Preview</li>
-            <li><svg aria-hidden="true"><use href="#i-sword"/></svg>Sword Slash</li>
-            <li><svg aria-hidden="true"><use href="#i-music"/></svg>Sky Lyrics</li>
-            <li><svg aria-hidden="true"><use href="#i-glasses"/></svg>Glasses and masks</li>
-            <li><svg aria-hidden="true"><use href="#i-bolt"/></svg>Toggle Sprint</li>
-            <li><svg aria-hidden="true"><use href="#i-helmet"/></svg>Armor Skins</li>
-            <li><svg aria-hidden="true"><use href="#i-totem"/></svg>Totem Effects</li>
-            <li><svg aria-hidden="true"><use href="#i-fish"/></svg>Lobby fishing</li>
-            <li><svg aria-hidden="true"><use href="#i-users"/></svg>Parties</li>
-            <li><svg aria-hidden="true"><use href="#i-wind"/></svg>Speed Lines</li>
-            <li><svg aria-hidden="true"><use href="#i-box"/></svg>Item Physics</li>
-            <li><svg aria-hidden="true"><use href="#i-spark"/></svg>Block Pop</li>
-            <li><svg aria-hidden="true"><use href="#i-cube"/></svg>Block Outline</li>
-            <li><svg aria-hidden="true"><use href="#i-drop"/></svg>Clear Water and Lava</li>
-            <li><svg aria-hidden="true"><use href="#i-heart"/></svg>Damage Tint</li>
-            <li><svg aria-hidden="true"><use href="#i-clock"/></svg>Slow Swing</li>
-            <li><svg aria-hidden="true"><use href="#i-list"/></svg>Scoreboard</li>
-            <li><svg aria-hidden="true"><use href="#i-flag"/></svg>Lobby parkour</li>
-            <li><svg aria-hidden="true"><use href="#i-arrow"/></svg>Projectile Trails</li>
-            <li><svg aria-hidden="true"><use href="#i-dance"/></svg>Group emotes</li>
-            <li><svg aria-hidden="true"><use href="#i-clock"/></svg>Time Changer</li>
-            <li><svg aria-hidden="true"><use href="#i-sword"/></svg>Sheathed</li>
-            <li><svg aria-hidden="true"><use href="#i-flame"/></svg>Low Fire</li>
-            <li><svg aria-hidden="true"><use href="#i-palette"/></svg>Themes</li>
-            <li><svg aria-hidden="true"><use href="#i-mace"/></svg>Mace Colours</li>
-            <li><svg aria-hidden="true"><use href="#i-sparks"/></svg>Enchant Glint Colour</li>
-            <li><svg aria-hidden="true"><use href="#i-trophy"/></svg>Tier Tagger</li>
-            <li><svg aria-hidden="true"><use href="#i-sliders"/></svg>Configs</li>
-            <li><svg aria-hidden="true"><use href="#i-body"/></svg>Player Animations</li>
-            <li><svg aria-hidden="true"><use href="#i-hotbar"/></svg>Custom Hotbar</li>
-            <li><svg aria-hidden="true"><use href="#i-spark"/></svg>Hit Particles</li>
-            <li><svg aria-hidden="true"><use href="#i-totem"/></svg>Skin Totem</li>
-            <li><svg aria-hidden="true"><use href="#i-cube"/></svg>Coloured Hitboxes</li>
-            <li><svg aria-hidden="true"><use href="#i-chest"/></svg>Ender Chest Preview</li>
-            <li><svg aria-hidden="true"><use href="#i-cube"/></svg>Block Overlay</li>
-            <li><svg aria-hidden="true"><use href="#i-burst"/></svg>Clean Explosions</li>
-            <li><svg aria-hidden="true"><use href="#i-number"/></svg>Item Counter</li>
-            <li><svg aria-hidden="true"><use href="#i-shieldhalf"/></svg>Transparent Shield</li>
-            <li><svg aria-hidden="true"><use href="#i-sliders"/></svg>Motion Controls</li>
-            <li><svg aria-hidden="true"><use href="#i-heart"/></svg>Saturation</li>
-            <li><svg aria-hidden="true"><use href="#i-crosstarget"/></svg>Crosshair Indicator</li>
-            <li><svg aria-hidden="true"><use href="#i-screen"/></svg>Stretched Resolution</li>
-            <li><svg aria-hidden="true"><use href="#i-crosstarget"/></svg>Attack Indicator</li>
-            <li><svg aria-hidden="true"><use href="#i-game"/></svg>Discord status</li>
-            <li><svg aria-hidden="true"><use href="#i-shield"/></svg>Shield Size</li>
-            <li><svg aria-hidden="true"><use href="#i-tag"/></svg>Dropped Item Names</li>
-            <li><svg aria-hidden="true"><use href="#i-heart"/></svg>Heart and Hunger Colours</li>
-            <li><svg aria-hidden="true"><use href="#i-eye"/></svg>Clear View</li>
-            <li><svg aria-hidden="true"><use href="#i-edit"/></svg>Screenshot editor</li>
-            <li><svg aria-hidden="true"><use href="#i-gauge"/></svg>Durability Tooltip</li>
-            <li><svg aria-hidden="true"><use href="#i-boxes"/></svg>Clear Inventory</li>
-            <li><svg aria-hidden="true"><use href="#i-users"/></svg>Party HUD</li>
-            <li><svg aria-hidden="true"><use href="#i-badge"/></svg>Krovex Badge</li>
-            <li><svg aria-hidden="true"><use href="#i-user"/></svg>Account switcher</li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-burst"/></svg>Kill Effects</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-gauge"/></svg>Krovidium</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-zoom"/></svg>Zoom</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-sword"/></svg>Item Reskins</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-cross"/></svg>Custom Crosshair</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-ring"/></svg>Jump Circles</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-dance"/></svg>Emotes</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-keys"/></svg>Creamy Keys</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-turn"/></svg>Freelook</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-helmet"/></svg>Armor Shapes</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-blur"/></svg>Motion Blur</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-aura"/></svg>Auras</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-globe"/></svg>Host World</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-sword"/></svg>Held Items</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-number"/></svg>Combo Counter</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-hammer"/></svg>Lobby builder</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-box"/></svg>Shulker Box Preview</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-sword"/></svg>Sword Slash</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-music"/></svg>Sky Lyrics</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-glasses"/></svg>Glasses and masks</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-bolt"/></svg>Toggle Sprint</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-helmet"/></svg>Armor Skins</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-totem"/></svg>Totem Effects</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-fish"/></svg>Lobby fishing</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-users"/></svg>Parties</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-wind"/></svg>Speed Lines</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-box"/></svg>Item Physics</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-spark"/></svg>Block Pop</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-cube"/></svg>Block Outline</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-drop"/></svg>Clear Water and Lava</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-heart"/></svg>Damage Tint</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-clock"/></svg>Slow Swing</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-list"/></svg>Scoreboard</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-flag"/></svg>Lobby parkour</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Projectile Trails</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-dance"/></svg>Group emotes</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-clock"/></svg>Time Changer</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-sword"/></svg>Sheathed</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-flame"/></svg>Low Fire</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-palette"/></svg>Themes</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-mace"/></svg>Mace Colours</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-sparks"/></svg>Enchant Glint Colour</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-trophy"/></svg>Tier Tagger</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-sliders"/></svg>Configs</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-body"/></svg>Player Animations</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-hotbar"/></svg>Custom Hotbar</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-spark"/></svg>Hit Particles</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-totem"/></svg>Skin Totem</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-cube"/></svg>Coloured Hitboxes</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-chest"/></svg>Ender Chest Preview</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-cube"/></svg>Block Overlay</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-burst"/></svg>Clean Explosions</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-number"/></svg>Item Counter</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-shieldhalf"/></svg>Transparent Shield</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-sliders"/></svg>Motion Controls</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-heart"/></svg>Saturation</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-crosstarget"/></svg>Crosshair Indicator</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-screen"/></svg>Stretched Resolution</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-crosstarget"/></svg>Attack Indicator</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-game"/></svg>Discord status</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-shield"/></svg>Shield Size</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-tag"/></svg>Dropped Item Names</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-heart"/></svg>Heart and Hunger Colours</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-eye"/></svg>Clear View</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-edit"/></svg>Screenshot editor</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-gauge"/></svg>Durability Tooltip</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-boxes"/></svg>Clear Inventory</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-users"/></svg>Party HUD</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-badge"/></svg>Krovex Badge</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-user"/></svg>Account switcher</button></li>
           </ul></div>
           <div class="more-row rev"><ul role="list">
-            <li><svg aria-hidden="true"><use href="#i-pin"/></svg>Waypoints</li>
-            <li><svg aria-hidden="true"><use href="#i-glass"/></svg>Glass World</li>
-            <li><svg aria-hidden="true"><use href="#i-cape"/></svg>Capes</li>
-            <li><svg aria-hidden="true"><use href="#i-fog"/></svg>Mist</li>
-            <li><svg aria-hidden="true"><use href="#i-palette"/></svg>Color Grading</li>
-            <li><svg aria-hidden="true"><use href="#i-haze"/></svg>Haze</li>
-            <li><svg aria-hidden="true"><use href="#i-sword"/></svg>Weapon Skins</li>
-            <li><svg aria-hidden="true"><use href="#i-user"/></svg>Glass Look</li>
-            <li><svg aria-hidden="true"><use href="#i-paw"/></svg>Pets</li>
-            <li><svg aria-hidden="true"><use href="#i-cube"/></svg>Neon World</li>
-            <li><svg aria-hidden="true"><use href="#i-chat"/></svg>Better Chat</li>
-            <li><svg aria-hidden="true"><use href="#i-sun"/></svg>Fullbright</li>
-            <li><svg aria-hidden="true"><use href="#i-lamp"/></svg>Dynamic Lights</li>
-            <li><svg aria-hidden="true"><use href="#i-sparks"/></svg>Floating Lights</li>
-            <li><svg aria-hidden="true"><use href="#i-wings"/></svg>Wings</li>
-            <li><svg aria-hidden="true"><use href="#i-wave"/></svg>Shockwave</li>
-            <li><svg aria-hidden="true"><use href="#i-cube"/></svg>3D Skin</li>
-            <li><svg aria-hidden="true"><use href="#i-map"/></svg>Extra Render Distance</li>
-            <li><svg aria-hidden="true"><use href="#i-pack"/></svg>Pack Maker</li>
-            <li><svg aria-hidden="true"><use href="#i-sun"/></svg>Soft Glow</li>
-            <li><svg aria-hidden="true"><use href="#i-grass"/></svg>Better Grass</li>
-            <li><svg aria-hidden="true"><use href="#i-screen"/></svg>Screen Looks</li>
-            <li><svg aria-hidden="true"><use href="#i-user"/></svg>Player Outline</li>
-            <li><svg aria-hidden="true"><use href="#i-bubble"/></svg>Colour Bubble</li>
-            <li><svg aria-hidden="true"><use href="#i-beam"/></svg>Loot Beams</li>
-            <li><svg aria-hidden="true"><use href="#i-globe"/></svg>Import world</li>
-            <li><svg aria-hidden="true"><use href="#i-share"/></svg>Share codes</li>
-            <li><svg aria-hidden="true"><use href="#i-blur"/></svg>Focus Blur</li>
-            <li><svg aria-hidden="true"><use href="#i-hat"/></svg>Hats</li>
-            <li><svg aria-hidden="true"><use href="#i-folder"/></svg>Server folders</li>
-            <li><svg aria-hidden="true"><use href="#i-rain"/></svg>Weather Changer</li>
-            <li><svg aria-hidden="true"><use href="#i-number"/></svg>Enchant Numbers</li>
-            <li><svg aria-hidden="true"><use href="#i-shield"/></svg>Shield Skins</li>
-            <li><svg aria-hidden="true"><use href="#i-box"/></svg>Block Break Looks</li>
-            <li><svg aria-hidden="true"><use href="#i-game"/></svg>Lobby games</li>
-            <li><svg aria-hidden="true"><use href="#i-bell"/></svg>Notifications</li>
-            <li><svg aria-hidden="true"><use href="#i-boxes"/></svg>Inventory HUD</li>
-            <li><svg aria-hidden="true"><use href="#i-face"/></svg>Chat Heads</li>
-            <li><svg aria-hidden="true"><use href="#i-arm"/></svg>Hand Animations</li>
-            <li><svg aria-hidden="true"><use href="#i-camera"/></svg>Screenshot Tools</li>
-            <li><svg aria-hidden="true"><use href="#i-list"/></svg>Better Tab List</li>
-            <li><svg aria-hidden="true"><use href="#i-trail"/></svg>Trails</li>
-            <li><svg aria-hidden="true"><use href="#i-glass"/></svg>Clear Glass</li>
-            <li><svg aria-hidden="true"><use href="#i-totem"/></svg>Totem Pop Counter</li>
-            <li><svg aria-hidden="true"><use href="#i-fog"/></svg>Dimension Fog</li>
-            <li><svg aria-hidden="true"><use href="#i-chat"/></svg>Friend messages</li>
-            <li><svg aria-hidden="true"><use href="#i-timer"/></svg>TNT Timer</li>
-            <li><svg aria-hidden="true"><use href="#i-search"/></svg>Quick search</li>
-            <li><svg aria-hidden="true"><use href="#i-expand"/></svg>Borderless Fullscreen</li>
-            <li><svg aria-hidden="true"><use href="#i-dance"/></svg>Party dances</li>
-            <li><svg aria-hidden="true"><use href="#i-eyeoff"/></svg>Streamer Mode</li>
-            <li><svg aria-hidden="true"><use href="#i-cape"/></svg>Saved outfits</li>
-            <li><svg aria-hidden="true"><use href="#i-web"/></svg>Cobweb Outline</li>
-            <li><svg aria-hidden="true"><use href="#i-film"/></svg>Loading screens</li>
-            <li><svg aria-hidden="true"><use href="#i-map"/></svg>Map Viewer</li>
-            <li><svg aria-hidden="true"><use href="#i-note"/></svg>Server notes</li>
-            <li><svg aria-hidden="true"><use href="#i-sound"/></svg>Weather Audio</li>
-            <li><svg aria-hidden="true"><use href="#i-chest"/></svg>Inventory Tools</li>
-            <li><svg aria-hidden="true"><use href="#i-film"/></svg>Screen Animations</li>
-            <li><svg aria-hidden="true"><use href="#i-tag"/></svg>Own Nametag</li>
-            <li><svg aria-hidden="true"><use href="#i-down"/></svg>Modrinth modpacks</li>
-            <li><svg aria-hidden="true"><use href="#i-life"/></svg>Boss Bar and Titles</li>
-            <li><svg aria-hidden="true"><use href="#i-totem"/></svg>Totem Size</li>
-            <li><svg aria-hidden="true"><use href="#i-sparks"/></svg>Particle Controls</li>
-            <li><svg aria-hidden="true"><use href="#i-arm"/></svg>Small Held Items</li>
-            <li><svg aria-hidden="true"><use href="#i-eye"/></svg>Dynamic HUD</li>
-            <li><svg aria-hidden="true"><use href="#i-sparks"/></svg>Break Particles</li>
-            <li><svg aria-hidden="true"><use href="#i-sword"/></svg>Equipped Item Indicator</li>
-            <li><svg aria-hidden="true"><use href="#i-gauge"/></svg>Background FPS Limit</li>
-            <li><svg aria-hidden="true"><use href="#i-down"/></svg>Mod updates</li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-pin"/></svg>Waypoints</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-glass"/></svg>Glass World</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-cape"/></svg>Capes</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-fog"/></svg>Mist</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-palette"/></svg>Color Grading</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-haze"/></svg>Haze</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-sword"/></svg>Weapon Skins</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-user"/></svg>Glass Look</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-paw"/></svg>Pets</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-cube"/></svg>Neon World</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-chat"/></svg>Better Chat</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-sun"/></svg>Fullbright</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-lamp"/></svg>Dynamic Lights</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-sparks"/></svg>Floating Lights</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-wings"/></svg>Wings</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-wave"/></svg>Shockwave</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-cube"/></svg>3D Skin</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-map"/></svg>Extra Render Distance</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-pack"/></svg>Pack Maker</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-sun"/></svg>Soft Glow</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-grass"/></svg>Better Grass</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-screen"/></svg>Screen Looks</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-user"/></svg>Player Outline</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-bubble"/></svg>Colour Bubble</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-beam"/></svg>Loot Beams</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-globe"/></svg>Import world</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-share"/></svg>Share codes</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-blur"/></svg>Focus Blur</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-hat"/></svg>Hats</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-folder"/></svg>Server folders</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-rain"/></svg>Weather Changer</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-number"/></svg>Enchant Numbers</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-shield"/></svg>Shield Skins</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-box"/></svg>Block Break Looks</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-game"/></svg>Lobby games</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-bell"/></svg>Notifications</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-boxes"/></svg>Inventory HUD</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-face"/></svg>Chat Heads</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-arm"/></svg>Hand Animations</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-camera"/></svg>Screenshot Tools</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-list"/></svg>Better Tab List</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-trail"/></svg>Trails</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-glass"/></svg>Clear Glass</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-totem"/></svg>Totem Pop Counter</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-fog"/></svg>Dimension Fog</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-chat"/></svg>Friend messages</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-timer"/></svg>TNT Timer</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-search"/></svg>Quick search</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-expand"/></svg>Borderless Fullscreen</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-dance"/></svg>Party dances</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-eyeoff"/></svg>Streamer Mode</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-cape"/></svg>Saved outfits</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-web"/></svg>Cobweb Outline</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-film"/></svg>Loading screens</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-map"/></svg>Map Viewer</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-note"/></svg>Server notes</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-sound"/></svg>Weather Audio</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-chest"/></svg>Inventory Tools</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-film"/></svg>Screen Animations</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-tag"/></svg>Own Nametag</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-down"/></svg>Modrinth modpacks</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-life"/></svg>Boss Bar and Titles</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-totem"/></svg>Totem Size</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-sparks"/></svg>Particle Controls</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-arm"/></svg>Small Held Items</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-eye"/></svg>Dynamic HUD</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-sparks"/></svg>Break Particles</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-sword"/></svg>Equipped Item Indicator</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-gauge"/></svg>Background FPS Limit</button></li>
+            <li><button type="button"><svg aria-hidden="true"><use href="#i-down"/></svg>Mod updates</button></li>
           </ul></div>
         </div>
       </div>
@@ -2273,7 +2277,7 @@ html:has(.lb[open]){overflow:hidden}
   var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
   function prepare(){ if(ready||(calm&&calm.matches))return; ready=true;
     rows.forEach(function(row){ var one=row.querySelector('ul'), two=one.cloneNode(true);
-      two.setAttribute('aria-hidden','true'); two.setAttribute('data-twin','');
+      two.setAttribute('aria-hidden','true'); two.setAttribute('data-twin',''); [].forEach.call(two.querySelectorAll('button'),function(b){b.tabIndex=-1;});
       row.style.setProperty('--t',Math.round(one.scrollWidth/34)+'s'); row.appendChild(two); }); }
   if('IntersectionObserver' in window)new IntersectionObserver(function(es){ var on=es[es.length-1].isIntersecting;
     if(on&&!more.classList.contains('all'))prepare(); more.classList.toggle('run',on); },{rootMargin:'80px 0px'}).observe(more);
@@ -2281,6 +2285,55 @@ html:has(.lb[open]){overflow:hidden}
     btn.setAttribute('aria-expanded',all?'true':'false'); btn.textContent=all?'Show less':'Show all '+btn.getAttribute('data-n'); });
 })();
 </script>
+<!-- downloads stay here -->
+<style>
+.dl-note{position:fixed;left:50%;top:88px;z-index:90;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100vw - 32px);padding:13px 14px 13px 18px;border-radius:14px;border:1px solid var(--line-2);background:hsl(225 28% 10%);box-shadow:0 18px 50px hsl(225 60% 2% / .6);font-size:14.5px;line-height:1.45;color:var(--ink-2);transform:translateX(-50%);animation:dln .35s var(--ease)}
+.dl-note b{color:var(--ink);font-weight:600}
+.dl-note button{flex:none;min-height:36px;padding:0 14px;border-radius:9px;font-size:13.5px;color:var(--ink);background:hsl(225 20% 20%)}
+.dl-note button:hover{background:hsl(225 20% 26%)}
+.dl-note[hidden]{display:none}
+@keyframes dln{from{opacity:0;transform:translate(-50%,-12px)}}
+@media (prefers-reduced-motion:reduce){.dl-note{animation:none}}
+</style>
+<div class="dl-note" role="status" hidden><span></span><button type="button" class="dl-again">Try again</button><button type="button" class="dl-close" aria-label="Close this message">Close</button></div>
+<script>
+/* Download buttons never leave this page: the file is fetched through a hidden frame. If GitHub answers with a page instead of
+   the file, that page stays in the hidden frame and the second address is tried. */
+(function(){
+  var note=document.querySelector('.dl-note'), text=note.querySelector('span'), again=note.querySelector('.dl-again'), last=null, timer=0, seq=0;
+  var RAW='https://raw.githubusercontent.com/leocruzy969-source/krovex-releases/main/downloads/';
+  function say(name,rest,retry){ text.textContent=''; var b=document.createElement('b'); b.textContent=name; text.appendChild(b); text.appendChild(document.createTextNode(rest)); again.hidden=!retry; note.hidden=false; clearTimeout(timer); timer=setTimeout(function(){note.hidden=true;},retry?30000:12000); }
+  function get(a){ var exe=/\.exe$/.test(a.href), name=exe?'Krovex Launcher':'Krovex mod', urls=[a.href,RAW+(exe?'Krovex-Launcher-Setup.exe':'Krovex-Client.jar')], n=0, my=++seq; last=a;
+    say(name,' is downloading. You can stay on this page.',false);
+    (function next(){ var f=document.createElement('iframe'); f.hidden=true; f.title='Download'; f.setAttribute('aria-hidden','true');
+      f.src=urls[n++]; document.body.appendChild(f);
+      /* a file never fires "load" here; only a web page (an error) does */
+      f.addEventListener('load',function(){ var blank=false; try{ blank=f.contentWindow.location.href==='about:blank'; }catch(e){} if(blank)return; f.remove(); if(my!==seq)return;
+        if(n<urls.length)next(); else say(name,' could not be downloaded right now. Wait a moment and try again.',true); });
+      setTimeout(function(){ if(f.parentNode)f.remove(); },600000); })(); }
+  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href*="/krovex-releases/releases/latest/download/"]');
+    if(!a||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return; e.preventDefault(); get(a); });
+  again.addEventListener('click',function(){ if(last)get(last); });
+  note.querySelector('.dl-close').addEventListener('click',function(){ note.hidden=true; });
+})();
+</script>
+<!-- /downloads stay here -->
+<!-- live previews -->
+<script>
+/* a click on a module opens its live preview; the code for it is only loaded then */
+(function(){
+  var more=document.getElementById('more'); if(!more||!('noModule' in HTMLScriptElement.prototype))return;
+  var V='64ee097a', css=null, names=[].map.call(more.querySelectorAll('ul:not([data-twin]) button'),function(b){return b.textContent.trim();});
+  function load(){ if(!css){ css=new Promise(function(ok){ var l=document.createElement('link'); l.rel='stylesheet'; l.href='live/app-'+V+'.css'; l.onload=l.onerror=ok; document.head.appendChild(l); }); }
+    return Promise.all([import('./live/app-'+V+'.js'),css]); }
+  function go(name,from){ if(from)from.classList.add('wait');
+    load().then(function(r){ r[0].open(name,names,from); }).catch(function(e){ console.error(e); }).then(function(){ if(from)from.classList.remove('wait'); }); }
+  more.addEventListener('click',function(e){ var b=e.target.closest('li button'); if(b)go(b.textContent.trim(),b); });
+  more.addEventListener('pointerover',function(e){ if(e.target.closest('li button'))load(); },{once:true});
+  var m=location.hash.match(/^#module=([a-z0-9-]+)/); if(m)go(m[1]);
+})();
+</script>
+<!-- /live previews -->
 <!-- performance:js -->
 <script>
 (function(){
