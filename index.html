@@ -794,6 +794,64 @@ html:has(.lb[open]){overflow:hidden}
 .cookie-banner .btn.secondary{border:1px solid var(--line-2);background:none;color:var(--ink)}
 .cookie-banner .btn:not(.secondary){background:#eef1f8;color:#05060a}
 #downloads{padding-top:clamp(36px,5vw,64px)}
+/* performance:css */
+/* performance: Krovex against other clients, measured on one PC */
+.pf-top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:48px}
+.pf-duel,.pf-card,.pf-spec{border-radius:22px;border:1px solid var(--line);background:linear-gradient(180deg,hsl(225 30% 11% / .8),hsl(228 34% 6% / .84))}
+.pf-duel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;padding:34px 22px;min-height:290px}
+.pf-side{display:grid;justify-items:center;gap:16px;text-align:center;min-width:0}
+.pf-mark{display:grid;place-items:center;height:96px}
+.pf-mark svg{height:92px;width:auto}
+.pf-mark img{width:88px;height:88px;object-fit:contain}
+.pf-num{font-size:clamp(26px,3vw,36px);font-weight:500;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pf-num small{font-size:.5em;letter-spacing:-.01em;color:var(--ink-3);margin-left:5px;font-weight:500}
+.pf-who{font-size:14px;color:var(--ink-2);white-space:nowrap}
+.pf-vs{font-family:var(--serif);font-style:italic;font-size:30px;color:var(--ink-3)}
+.pf-me .pf-num{color:hsl(262 100% 84%)}
+.pf-swap{transition:opacity .38s var(--ease),filter .38s var(--ease),translate .38s var(--ease)}
+.pf-swap.out{opacity:0;filter:blur(10px);translate:0 -18px}
+.pf-swap.pre{opacity:0;filter:blur(10px);translate:0 22px;transition:none}
+.pf-video{position:relative;display:block;width:100%;min-height:290px;border-radius:22px;overflow:hidden;border:1px solid var(--line-2);text-align:left;background:#0b0d14}
+.pf-video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .9s var(--ease)}
+.pf-video::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,hsl(228 45% 4% / .86))}
+.pf-video:hover img{scale:1.035}
+.pf-play{position:absolute;z-index:1;left:50%;top:50%;translate:-50% -50%;display:grid;place-items:center;width:74px;height:74px;border-radius:50%;color:hsl(225 40% 8%);background:hsl(0 0% 100% / .94);transition:scale .35s var(--ease)}
+.pf-video:hover .pf-play{scale:1.08}
+.pf-play svg{width:28px;height:28px;margin-left:4px}
+.pf-cap{position:absolute;z-index:1;left:22px;right:22px;bottom:18px;display:flex;justify-content:space-between;align-items:baseline;gap:14px;font-size:16px;font-weight:500;letter-spacing:-.02em}
+.pf-cap small{font-family:var(--mono);font-size:12.5px;font-weight:400;letter-spacing:0;color:var(--ink-2)}
+.pf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.pf-card{position:relative;padding:22px 24px 24px}
+.pf-head{display:flex;align-items:center;gap:11px}
+.pf-head img{width:28px;height:28px;object-fit:contain}
+.pf-head h3{font-size:17px;font-weight:500;letter-spacing:-.025em}
+.pf-head b{margin-left:auto;font-size:15px;font-weight:500;letter-spacing:-.02em;color:hsl(262 100% 84%)}
+.pf-set{margin-top:18px}
+.pf-set>p{font-size:13px;color:var(--ink-3)}
+.pf-row{display:grid;grid-template-columns:22px minmax(0,1fr) 62px;align-items:center;gap:11px;margin-top:9px;font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.pf-row>svg,.pf-row>img{width:20px;height:20px;object-fit:contain;justify-self:center}
+.pf-row>span:last-child{text-align:right;color:var(--ink)}
+.pf-bar{height:10px;border-radius:99px;background:hsl(225 30% 90% / .07);overflow:hidden}
+.pf-bar i{display:block;height:100%;width:var(--w);border-radius:inherit;background:hsl(225 12% 46%);transform-origin:left}
+.pf-row.me .pf-bar i{background:linear-gradient(90deg,hsl(258 80% 66%),hsl(262 100% 82%))}
+.js .pf-card .pf-bar i{transform:translateX(-101%);transition:transform 1.25s var(--ease) .15s}
+.js .pf-card.in .pf-bar i{transform:none}
+.pf-spec{display:flex;flex-wrap:wrap;gap:12px 30px;margin-top:16px;padding:18px 24px;list-style:none;font-size:14.5px;color:var(--ink-2)}
+.pf-spec li{display:flex;align-items:center;gap:9px}
+.pf-spec svg{width:17px;height:17px;color:var(--ink-3);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pf-how{margin-top:16px;max-width:78ch;font-size:14px;line-height:1.6;color:var(--ink-3)}
+.vb{border:0;padding:0;background:none;color:var(--ink);width:min(1180px,94vw,calc((100dvh - 120px) * 16 / 9));max-width:none;max-height:none;margin:auto;overflow:visible}
+.vb[open]{animation:lbin .28s var(--ease)}
+.vb::backdrop{background:hsl(228 45% 3% / .72);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.vb video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:16px;border:1px solid var(--line-2);box-shadow:0 40px 100px hsl(225 70% 2% / .7)}
+.vb video:fullscreen{border:0;border-radius:0}
+.vb-x{position:absolute;right:0;top:-52px;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid var(--line-2);background:var(--panel-2)}
+.vb-x:hover{background:hsl(225 28% 20% / .95)}
+.vb-x svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media (max-width:860px){.pf-top,.pf-grid{grid-template-columns:minmax(0,1fr)}.pf-video{min-height:0;aspect-ratio:16/9}.pf-duel{min-height:0}}
+@media (max-width:420px){.pf-duel{padding:28px 12px}.pf-mark{height:76px}.pf-mark svg,.pf-mark img{height:70px;width:auto}.pf-cap small{display:none}.pf-play{width:60px;height:60px}.pf-card{padding:20px 18px}}
+@media (prefers-reduced-motion:reduce){.js .pf-card .pf-bar i{transform:none;transition:none}.pf-swap{transition:none}.vb[open]{animation:none}.pf-video img,.pf-play{transition:none}}
+/* performance:css end */
 </style>
 </head>
 <body style="background:#05060a;color:#eef1f8">
@@ -819,7 +877,7 @@ html:has(.lb[open]){overflow:hidden}
         <span><b>krovex</b> client</span>
       </a>
       <nav class="links appear" style="--d:.15s" aria-label="Primary">
-        <a href="#downloads">Download</a><a href="#install">Install</a><a href="#features">Features</a><a href="#theme">Menu</a><a href="#shots">Screenshots</a><a href="#beta">New</a>
+        <a href="#downloads">Download</a><a href="#performance">FPS</a><a href="#install">Install</a><a href="#features">Features</a><a href="#theme">Menu</a><a href="#shots">Screenshots</a><a href="#beta">New</a>
       </nav>
       <a class="btn btn-solid btn-sm appear" style="--d:.25s" href="#downloads">Download</a>
     </div>
@@ -904,6 +962,65 @@ html:has(.lb[open]){overflow:hidden}
         </div>
       </div>
     </section>
+
+    <!-- performance:start -->
+    <section id="performance">
+      <div class="wrap">
+        <p class="eyebrow reveal">Performance</p>
+        <h2 class="reveal">More FPS than <em>the others.</em></h2>
+        <p class="sub reveal">Krovex draws the world with its own engine, Krovidium. We ran it against other clients on one PC and filmed every run.</p>
+        <div class="pf-top">
+          <div class="pf-duel reveal">
+            <div class="pf-side pf-me"><span class="pf-mark"><svg viewBox="0 0 34 32" aria-hidden="true"><path fill="url(#chrome)" d="M5.92 5.13L11.77 5.13L10.52 14.33L21.81 5.13L28.50 5.13L17.21 15.16L25.99 26.87L18.88 26.87L12.44 18.34L11.27 26.87L5.50 26.87Z"/></svg></span><span class="pf-num">~3,110<small>FPS</small></span><span class="pf-who">Krovex</span></div>
+            <span class="pf-vs" aria-hidden="true">vs</span>
+            <div class="pf-side" id="pf-rival" data-list="[{&quot;name&quot;: &quot;OneClient&quot;, &quot;fps&quot;: 2020.0, &quot;img&quot;: &quot;pf-oneclient.webp?v=20261231&quot;}, {&quot;name&quot;: &quot;Lunar Client&quot;, &quot;fps&quot;: 1510.0, &quot;img&quot;: &quot;pf-lunar.webp?v=20261231&quot;}, {&quot;name&quot;: &quot;Dawn&quot;, &quot;fps&quot;: 1630.0, &quot;img&quot;: &quot;pf-dawn.webp?v=20261231&quot;}, {&quot;name&quot;: &quot;Fabulously Optimized&quot;, &quot;fps&quot;: 1010.0, &quot;img&quot;: &quot;pf-fo.webp?v=20261231&quot;}]"><div class="pf-side pf-swap"><span class="pf-mark"><img src="pf-oneclient.webp?v=20261231" alt="" width="88" height="88"></span><span class="pf-num"><span class="pf-n">~2,020</span><small>FPS</small></span><span class="pf-who">OneClient</span></div></div>
+          </div>
+          <a class="pf-video reveal" id="pf-open" href="krovex-benchmark.mp4?v=20261231" aria-haspopup="dialog">
+            <img src="krovex-benchmark.jpg?v=20261231" width="1280" height="720" loading="lazy" decoding="async" alt="">
+            <span class="pf-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6v14.8c0 .8.9 1.3 1.6.8l11-7.4c.6-.4.6-1.2 0-1.6l-11-7.4C7.9 3.3 7 3.8 7 4.6z"/></svg></span>
+            <span class="pf-cap"><span>Watch the benchmark</span><small>1:51</small></span>
+          </a>
+        </div>
+        <div class="pf-grid">
+          <article class="pf-card tilt reveal" data-tilt="3">
+            <div class="pf-head"><img src="pf-oneclient.webp?v=20261231" alt="" width="28" height="28" loading="lazy"><h3>Krovex vs OneClient</h3><b>1.5x the FPS</b></div>
+            <div class="pf-set" role="img" aria-label="Average FPS: Krovex 3,109, OneClient 2,025"><p>Average FPS</p><div class="pf-row me"><svg viewBox="0 0 34 32" aria-hidden="true"><path fill="currentColor" d="M5.92 5.13L11.77 5.13L10.52 14.33L21.81 5.13L28.50 5.13L17.21 15.16L25.99 26.87L18.88 26.87L12.44 18.34L11.27 26.87L5.50 26.87Z"/></svg><span class="pf-bar"><i style="--w:100.0%"></i></span><span>3,109</span></div><div class="pf-row"><img src="pf-oneclient.webp?v=20261231" alt="" width="20" height="20" loading="lazy"><span class="pf-bar"><i style="--w:65.1%"></i></span><span>2,025</span></div></div>
+            <div class="pf-set" role="img" aria-label="1% low FPS: Krovex 720, OneClient 384"><p>1% low, the slowest moments</p><div class="pf-row me"><svg viewBox="0 0 34 32" aria-hidden="true"><path fill="currentColor" d="M5.92 5.13L11.77 5.13L10.52 14.33L21.81 5.13L28.50 5.13L17.21 15.16L25.99 26.87L18.88 26.87L12.44 18.34L11.27 26.87L5.50 26.87Z"/></svg><span class="pf-bar"><i style="--w:100.0%"></i></span><span>720</span></div><div class="pf-row"><img src="pf-oneclient.webp?v=20261231" alt="" width="20" height="20" loading="lazy"><span class="pf-bar"><i style="--w:53.3%"></i></span><span>384</span></div></div>
+            <div class="glare" aria-hidden="true"></div>
+          </article>
+          <article class="pf-card tilt reveal" data-tilt="3">
+            <div class="pf-head"><img src="pf-lunar.webp?v=20261231" alt="" width="28" height="28" loading="lazy"><h3>Krovex vs Lunar Client</h3><b>2.1x the FPS</b></div>
+            <div class="pf-set" role="img" aria-label="Average FPS: Krovex 3,109, Lunar Client 1,512"><p>Average FPS</p><div class="pf-row me"><svg viewBox="0 0 34 32" aria-hidden="true"><path fill="currentColor" d="M5.92 5.13L11.77 5.13L10.52 14.33L21.81 5.13L28.50 5.13L17.21 15.16L25.99 26.87L18.88 26.87L12.44 18.34L11.27 26.87L5.50 26.87Z"/></svg><span class="pf-bar"><i style="--w:100.0%"></i></span><span>3,109</span></div><div class="pf-row"><img src="pf-lunar.webp?v=20261231" alt="" width="20" height="20" loading="lazy"><span class="pf-bar"><i style="--w:48.6%"></i></span><span>1,512</span></div></div>
+            <div class="pf-set" role="img" aria-label="1% low FPS: Krovex 720, Lunar Client 247"><p>1% low, the slowest moments</p><div class="pf-row me"><svg viewBox="0 0 34 32" aria-hidden="true"><path fill="currentColor" d="M5.92 5.13L11.77 5.13L10.52 14.33L21.81 5.13L28.50 5.13L17.21 15.16L25.99 26.87L18.88 26.87L12.44 18.34L11.27 26.87L5.50 26.87Z"/></svg><span class="pf-bar"><i style="--w:100.0%"></i></span><span>720</span></div><div class="pf-row"><img src="pf-lunar.webp?v=20261231" alt="" width="20" height="20" loading="lazy"><span class="pf-bar"><i style="--w:34.2%"></i></span><span>247</span></div></div>
+            <div class="glare" aria-hidden="true"></div>
+          </article>
+          <article class="pf-card tilt reveal" data-tilt="3">
+            <div class="pf-head"><img src="pf-dawn.webp?v=20261231" alt="" width="28" height="28" loading="lazy"><h3>Krovex vs Dawn</h3><b>1.9x the FPS</b></div>
+            <div class="pf-set" role="img" aria-label="Average FPS: Krovex 3,109, Dawn 1,625"><p>Average FPS</p><div class="pf-row me"><svg viewBox="0 0 34 32" aria-hidden="true"><path fill="currentColor" d="M5.92 5.13L11.77 5.13L10.52 14.33L21.81 5.13L28.50 5.13L17.21 15.16L25.99 26.87L18.88 26.87L12.44 18.34L11.27 26.87L5.50 26.87Z"/></svg><span class="pf-bar"><i style="--w:100.0%"></i></span><span>3,109</span></div><div class="pf-row"><img src="pf-dawn.webp?v=20261231" alt="" width="20" height="20" loading="lazy"><span class="pf-bar"><i style="--w:52.3%"></i></span><span>1,625</span></div></div>
+            <div class="pf-set" role="img" aria-label="1% low FPS: Krovex 720, Dawn 332"><p>1% low, the slowest moments</p><div class="pf-row me"><svg viewBox="0 0 34 32" aria-hidden="true"><path fill="currentColor" d="M5.92 5.13L11.77 5.13L10.52 14.33L21.81 5.13L28.50 5.13L17.21 15.16L25.99 26.87L18.88 26.87L12.44 18.34L11.27 26.87L5.50 26.87Z"/></svg><span class="pf-bar"><i style="--w:100.0%"></i></span><span>720</span></div><div class="pf-row"><img src="pf-dawn.webp?v=20261231" alt="" width="20" height="20" loading="lazy"><span class="pf-bar"><i style="--w:46.1%"></i></span><span>332</span></div></div>
+            <div class="glare" aria-hidden="true"></div>
+          </article>
+          <article class="pf-card tilt reveal" data-tilt="3">
+            <div class="pf-head"><img src="pf-fo.webp?v=20261231" alt="" width="28" height="28" loading="lazy"><h3>Krovex vs Fabulously Optimized</h3><b>3.1x the FPS</b></div>
+            <div class="pf-set" role="img" aria-label="Average FPS: Krovex 3,109, Fabulously Optimized 1,007"><p>Average FPS</p><div class="pf-row me"><svg viewBox="0 0 34 32" aria-hidden="true"><path fill="currentColor" d="M5.92 5.13L11.77 5.13L10.52 14.33L21.81 5.13L28.50 5.13L17.21 15.16L25.99 26.87L18.88 26.87L12.44 18.34L11.27 26.87L5.50 26.87Z"/></svg><span class="pf-bar"><i style="--w:100.0%"></i></span><span>3,109</span></div><div class="pf-row"><img src="pf-fo.webp?v=20261231" alt="" width="20" height="20" loading="lazy"><span class="pf-bar"><i style="--w:32.4%"></i></span><span>1,007</span></div></div>
+            <div class="pf-set" role="img" aria-label="1% low FPS: Krovex 720, Fabulously Optimized 227"><p>1% low, the slowest moments</p><div class="pf-row me"><svg viewBox="0 0 34 32" aria-hidden="true"><path fill="currentColor" d="M5.92 5.13L11.77 5.13L10.52 14.33L21.81 5.13L28.50 5.13L17.21 15.16L25.99 26.87L18.88 26.87L12.44 18.34L11.27 26.87L5.50 26.87Z"/></svg><span class="pf-bar"><i style="--w:100.0%"></i></span><span>720</span></div><div class="pf-row"><img src="pf-fo.webp?v=20261231" alt="" width="20" height="20" loading="lazy"><span class="pf-bar"><i style="--w:31.5%"></i></span><span>227</span></div></div>
+            <div class="glare" aria-hidden="true"></div>
+          </article>
+        </div>
+        <ul class="pf-spec reveal" aria-label="The test PC">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.5 2.5V6M14.5 2.5V6M9.5 18v3.5M14.5 18v3.5M2.5 9.5H6M2.5 14.5H6M18 9.5h3.5M18 14.5h3.5"/></svg>Intel Core Ultra 7 265</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v16M3 7h16.5A1.5 1.5 0 0 1 21 8.5v7a1.5 1.5 0 0 1-1.5 1.5H3M7 17v2.5h6V17"/><circle cx="14.5" cy="12" r="2.6"/></svg>NVIDIA GeForce RTX 5060 Ti</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="9" rx="1.5"/><path d="M7 10v3M12 10v3M17 10v3M6 16v2.5M10 16v2.5M14 16v2.5M18 16v2.5"/></svg>32 GB DDR5</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16.5v4"/></svg>1920 x 1080, 12 chunks</li>
+        </ul>
+        <p class="pf-how reveal">How we measured: every client flew the same 76 second route through the same world with the same video settings, and was filmed while it did. The numbers are from those filmed runs on December 31, 2026, on Minecraft 1.21.11: Krovex Beta 1.5, OneClient 2.0.786 on Vulkan, Lunar Client with Fabric, Dawn with the six speed mods its launcher installs, and Fabulously Optimized 12.3.0. Music players and limits for games in the background were off. Recording costs every client some FPS, and the gap will be different on your PC.</p>
+      </div>
+      <dialog class="vb" id="vb" aria-label="Benchmark video">
+        <button type="button" class="vb-x" aria-label="Close the video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <video controls playsinline preload="none" poster="krovex-benchmark.jpg?v=20261231"></video>
+      </dialog>
+    </section>
+    <!-- performance:end -->
 
     <section id="install">
       <div class="wrap">
@@ -2156,6 +2273,44 @@ html:has(.lb[open]){overflow:hidden}
     btn.setAttribute('aria-expanded',all?'true':'false'); btn.textContent=all?'Show less':'Show all '+btn.getAttribute('data-n'); });
 })();
 </script>
+<!-- performance:js -->
+<script>
+(function(){
+  var d=document, calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* the rival on the right changes, its number counts up */
+  var box=d.getElementById('pf-rival'), list=box?JSON.parse(box.getAttribute('data-list')):[], i=0, run=0, seen=false, timer=0;
+  function num(v){return '~'+Math.round(v).toLocaleString('en-US');}
+  function put(r,count){
+    var im=box.querySelector('img'), n=box.querySelector('.pf-n'), my=++run, t0=0;
+    im.src=r.img; box.querySelector('.pf-who').textContent=r.name;
+    if(!count||calm){n.textContent=num(r.fps);return;}
+    (function step(t){ if(my!==run)return; if(!t0)t0=t||performance.now(); var p=Math.min(1,((t||t0)-t0)/900), e=1-Math.pow(1-p,4);
+      n.textContent=num(r.fps*e); if(p<1)requestAnimationFrame(step); })();
+  }
+  function next(){
+    if(!seen||d.hidden||list.length<2)return;
+    i=(i+1)%list.length; var s=box.querySelector('.pf-swap');
+    if(calm){put(list[i],false);return;}
+    s.classList.add('out');
+    setTimeout(function(){ s.classList.remove('out'); s.classList.add('pre'); put(list[i],true); void s.offsetWidth; s.classList.remove('pre'); },380);
+  }
+  if(box){
+    list.forEach(function(r){new Image().src=r.img;});
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){ var on=es[es.length-1].isIntersecting;
+      if(on&&!seen){seen=true;put(list[i],true);timer=setInterval(next,3400);} else if(!on&&seen){seen=false;clearInterval(timer);} },{threshold:.35}).observe(box);
+  }
+  /* the video opens over the page */
+  var vb=d.getElementById('vb'), v=vb&&vb.querySelector('video'), open=d.getElementById('pf-open');
+  if(!vb||!vb.showModal)return;                       // very old browser: the link opens the video itself
+  open.addEventListener('click',function(e){ e.preventDefault(); if(!v.src)v.src=open.href; vb.showModal(); var p=v.play(); if(p&&p.catch)p.catch(function(){}); });
+  function shut(){ v.pause(); if(vb.open)vb.close(); }
+  vb.querySelector('.vb-x').addEventListener('click',shut);
+  vb.addEventListener('click',function(e){ if(e.target===vb)shut(); });
+  vb.addEventListener('cancel',function(){ v.pause(); });      // Esc
+  vb.addEventListener('close',function(){ if(!vb.open)v.pause(); });
+})();
+</script>
+<!-- performance:js end -->
 <script src="cookie-consent.js"></script>
 <script src="trust-data.js"></script>
 <script src="trust.js"></script>
