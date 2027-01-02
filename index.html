@@ -531,7 +531,8 @@ p,.lede,.sub{text-wrap:pretty}
 .tp.no-anim .mm,.tp.no-anim .tp-pre,.tp.no-anim .tsw,.tp.no-anim .tsw::after,.tp.no-anim .mm-card{transition:none}
 
 /* ===== private plan ===== */
-.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:48px;max-width:900px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px}
+@media (max-width:1060px){.plans{grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px}.plan-pack{grid-column:1/-1}}
 .plan{position:relative;padding:30px;border-radius:22px;border:1px solid var(--line);overflow:hidden;
   background:linear-gradient(180deg,hsl(225 30% 11% / .82),hsl(225 34% 7% / .82));box-shadow:inset 0 1px 0 hsl(0 0% 100% / .05),0 20px 50px hsl(225 70% 2% / .45)}
 .plan.pro{border-color:hsl(262 80% 80% / .3);background:radial-gradient(120% 70% at 50% -10%,hsl(262 90% 70% / .16),transparent 60%),linear-gradient(180deg,hsl(250 30% 12% / .9),hsl(240 34% 7% / .9))}
@@ -963,10 +964,24 @@ html:has(.lb[open]){overflow:hidden}
             </div>
             <div class="glare" aria-hidden="true"></div>
           </article>
+          <article class="plan plan-pack tilt reveal" data-tilt="4">
+            <p class="pn">Modpack</p>
+            <p class="price"><b>Free</b><span>one file, ready to play</span></p>
+            <h3 class="dl-name">Krovex Lite</h3>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Always comes with the newest Krovex</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>A small set of mods picked for FPS, with Krovidium</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>For Minecraft Java Edition 1.21.11</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Import it in Krovex Launcher, the Modrinth App or Prism Launcher</li>
+            </ul>
+            <a class="btn btn-ghost" href="https://github.com/leocruzy969-source/krovex-releases/releases/latest/download/Krovex-Lite.mrpack">Download modpack</a>
+            <p class="updated">Last updated <time class="updated-time" datetime="2026-12-20">Dec 20, 2026</time></p>
+            <div class="glare" aria-hidden="true"></div>
+          </article>
         </div>
         <div class="note reveal">
           <h3>If Windows blocks the installer or the launcher</h3>
-          <p><b>It is not a virus.</b> Every download has a public SHA-256 hash and the source code is on GitHub. <a class="u" href="safe.html">See the proof</a>.</p>
+          <p><b>It is not a virus.</b> The launcher and the mod each have a public SHA-256 hash and the source code is on GitHub. <a class="u" href="safe.html">See the proof</a>.</p>
           <p>Smart App Control may block a program that not many people have downloaded yet (error code 4551, &ldquo;An Application Control policy has blocked this file&rdquo;). Wait 5&ndash;10 minutes and run it again. Still blocked? Email <a class="u" href="mailto:apexmoto.com1@gmail.com">apexmoto.com1@gmail.com</a> or open a ticket on <a class="u" href="https://discord.gg/HZk2wXyQRu" target="_blank" rel="noopener noreferrer">Discord</a>, which is checked far more often.</p>
         </div>
       </div>
@@ -2306,7 +2321,7 @@ html:has(.lb[open]){overflow:hidden}
   var note=document.querySelector('.dl-note'), text=note.querySelector('span'), again=note.querySelector('.dl-again'), last=null, timer=0, seq=0;
   var RAW='https://raw.githubusercontent.com/leocruzy969-source/krovex-releases/main/downloads/';
   function say(name,rest,retry){ text.textContent=''; var b=document.createElement('b'); b.textContent=name; text.appendChild(b); text.appendChild(document.createTextNode(rest)); again.hidden=!retry; note.hidden=false; clearTimeout(timer); timer=setTimeout(function(){note.hidden=true;},retry?30000:12000); }
-  function get(a){ var exe=/\.exe$/.test(a.href), name=exe?'Krovex Launcher':'Krovex mod', urls=[a.href,RAW+(exe?'Krovex-Launcher-Setup.exe':'Krovex-Client.jar')], n=0, my=++seq; last=a;
+  function get(a){ var exe=/\.exe$/.test(a.href), pack=/\.mrpack$/.test(a.href), name=pack?'Krovex Lite':exe?'Krovex Launcher':'Krovex mod', urls=pack?[a.href]:[a.href,RAW+(exe?'Krovex-Launcher-Setup.exe':'Krovex-Client.jar')], n=0, my=++seq; last=a;
     say(name,' is downloading. You can stay on this page.',false);
     (function next(){ var f=document.createElement('iframe'); f.hidden=true; f.title='Download'; f.setAttribute('aria-hidden','true');
       f.src=urls[n++]; document.body.appendChild(f);
